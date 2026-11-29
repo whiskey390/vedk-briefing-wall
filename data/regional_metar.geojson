@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-11-29T08:35:34.496100+00:00",
+  "generated_at_utc": "2026-11-29T08:40:45.036086+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 1408,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-11-29T08:35:34.496052+00:00"
+        "updated_utc": "2026-11-29T08:40:45.036079+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1493,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-11-29T08:35:34.496078+00:00"
+        "updated_utc": "2026-11-29T08:40:45.036071+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1592,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-11-29T08:35:34.496067+00:00"
+        "updated_utc": "2026-11-29T08:40:45.036060+00:00"
       }
     },
     {
@@ -108,13 +108,13 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 290800Z 29004KT 3000 HZ FEW020 24/10 Q1022 NOSIG",
-        "obs_time": "2026-11-29T08:00:00.000Z",
+        "raw_metar": "METAR VERC 290830Z 02004KT 3000 HZ FEW020 24/09 Q1022 NOSIG",
+        "obs_time": "2026-11-29T08:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 24,
-        "dewpoint_c": 10,
+        "dewpoint_c": 9,
         "qnh_hpa": 1022.0,
-        "wind_dir": 290,
+        "wind_dir": 20,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 1.86,
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1555,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-11-29T08:35:34.496088+00:00"
+        "updated_utc": "2026-11-29T08:40:45.035973+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 1292,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-11-29T08:35:34.496003+00:00"
+        "updated_utc": "2026-11-29T08:40:45.036043+00:00"
       }
     }
   ]
