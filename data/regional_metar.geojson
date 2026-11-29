@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-11-29T04:35:34.572655+00:00",
+  "generated_at_utc": "2026-11-29T04:40:44.956578+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 864,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-11-29T04:35:34.572615+00:00"
+        "updated_utc": "2026-11-29T04:40:44.956557+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1083,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-11-29T04:35:34.572577+00:00"
+        "updated_utc": "2026-11-29T04:40:44.956491+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 963,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-11-29T04:35:34.572631+00:00"
+        "updated_utc": "2026-11-29T04:40:44.956569+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 290400Z 25003KT 1000 R25R/1600 R07R/1700 MIFG NSC 22/16 Q1023 NOSIG",
-        "obs_time": "2026-11-29T04:00:00.000Z",
+        "raw_metar": "METAR VEPT 290430Z 29004KT 1200 R25R/1800 R07R/1700 MIFG NSC 23/14 Q1023 BECMG 1500 HZ",
+        "obs_time": "2026-11-29T04:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 22,
-        "dewpoint_c": 16,
+        "temp_c": 23,
+        "dewpoint_c": 14,
         "qnh_hpa": 1023.0,
-        "wind_dir": 250,
-        "wind_speed_kt": 3,
+        "wind_dir": 290,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 0.62,
+        "visibility_sm": 0.75,
         "ceiling_ft": null,
-        "density_altitude_ft": 544,
+        "density_altitude_ft": 664,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-11-29T04:35:34.572645+00:00"
+        "updated_utc": "2026-11-29T04:40:44.956540+00:00"
       }
     }
   ]
