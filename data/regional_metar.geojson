@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-11-29T04:45:43.131219+00:00",
+  "generated_at_utc": "2026-11-29T04:50:43.697121+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 290400Z 35005KT 2500 HZ FEW100 24/15 Q1022 BECMG 3000 HZ",
-        "obs_time": "2026-11-29T04:00:00.000Z",
+        "raw_metar": "METAR VEDG 290430Z 35005KT 3000 HZ FEW100 25/16 Q1021 NOSIG",
+        "obs_time": "2026-11-29T04:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 24,
-        "dewpoint_c": 15,
-        "qnh_hpa": 1022.0,
+        "temp_c": 25,
+        "dewpoint_c": 16,
+        "qnh_hpa": 1021.0,
         "wind_dir": 350,
         "wind_speed_kt": 5,
         "wind_gust_kt": null,
-        "visibility_sm": 1.55,
+        "visibility_sm": 1.86,
         "ceiling_ft": null,
-        "density_altitude_ft": 864,
+        "density_altitude_ft": 1021,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-11-29T04:45:43.131203+00:00"
+        "updated_utc": "2026-11-29T04:50:43.697104+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1083,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-11-29T04:45:43.131154+00:00"
+        "updated_utc": "2026-11-29T04:50:43.697090+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 290400Z 05004KT 2000 HZ NSC 20/11 Q1025 NOSIG",
-        "obs_time": "2026-11-29T04:00:00.000Z",
+        "raw_metar": "METAR VERC 290430Z 35004KT 2000 HZ NSC 21/11 Q1025 NOSIG",
+        "obs_time": "2026-11-29T04:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 20,
+        "temp_c": 21,
         "dewpoint_c": 11,
         "qnh_hpa": 1025.0,
-        "wind_dir": 50,
+        "wind_dir": 350,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 1.24,
         "ceiling_ft": null,
-        "density_altitude_ft": 963,
+        "density_altitude_ft": 1083,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-11-29T04:45:43.131211+00:00"
+        "updated_utc": "2026-11-29T04:50:43.697113+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 664,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-11-29T04:45:43.131190+00:00"
+        "updated_utc": "2026-11-29T04:50:43.697052+00:00"
       }
     }
   ]
