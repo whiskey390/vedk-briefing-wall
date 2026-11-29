@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-11-29T13:01:16.836905+00:00",
+  "generated_at_utc": "2026-11-29T13:05:41.809443+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 291230Z 01003KT 2800 BR NSC 19/14 Q1019 NOSIG",
-        "obs_time": "2026-11-29T12:30:00.000Z",
+        "raw_metar": "METAR VEDO 291300Z 02003KT 2800 BR NSC 18/14 Q1019 NOSIG",
+        "obs_time": "2026-11-29T13:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 19,
+        "temp_c": 18,
         "dewpoint_c": 14,
         "qnh_hpa": 1019.0,
-        "wind_dir": 10,
+        "wind_dir": 20,
         "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 1.74,
         "ceiling_ft": null,
-        "density_altitude_ft": 568,
+        "density_altitude_ft": 448,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-11-29T13:01:16.836890+00:00"
+        "updated_utc": "2026-11-29T13:05:41.809419+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 291230Z 00000KT 3000 HZ FEW100 22/16 Q1018 NOSIG",
-        "obs_time": "2026-11-29T12:30:00.000Z",
+        "raw_metar": "METAR VEDG 291300Z 00000KT 2800 HZ FEW100 21/17 Q1018 NOSIG",
+        "obs_time": "2026-11-29T13:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 22,
-        "dewpoint_c": 16,
+        "temp_c": 21,
+        "dewpoint_c": 17,
         "qnh_hpa": 1018.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 1.86,
+        "visibility_sm": 1.74,
         "ceiling_ft": null,
-        "density_altitude_ft": 773,
+        "density_altitude_ft": 653,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-11-29T13:01:16.836869+00:00"
+        "updated_utc": "2026-11-29T13:05:41.809378+00:00"
       }
     },
     {
@@ -79,8 +79,8 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 291230Z 35004KT 3500 HZ FEW100 26/18 Q1017 NOSIG",
-        "obs_time": "2026-11-29T12:30:00.000Z",
+        "raw_metar": "METAR VECC 291300Z 35004KT 3500 HZ FEW100 26/18 Q1017 NOSIG",
+        "obs_time": "2026-11-29T13:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 26,
         "dewpoint_c": 18,
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1194,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-11-29T13:01:16.836881+00:00"
+        "updated_utc": "2026-11-29T13:05:41.809435+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 955,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-11-29T13:01:16.836839+00:00"
+        "updated_utc": "2026-11-29T13:05:41.809428+00:00"
       }
     },
     {
@@ -137,21 +137,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 291230Z 00000KT 4000 HZ NSC 22/16 Q1018 NOSIG",
-        "obs_time": "2026-11-29T12:30:00.000Z",
+        "raw_metar": "METAR VEPT 291300Z 24003KT 3500 HZ NSC 21/15 Q1018 NOSIG",
+        "obs_time": "2026-11-29T13:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 22,
-        "dewpoint_c": 16,
+        "temp_c": 21,
+        "dewpoint_c": 15,
         "qnh_hpa": 1018.0,
-        "wind_dir": 0,
-        "wind_speed_kt": 0,
+        "wind_dir": 240,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 2.49,
+        "visibility_sm": 2.17,
         "ceiling_ft": null,
-        "density_altitude_ft": 729,
+        "density_altitude_ft": 609,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-11-29T13:01:16.836898+00:00"
+        "updated_utc": "2026-11-29T13:05:41.809409+00:00"
       }
     }
   ]
