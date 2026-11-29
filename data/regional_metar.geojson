@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-11-29T17:35:34.053314+00:00",
+  "generated_at_utc": "2026-11-29T17:40:45.105964+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 375,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-11-29T17:35:34.053304+00:00"
+        "updated_utc": "2026-11-29T17:40:45.105957+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 834,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-11-29T17:35:34.053240+00:00"
+        "updated_utc": "2026-11-29T17:40:45.105893+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 317,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-11-29T17:35:34.053294+00:00"
+        "updated_utc": "2026-11-29T17:40:45.105947+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 291700Z 25003KT 3000 HZ NSC 19/14 Q1020 NOSIG",
-        "obs_time": "2026-11-29T17:00:00.000Z",
+        "raw_metar": "METAR VEPT 291730Z 26004KT 3000 HZ NSC 19/14 Q1019 NOSIG",
+        "obs_time": "2026-11-29T17:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 19,
         "dewpoint_c": 14,
-        "qnh_hpa": 1020.0,
-        "wind_dir": 250,
-        "wind_speed_kt": 3,
+        "qnh_hpa": 1019.0,
+        "wind_dir": 260,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 1.86,
         "ceiling_ft": null,
-        "density_altitude_ft": 295,
+        "density_altitude_ft": 332,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-11-29T17:35:34.053279+00:00"
+        "updated_utc": "2026-11-29T17:40:45.105926+00:00"
       }
     }
   ]
