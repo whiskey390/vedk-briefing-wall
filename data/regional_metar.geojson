@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-11-29T02:31:00.098991+00:00",
+  "generated_at_utc": "2026-11-29T02:35:31.960935+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 181,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-11-29T02:31:00.098966+00:00"
+        "updated_utc": "2026-11-29T02:35:31.960910+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 290200Z 36007KT 2800 HZ FEW020 SCT100 22/17 Q1020 BECMG 3000 HZ",
-        "obs_time": "2026-11-29T02:00:00.000Z",
+        "raw_metar": "METAR VECC 290230Z 35006KT 3200 HZ FEW100 23/17 Q1020 NOSIG",
+        "obs_time": "2026-11-29T02:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 22,
+        "temp_c": 23,
         "dewpoint_c": 17,
         "qnh_hpa": 1020.0,
-        "wind_dir": 360,
-        "wind_speed_kt": 7,
+        "wind_dir": 350,
+        "wind_speed_kt": 6,
         "wind_gust_kt": null,
-        "visibility_sm": 1.74,
+        "visibility_sm": 1.99,
         "ceiling_ft": null,
-        "density_altitude_ft": 603,
+        "density_altitude_ft": 723,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-11-29T02:31:00.098908+00:00"
+        "updated_utc": "2026-11-29T02:35:31.960847+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 243,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-11-29T02:31:00.098981+00:00"
+        "updated_utc": "2026-11-29T02:35:31.960924+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": -19,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-11-29T02:31:00.098948+00:00"
+        "updated_utc": "2026-11-29T02:35:31.960891+00:00"
       }
     }
   ]
