@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-11-30T09:35:33.703793+00:00",
+  "generated_at_utc": "2026-11-30T09:40:47.435782+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 1326,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-11-30T09:35:33.703733+00:00"
+        "updated_utc": "2026-11-30T09:40:47.435689+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1530,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-11-30T09:35:33.703786+00:00"
+        "updated_utc": "2026-11-30T09:40:47.435774+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1592,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-11-30T09:35:33.703760+00:00"
+        "updated_utc": "2026-11-30T09:40:47.435733+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1472,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-11-30T09:35:33.703779+00:00"
+        "updated_utc": "2026-11-30T09:40:47.435762+00:00"
       }
     },
     {
@@ -137,21 +137,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 300900Z 28004KT 4000 HZ NSC 27/10 Q1018 NOSIG",
-        "obs_time": "2026-11-30T09:00:00.000Z",
+        "raw_metar": "METAR VEPT 300930Z 31005KT 4000 HZ NSC 27/10 Q1018 NOSIG",
+        "obs_time": "2026-11-30T09:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 27,
         "dewpoint_c": 10,
         "qnh_hpa": 1018.0,
-        "wind_dir": 280,
-        "wind_speed_kt": 4,
+        "wind_dir": 310,
+        "wind_speed_kt": 5,
         "wind_gust_kt": null,
         "visibility_sm": 2.49,
         "ceiling_ft": null,
         "density_altitude_ft": 1329,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-11-30T09:35:33.703771+00:00"
+        "updated_utc": "2026-11-30T09:40:47.435748+00:00"
       }
     }
   ]
