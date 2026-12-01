@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-01T07:45:49.083228+00:00",
+  "generated_at_utc": "2026-12-01T07:50:53.527989+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 010700Z 01003KT 4500 HZ NSC 25/11 Q1020 NOSIG",
-        "obs_time": "2026-12-01T07:00:00.000Z",
+        "raw_metar": "METAR VEDO 010730Z 03003KT 4500 HZ NSC 26/11 Q1020 BECMG 5000 HZ",
+        "obs_time": "2026-12-01T07:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 25,
+        "temp_c": 26,
         "dewpoint_c": 11,
         "qnh_hpa": 1020.0,
-        "wind_dir": 10,
+        "wind_dir": 30,
         "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 2.8,
         "ceiling_ft": null,
-        "density_altitude_ft": 1251,
+        "density_altitude_ft": 1371,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-01T07:45:49.083209+00:00"
+        "updated_utc": "2026-12-01T07:50:53.527943+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 010700Z 36005KT 4000 HZ NSC 28/14 Q1019 NOSIG",
-        "obs_time": "2026-12-01T07:00:00.000Z",
+        "raw_metar": "METAR VEDG 010730Z 35004KT 4500 HZ NSC 28/14 Q1019 NOSIG",
+        "obs_time": "2026-12-01T07:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 28,
         "dewpoint_c": 14,
         "qnh_hpa": 1019.0,
-        "wind_dir": 360,
-        "wind_speed_kt": 5,
+        "wind_dir": 350,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 2.49,
+        "visibility_sm": 2.8,
         "ceiling_ft": null,
         "density_altitude_ft": 1455,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-01T07:45:49.083198+00:00"
+        "updated_utc": "2026-12-01T07:50:53.527969+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1517,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-01T07:45:49.083150+00:00"
+        "updated_utc": "2026-12-01T07:50:53.527958+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 010700Z 08004KT 4500 HZ SCT020 24/14 Q1023 NOSIG",
-        "obs_time": "2026-12-01T07:00:00.000Z",
+        "raw_metar": "METAR VERC 010730Z 08004KT 4500 HZ SCT020 23/14 Q1022 NOSIG",
+        "obs_time": "2026-12-01T07:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 24,
+        "temp_c": 23,
         "dewpoint_c": 14,
-        "qnh_hpa": 1023.0,
+        "qnh_hpa": 1022.0,
         "wind_dir": 80,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 2.8,
         "ceiling_ft": null,
-        "density_altitude_ft": 1517,
+        "density_altitude_ft": 1435,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-01T07:45:49.083220+00:00"
+        "updated_utc": "2026-12-01T07:50:53.527909+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 1135,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-01T07:45:49.083184+00:00"
+        "updated_utc": "2026-12-01T07:50:53.527980+00:00"
       }
     }
   ]
