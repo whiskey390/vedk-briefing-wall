@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-01T08:55:34.709347+00:00",
+  "generated_at_utc": "2026-12-01T09:01:18.749455+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 1288,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-01T08:55:34.709302+00:00"
+        "updated_utc": "2026-12-01T09:01:18.749436+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1493,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-01T08:55:34.709318+00:00"
+        "updated_utc": "2026-12-01T09:01:18.749425+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 010830Z 36009KT 5000 HZ NSC 29/14 Q1017 NOSIG",
-        "obs_time": "2026-12-01T08:30:00.000Z",
+        "raw_metar": "METAR VECC 010900Z 04007KT 5000 HZ NSC 29/14 Q1017 NOSIG",
+        "obs_time": "2026-12-01T09:00:00.000Z",
         "flight_category": "MVFR",
         "temp_c": 29,
         "dewpoint_c": 14,
         "qnh_hpa": 1017.0,
-        "wind_dir": 360,
-        "wind_speed_kt": 9,
+        "wind_dir": 40,
+        "wind_speed_kt": 7,
         "wind_gust_kt": null,
         "visibility_sm": 3.11,
         "ceiling_ft": null,
         "density_altitude_ft": 1554,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-01T08:55:34.709281+00:00"
+        "updated_utc": "2026-12-01T09:01:18.749380+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1592,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-01T08:55:34.709234+00:00"
+        "updated_utc": "2026-12-01T09:01:18.749448+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 1172,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-01T08:55:34.709334+00:00"
+        "updated_utc": "2026-12-01T09:01:18.749410+00:00"
       }
     }
   ]
