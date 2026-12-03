@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-03T12:35:40.872717+00:00",
+  "generated_at_utc": "2026-12-03T12:40:45.198335+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 246,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-03T12:35:40.872692+00:00"
+        "updated_utc": "2026-12-03T12:40:45.198275+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 450,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-03T12:35:40.872701+00:00"
+        "updated_utc": "2026-12-03T12:40:45.198304+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 872,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-03T12:35:40.872680+00:00"
+        "updated_utc": "2026-12-03T12:40:45.198329+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 031200Z 35004KT 2500 HZ FEW020 SCT100 19/12 Q1020 NOSIG",
-        "obs_time": "2026-12-03T12:00:00.000Z",
+        "raw_metar": "METAR VERC 031230Z 35002KT 2000 HZ SCT100 19/12 Q1020 NOSIG",
+        "obs_time": "2026-12-03T12:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 19,
         "dewpoint_c": 12,
         "qnh_hpa": 1020.0,
         "wind_dir": 350,
-        "wind_speed_kt": 4,
+        "wind_speed_kt": 2,
         "wind_gust_kt": null,
-        "visibility_sm": 1.55,
+        "visibility_sm": 1.24,
         "ceiling_ft": null,
         "density_altitude_ft": 1029,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-03T12:35:40.872710+00:00"
+        "updated_utc": "2026-12-03T12:40:45.198322+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 646,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-03T12:35:40.872649+00:00"
+        "updated_utc": "2026-12-03T12:40:45.198314+00:00"
       }
     }
   ]
