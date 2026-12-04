@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-04T09:01:17.869915+00:00",
+  "generated_at_utc": "2026-12-04T09:05:37.284090+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 040830Z 33003KT 5000 HZ NSC 25/06 Q1015 NOSIG",
-        "obs_time": "2026-12-04T08:30:00.000Z",
+        "raw_metar": "METAR VEDO 040900Z 34006KT 5000 HZ NSC 24/07 Q1015 NOSIG",
+        "obs_time": "2026-12-04T09:00:00.000Z",
         "flight_category": "MVFR",
-        "temp_c": 25,
-        "dewpoint_c": 6,
+        "temp_c": 24,
+        "dewpoint_c": 7,
         "qnh_hpa": 1015.0,
-        "wind_dir": 330,
-        "wind_speed_kt": 3,
+        "wind_dir": 340,
+        "wind_speed_kt": 6,
         "wind_gust_kt": null,
         "visibility_sm": 3.11,
         "ceiling_ft": null,
-        "density_altitude_ft": 1437,
+        "density_altitude_ft": 1317,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-04T09:01:17.869908+00:00"
+        "updated_utc": "2026-12-04T09:05:37.284073+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 040830Z 33005KT 4000 HZ NSC 26/09 Q1014 NOSIG",
-        "obs_time": "2026-12-04T08:30:00.000Z",
+        "raw_metar": "METAR VEDG 040900Z 33003KT 4000 HZ NSC 26/08 Q1014 NOSIG",
+        "obs_time": "2026-12-04T09:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 26,
-        "dewpoint_c": 9,
+        "dewpoint_c": 8,
         "qnh_hpa": 1014.0,
         "wind_dir": 330,
-        "wind_speed_kt": 5,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 2.49,
         "ceiling_ft": null,
         "density_altitude_ft": 1401,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-04T09:01:17.869892+00:00"
+        "updated_utc": "2026-12-04T09:05:37.284019+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 040830Z 33006KT 3800 HZ NSC 26/12 Q1013 NOSIG",
-        "obs_time": "2026-12-04T08:30:00.000Z",
+        "raw_metar": "METAR VECC 040900Z 33007KT 3800 HZ NSC 26/12 Q1013 NOSIG",
+        "obs_time": "2026-12-04T09:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 26,
         "dewpoint_c": 12,
         "qnh_hpa": 1013.0,
         "wind_dir": 330,
-        "wind_speed_kt": 6,
+        "wind_speed_kt": 7,
         "wind_gust_kt": null,
         "visibility_sm": 2.36,
         "ceiling_ft": null,
         "density_altitude_ft": 1343,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-04T09:01:17.869901+00:00"
+        "updated_utc": "2026-12-04T09:05:37.284064+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1583,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-04T09:01:17.869824+00:00"
+        "updated_utc": "2026-12-04T09:05:37.284082+00:00"
       }
     },
     {
@@ -137,21 +137,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 040830Z 29007KT 3000 HZ NSC 24/12 Q1015 NOSIG",
-        "obs_time": "2026-12-04T08:30:00.000Z",
+        "raw_metar": "METAR VEPT 040900Z 29005KT 3000 HZ NSC 24/12 Q1015 NOSIG",
+        "obs_time": "2026-12-04T09:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 24,
         "dewpoint_c": 12,
         "qnh_hpa": 1015.0,
         "wind_dir": 290,
-        "wind_speed_kt": 7,
+        "wind_speed_kt": 5,
         "wind_gust_kt": null,
         "visibility_sm": 1.86,
         "ceiling_ft": null,
         "density_altitude_ft": 1081,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-04T09:01:17.869879+00:00"
+        "updated_utc": "2026-12-04T09:05:37.284052+00:00"
       }
     }
   ]
