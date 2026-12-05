@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-05T17:31:11.668389+00:00",
+  "generated_at_utc": "2026-12-05T17:35:37.631229+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 201,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-05T17:31:11.668382+00:00"
+        "updated_utc": "2026-12-05T17:35:37.631222+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 051700Z 00000KT 2000 HZ NSC 19/16 Q1013 NOSIG",
-        "obs_time": "2026-12-05T17:00:00.000Z",
+        "raw_metar": "METAR VECC 051730Z 00000KT 1800 BR NSC 19/17 Q1013 NOSIG",
+        "obs_time": "2026-12-05T17:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 19,
-        "dewpoint_c": 16,
+        "dewpoint_c": 17,
         "qnh_hpa": 1013.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 1.24,
+        "visibility_sm": 1.12,
         "ceiling_ft": null,
         "density_altitude_ft": 503,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-05T17:31:11.668332+00:00"
+        "updated_utc": "2026-12-05T17:35:37.631179+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 383,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-05T17:31:11.668375+00:00"
+        "updated_utc": "2026-12-05T17:35:37.631216+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 051700Z 27004KT 1200 R25/2000 R07/2000 BR NSC 16/15 Q1014 NOSIG",
-        "obs_time": "2026-12-05T17:00:00.000Z",
+        "raw_metar": "METAR VEPT 051730Z 25003KT 1100 R25/1700 R07/1600 MIFG NSC 16/15 Q1014 NOSIG",
+        "obs_time": "2026-12-05T17:30:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 16,
         "dewpoint_c": 15,
         "qnh_hpa": 1014.0,
-        "wind_dir": 270,
-        "wind_speed_kt": 4,
+        "wind_dir": 250,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 0.75,
+        "visibility_sm": 0.68,
         "ceiling_ft": null,
         "density_altitude_ft": 158,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-05T17:31:11.668365+00:00"
+        "updated_utc": "2026-12-05T17:35:37.631206+00:00"
       }
     }
   ]
