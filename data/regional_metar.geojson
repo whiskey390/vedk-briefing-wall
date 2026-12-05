@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-05T16:31:02.959376+00:00",
+  "generated_at_utc": "2026-12-05T16:35:34.575758+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 117,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-05T16:31:02.959368+00:00"
+        "updated_utc": "2026-12-05T16:35:34.575747+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 201,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-05T16:31:02.959358+00:00"
+        "updated_utc": "2026-12-05T16:35:34.575734+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 466,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-05T16:31:02.959295+00:00"
+        "updated_utc": "2026-12-05T16:35:34.575720+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 051600Z 00000KT 1500 BR NSC 15/11 Q1018 NOSIG",
-        "obs_time": "2026-12-05T16:00:00.000Z",
+        "raw_metar": "METAR VERC 051630Z 00000KT 1200 R31/2000 BR NSC 14/11 Q1018 NOSIG",
+        "obs_time": "2026-12-05T16:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 15,
+        "temp_c": 14,
         "dewpoint_c": 11,
         "qnh_hpa": 1018.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 0.93,
+        "visibility_sm": 0.75,
         "ceiling_ft": null,
-        "density_altitude_ft": 623,
+        "density_altitude_ft": 503,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-05T16:31:02.959347+00:00"
+        "updated_utc": "2026-12-05T16:35:34.575703+00:00"
       }
     },
     {
@@ -137,21 +137,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 051600Z 00000KT 1200 R25/1600 R07/1700 BR NSC 16/15 Q1014 NOSIG",
-        "obs_time": "2026-12-05T16:00:00.000Z",
+        "raw_metar": "METAR VEPT 051630Z 22003KT 1200 R25/1600 R07/1800 BR NSC 16/15 Q1014 NOSIG",
+        "obs_time": "2026-12-05T16:30:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 16,
         "dewpoint_c": 15,
         "qnh_hpa": 1014.0,
-        "wind_dir": 0,
-        "wind_speed_kt": 0,
+        "wind_dir": 220,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 0.75,
         "ceiling_ft": null,
         "density_altitude_ft": 158,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-05T16:31:02.959332+00:00"
+        "updated_utc": "2026-12-05T16:35:34.575665+00:00"
       }
     }
   ]
