@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-05T03:35:35.229436+00:00",
+  "generated_at_utc": "2026-12-05T03:40:49.469342+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 050300Z 30003KT 0600 R16/1500 MIFG NSC 19/14 Q1017 NOSIG",
-        "obs_time": "2026-12-05T03:00:00.000Z",
+        "raw_metar": "METAR VEDG 050330Z 31004KT 0700 R16/1700 FU NSC 20/14 Q1017 BECMG 0800 FU",
+        "obs_time": "2026-12-05T03:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 19,
+        "temp_c": 20,
         "dewpoint_c": 14,
         "qnh_hpa": 1017.0,
-        "wind_dir": 300,
-        "wind_speed_kt": 3,
+        "wind_dir": 310,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 0.37,
+        "visibility_sm": 0.43,
         "ceiling_ft": null,
-        "density_altitude_ft": 450,
+        "density_altitude_ft": 570,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-05T03:35:35.229429+00:00"
+        "updated_utc": "2026-12-05T03:40:49.469193+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 512,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-05T03:35:35.229419+00:00"
+        "updated_utc": "2026-12-05T03:40:49.469256+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1029,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-05T03:35:35.229367+00:00"
+        "updated_utc": "2026-12-05T03:40:49.469234+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 166,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-05T03:35:35.229407+00:00"
+        "updated_utc": "2026-12-05T03:40:49.469314+00:00"
       }
     }
   ]
