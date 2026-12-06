@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-06T14:25:42.417439+00:00",
+  "generated_at_utc": "2026-12-06T14:31:05.512549+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 061400Z 32002KT 1500 BR NSC 15/11 Q1013 NOSIG",
-        "obs_time": "2026-12-06T14:00:00.000Z",
+        "raw_metar": "METAR VEDO 061430Z 31004KT 1500 BR NSC 16/11 Q1013 NOSIG",
+        "obs_time": "2026-12-06T14:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 15,
+        "temp_c": 16,
         "dewpoint_c": 11,
         "qnh_hpa": 1013.0,
-        "wind_dir": 320,
-        "wind_speed_kt": 2,
+        "wind_dir": 310,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 0.93,
         "ceiling_ft": null,
-        "density_altitude_ft": 311,
+        "density_altitude_ft": 431,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-06T14:25:42.417411+00:00"
+        "updated_utc": "2026-12-06T14:31:05.512486+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 395,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-06T14:25:42.417431+00:00"
+        "updated_utc": "2026-12-06T14:31:05.512542+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 780,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-06T14:25:42.417364+00:00"
+        "updated_utc": "2026-12-06T14:31:05.512535+00:00"
       }
     },
     {
@@ -108,8 +108,8 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 061400Z 29004KT 2000 HZ NSC 17/11 Q1017 NOSIG",
-        "obs_time": "2026-12-06T14:00:00.000Z",
+        "raw_metar": "METAR VERC 061430Z 29004KT 2000 HZ NSC 17/11 Q1017 NOSIG",
+        "obs_time": "2026-12-06T14:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 17,
         "dewpoint_c": 11,
@@ -122,7 +122,7 @@
         "density_altitude_ft": 900,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-06T14:25:42.417421+00:00"
+        "updated_utc": "2026-12-06T14:31:05.512518+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 472,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-06T14:25:42.417395+00:00"
+        "updated_utc": "2026-12-06T14:31:05.512528+00:00"
       }
     }
   ]
