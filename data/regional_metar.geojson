@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-06T03:55:32.558409+00:00",
+  "generated_at_utc": "2026-12-06T04:01:12.386399+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 524,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-06T03:55:32.558345+00:00"
+        "updated_utc": "2026-12-06T04:01:12.386388+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 789,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-06T03:55:32.558393+00:00"
+        "updated_utc": "2026-12-06T04:01:12.386394+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 060330Z 26005KT 1400 R31/2000 HZ NSC 20/12 Q1018 BECMG 1500 HZ",
-        "obs_time": "2026-12-06T03:30:00.000Z",
+        "raw_metar": "METAR VERC 060400Z 28006KT 1500 HZ NSC 21/11 Q1018 NOSIG",
+        "obs_time": "2026-12-06T04:00:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 20,
-        "dewpoint_c": 12,
+        "temp_c": 21,
+        "dewpoint_c": 11,
         "qnh_hpa": 1018.0,
-        "wind_dir": 260,
-        "wind_speed_kt": 5,
+        "wind_dir": 280,
+        "wind_speed_kt": 6,
         "wind_gust_kt": null,
-        "visibility_sm": 0.87,
+        "visibility_sm": 0.93,
         "ceiling_ft": null,
-        "density_altitude_ft": 1223,
+        "density_altitude_ft": 1343,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-06T03:55:32.558381+00:00"
+        "updated_utc": "2026-12-06T04:01:12.386357+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 361,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-06T03:55:32.558402+00:00"
+        "updated_utc": "2026-12-06T04:01:12.386379+00:00"
       }
     }
   ]
