@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-07T02:01:27.978788+00:00",
+  "generated_at_utc": "2026-12-07T02:05:36.588100+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 070130Z 00000KT 0600 R16/1100 MIFG NSC 13/13 Q1013 NOSIG",
-        "obs_time": "2026-12-07T01:30:00.000Z",
+        "raw_metar": "METAR VEDG 070200Z 00000KT 0600 R16/1100 MIFG NSC 15/15 Q1014 NOSIG",
+        "obs_time": "2026-12-07T02:00:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 13,
-        "dewpoint_c": 13,
-        "qnh_hpa": 1013.0,
+        "temp_c": 15,
+        "dewpoint_c": 15,
+        "qnh_hpa": 1014.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
         "visibility_sm": 0.37,
         "ceiling_ft": null,
-        "density_altitude_ft": -122,
+        "density_altitude_ft": 81,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-07T02:01:27.978774+00:00"
+        "updated_utc": "2026-12-07T02:05:36.588066+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 383,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-07T02:01:27.978781+00:00"
+        "updated_utc": "2026-12-07T02:05:36.588093+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 900,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-07T02:01:27.978731+00:00"
+        "updated_utc": "2026-12-07T02:05:36.588081+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 070130Z 26004KT 1200 R25/2000 R07/2000 BR NSC 16/14 Q1012 NOSIG",
-        "obs_time": "2026-12-07T01:30:00.000Z",
+        "raw_metar": "METAR VEPT 070200Z 23004KT 1300 R25/1800 R07/2000 BR NSC 16/14 Q1012 BECMG 1500 BR",
+        "obs_time": "2026-12-07T02:00:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 16,
         "dewpoint_c": 14,
         "qnh_hpa": 1012.0,
-        "wind_dir": 260,
+        "wind_dir": 230,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 0.75,
+        "visibility_sm": 0.81,
         "ceiling_ft": null,
         "density_altitude_ft": 232,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-07T02:01:27.978763+00:00"
+        "updated_utc": "2026-12-07T02:05:36.588032+00:00"
       }
     }
   ]
