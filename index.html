@@ -3481,8 +3481,8 @@ const FP_PRINT_CSS = `
   .bar{position:sticky;top:0;background:#fff;padding:8px 0;margin-bottom:6px;border-bottom:1px solid #ddd}
   .bar button{font-size:13px;padding:7px 14px;cursor:pointer}
   td.raw{text-align:left;font-family:'Courier New',monospace;font-size:10.5px}
-  svg{width:100%;height:auto;border:1px solid #999;background:#fbfdff}
-  @media print{ .bar{display:none} body{margin:10mm} h2{break-after:avoid} table,svg{break-inside:avoid} }`;
+  svg.route-svg{width:100%;height:auto;border:1px solid #999;background:#fbfdff}
+  @media print{ .bar{display:none} body{margin:10mm} h2{break-after:avoid} table,svg.route-svg{break-inside:avoid} }`;
 
 function printPLOG(){
   if(!lastPLOG){ showToast('Generate a PLOG first'); return; }
@@ -3534,8 +3534,147 @@ function fpRouteSvg(pts, legs){
   g += `<g transform="translate(${W-30},34)"><path d="M0 -18 L7 6 L0 1 L-7 6 Z" fill="#333"/><text x="0" y="20" font-size="11" text-anchor="middle" font-weight="700">N</text></g>`;
   const pxPerNM = s / 60, nice = [5,10,20,25,50,100,200].find(n => n*pxPerNM >= W/7) || 200, len = nice*pxPerNM;
   g += `<g transform="translate(18,${H-18})"><rect x="0" y="-5" width="${len.toFixed(1)}" height="5" fill="#333"/><rect x="0" y="-5" width="${(len/2).toFixed(1)}" height="5" fill="#fff" stroke="#333"/><text x="${(len/2).toFixed(1)}" y="-9" font-size="10" text-anchor="middle">${nice} NM</text></g>`;
-  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">${g}</svg>`;
+  return `<svg class="route-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">${g}</svg>`;
 }
+/* Briefing-pack page chrome: a screen toolbar, an A4 "sheet" whose width equals the printable
+   width (so the map is the same size on screen and on paper), and print rules. */
+const FP_PACK_CSS = `
+  :root{--pw:190mm;--mh:165mm}
+  html,body{margin:0!important;background:#dde2e8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tools{position:sticky;top:0;z-index:3000;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:9px 16px;background:#16202b;color:#dbe4ee;font:13px Arial,Helvetica,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+  .tools button,.tools select{font:13px Arial,Helvetica,sans-serif;padding:6px 10px;border-radius:5px;border:1px solid #3b4b5c;background:#24313f;color:#e8eef5;cursor:pointer}
+  .tools button.pri{background:#00a8cc;border-color:#00a8cc;color:#04121c;font-weight:700}
+  .tools .seg{display:inline-flex} .tools .seg button{border-radius:0} .tools .seg button:first-child{border-radius:5px 0 0 5px}
+  .tools .seg button:last-child{border-radius:0 5px 5px 0;margin-left:-1px} .tools .seg button.on{background:#e8eef5;color:#16202b;font-weight:700}
+  .tools label{display:inline-flex;align-items:center;gap:6px}
+  #scRead{font-weight:700;color:#7fdcff}
+  .tools .hint{color:#8fa3b8;font-size:11.5px;flex-basis:100%}
+  .sheet{width:var(--pw);margin:18px auto 40px;padding:10mm;background:#fff;box-shadow:0 4px 26px rgba(0,0,0,.22)}
+  #packMap{width:100%;height:var(--mh);border:1px solid #888;background:#eef2f5}
+  #packMapFallback{display:none}
+  #routeSec.pg{break-before:page}
+  .map-cap{font-size:9.5px;color:#555;margin-top:4px;line-height:1.45}
+  .ctx span{position:absolute;left:6px;top:-7px;white-space:nowrap;font:600 9.5px Arial,sans-serif;color:#5c4600;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
+  .ctx span.ic{font-weight:700;font-size:10px;color:#3d2f00}
+  .ctx.nav i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:#8e3ccf;border:1px solid #fff;transform:rotate(45deg)}
+  .ctx.nav span{color:#5a1d8c}
+  .arr{position:absolute;left:0;top:0;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:11px solid #c2185b}
+  .leg{position:absolute;left:0;top:0;white-space:nowrap;font:700 11px Arial,sans-serif;color:#7a0d3a;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
+  .wp b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#fff;border:2.5px solid #c2185b;font:700 10.5px/15px Arial,sans-serif;color:#111;text-align:center;white-space:nowrap}
+  .wp span{position:absolute;left:13px;top:-21px;white-space:nowrap;font:700 12.5px Arial,sans-serif;color:#111;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 5px #fff}
+  .north{background:rgba(255,255,255,.88);padding:4px 7px 2px;border-radius:4px;text-align:center;font:700 11px Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)} .north b{display:block}
+  .nmscale{background:rgba(255,255,255,.88);padding:5px 8px 3px;border-radius:4px;font:700 10.5px Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .nmscale .sb{height:6px;border:1.5px solid #222;border-top:0;background:linear-gradient(90deg,#222 50%,#fff 50%);margin-bottom:2px}
+  @media print{
+    html,body{background:#fff}
+    .tools{display:none!important}
+    .sheet{width:auto;margin:0;padding:0;box-shadow:none}
+    .leaflet-control-zoom{display:none!important}
+    #packMap{break-inside:avoid}
+  }`;
+
+// Runs INSIDE the briefing-pack window (it is serialised with toString and uses THAT window's
+// Leaflet), so it may only use its argument D and that window's own globals.
+function fpPackMapInit(D){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const M_PER_PX = 0.0254 / 96;                       // one CSS pixel on paper, in metres
+  let map = null;
+  // A4 portrait (default): the map sits on page 1 under the flight details.
+  // A4 landscape: the text sections print first and the map gets a full landscape page of its own.
+  const setOrient = (o, userClick) => {
+    const land = o === 'landscape', root = document.documentElement.style, sec = $('routeSec');
+    const c = map && map.getCenter(), z = map && map.getZoom();
+    if(land) $('routeEnd').appendChild(sec); else $('routeHome').after(sec);
+    sec.classList.toggle('pg', land);
+    root.setProperty('--pw', land ? '277mm' : '190mm');
+    root.setProperty('--mh', land ? '160mm' : '165mm');
+    $('pageRule').textContent = `@page{size:A4 ${land ? 'landscape' : 'portrait'};margin:10mm}`;
+    document.querySelectorAll('[data-or]').forEach(b => b.classList.toggle('on', b.dataset.or === o));
+    if(map){ map.invalidateSize({ pan:false }); map.setView(c, z, { animate:false }); }
+    if(userClick) sec.scrollIntoView({ block:'start' });
+  };
+  document.querySelectorAll('[data-or]').forEach(b => b.addEventListener('click', () => setOrient(b.dataset.or, true)));
+  setOrient('portrait');
+
+  if(typeof L === 'undefined'){                       // no map library (offline): fall back to the schematic
+    $('packMap').style.display = 'none'; $('packMapFallback').style.display = 'block';
+    document.querySelectorAll('.map-only').forEach(e => e.style.display = 'none');
+    $('scRead').textContent = 'Basemap unavailable (offline?) — route schematic shown instead.';
+    return;
+  }
+  map = L.map('packMap', { zoomSnap:0, zoomDelta:0.5, wheelPxPerZoomLevel:110 });
+
+  // basemap
+  let base = null;
+  const bmSel = $('bmSel');
+  bmSel.innerHTML = D.basemaps.map(b => `<option value="${esc(b.key)}" ${b.key === D.defaultBase ? 'selected' : ''}>${esc(b.label)}</option>`).join('');
+  const setBase = key => { const b = D.basemaps.find(x => x.key === key) || D.basemaps[0];
+    if(base) map.removeLayer(base);
+    base = L.tileLayer(b.url, { attribution:b.attr, maxZoom:19, maxNativeZoom:b.max }).addTo(map); base.bringToBack(); };
+  bmSel.addEventListener('change', () => setBase(bmSel.value));
+  setBase(D.defaultBase);
+
+  // reference airfields (yellow) & navaids (purple)
+  D.airfields.forEach(a => {
+    L.circleMarker([a.la, a.lo], { radius: a.icao ? 4.5 : 3, color:'#5c4600', weight:1.2, fillColor:'#f0c040', fillOpacity:1, interactive:false }).addTo(map);
+    L.marker([a.la, a.lo], { interactive:false, keyboard:false, icon: L.divIcon({ className:'ctx', iconSize:[0,0], html:`<span class="${a.icao ? 'ic' : ''}">${esc(a.c)}</span>` }) }).addTo(map);
+  });
+  D.navaids.forEach(n => L.marker([n.la, n.lo], { interactive:false, keyboard:false,
+    icon: L.divIcon({ className:'ctx nav', iconSize:[0,0], html:`<i></i><span>${esc(n.c)}${n.f ? ' ' + esc(n.f) : ''}</span>` }) }).addTo(map));
+
+  // route: white casing + magenta course line (chart convention), arrows and MH/distance labels
+  const ll = D.pts.map(p => [p.lat, p.lng]);
+  L.polyline(ll, { color:'#fff', weight:8, opacity:.9, interactive:false }).addTo(map);
+  L.polyline(ll, { color:'#c2185b', weight:3.5, interactive:false }).addTo(map);
+  D.legs.forEach((l, i) => {
+    const a = D.pts[i], b = D.pts[i+1];
+    const pa = map.project([a.lat, a.lng], 10), pb = map.project([b.lat, b.lng], 10);   // Mercator is conformal: same angle at every zoom
+    const deg = Math.atan2(pb.y - pa.y, pb.x - pa.x) * 180 / Math.PI;
+    let tdeg = deg; if(tdeg > 90) tdeg -= 180; if(tdeg < -90) tdeg += 180;
+    const mid = [(a.lat + b.lat) / 2, (a.lng + b.lng) / 2];
+    L.marker(mid, { interactive:false, keyboard:false, icon: L.divIcon({ className:'', iconSize:[0,0],
+      html:`<div class="arr" style="transform:translate(-50%,-50%) rotate(${deg.toFixed(1)}deg)"></div>` }) }).addTo(map);
+    L.marker(mid, { interactive:false, keyboard:false, icon: L.divIcon({ className:'', iconSize:[0,0],
+      html:`<div class="leg" style="transform:translate(-50%,-50%) rotate(${tdeg.toFixed(1)}deg) translateY(-13px)">${esc(l.lbl)}</div>` }) }).addTo(map);
+  });
+  // waypoints — points at the same spot (a round trip) share one marker, e.g. "1/4 VEDK"
+  const spots = [];
+  D.pts.forEach((p, i) => { const s = spots.find(q => Math.abs(q.lat - p.lat) < 1e-6 && Math.abs(q.lng - p.lng) < 1e-6);
+    if(s){ s.nums.push(i+1); if(!s.names.includes(p.name)) s.names.push(p.name); } else spots.push({ lat:p.lat, lng:p.lng, nums:[i+1], names:[p.name] }); });
+  spots.forEach(s => L.marker([s.lat, s.lng], { interactive:false, keyboard:false, zIndexOffset:1000, icon: L.divIcon({ className:'wp', iconSize:[0,0],
+    html:`<b>${s.nums.join('/')}</b><span>${esc(s.names.join(' / '))}</span>` }) }).addTo(map));
+
+  // north arrow + nautical-mile scale bar + live print-scale readout
+  const Ctl = L.Control.extend({ onAdd(){ return this.options.el; } });
+  const north = L.DomUtil.create('div', 'north');
+  north.innerHTML = '<svg viewBox="0 0 20 30" width="16" height="24"><path d="M10 0 L18 22 L10 17 L2 22 Z" fill="#222"/></svg><b>N</b>';
+  new Ctl({ position:'topright', el:north }).addTo(map);
+  const scaleEl = L.DomUtil.create('div', 'nmscale');
+  new Ctl({ position:'bottomleft', el:scaleEl }).addTo(map);
+  const mpp = () => 40075016.686 * Math.cos(map.getCenter().lat * Math.PI / 180) / Math.pow(2, map.getZoom() + 8);
+  const round3 = n => { const p = Math.pow(10, Math.floor(Math.log10(n)) - 2); return Math.round(n / p) * p; };
+  const scSel = $('scSel'); let programmatic = false;
+  const readout = () => {
+    const m = mpp(), pxNM = 1852 / m, nice = [1,2,5,10,20,25,50,100,200].find(n => n * pxNM >= 80) || 200;
+    scaleEl.innerHTML = `<div class="sb" style="width:${(nice * pxNM).toFixed(0)}px"></div>${nice} NM`;
+    $('scRead').textContent = `Print scale ≈ 1:${round3(m / M_PER_PX).toLocaleString('en-US').replace(/,/g, ' ')}`;   // chart style: 1:500 000
+  };
+  map.on('moveend', readout);
+  map.on('zoomend', () => { if(!programmatic) scSel.value = 'custom'; readout(); });
+  const bounds = L.latLngBounds(ll);
+  // generous right/top margins: waypoint names sit to the upper-right of each point, the north arrow top-right
+  const fit = () => { programmatic = true; map.fitBounds(bounds, { paddingTopLeft:[45,60], paddingBottomRight:[115,50], animate:false }); programmatic = false; scSel.value = 'fit'; readout(); };
+  scSel.addEventListener('change', () => {
+    if(scSel.value === 'fit') return fit();
+    const denom = +scSel.value; if(!denom) return;
+    const c = map.getCenter(), z = Math.log2(40075016.686 * Math.cos(c.lat * Math.PI / 180) / (256 * denom * M_PER_PX));
+    programmatic = true; map.setView(c, z, { animate:false }); programmatic = false; scSel.value = String(denom); readout();
+  });
+  $('fitBtn').addEventListener('click', fit);
+  fit();
+}
+
 function fpBriefingHtml(BP){
   const { inp, P, ac, pts } = BP, now = Date.now();
   const nowIST = new Date(now + IST_MS).toISOString().slice(0,16).replace('T', ' ');
@@ -3545,8 +3684,33 @@ function fpBriefingHtml(BP){
   const metarRows = stations.map(s => `<tr><td><b>${fpEsc(s.icao)}</b></td><td>${s._dist_nm != null ? s._dist_nm.toFixed(0) + ' NM / ' + pad3(s._brg) + '°' : ''}</td><td>${fpEsc(s.flight_category || '')}</td><td class="raw">${fpEsc(s.raw_metar || '—')}</td></tr>`).join('');
   const routeTxt = pts.map(p => p.name).join(' – ');
   const blank = '<span style="display:inline-block;min-width:170px;border-bottom:1px solid #333">&nbsp;</span>';
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Briefing Pack — ${fpEsc(routeTxt)}</title><style>${FP_PRINT_CSS}</style></head><body>
-  <div class="bar"><button onclick="window.print()">Print / Save as PDF</button></div>
+  // Data for the live map in the pack (basemaps = the dashboard's own; Esri Topo prints best)
+  const routeNames = new Set(pts.map(p => p.name));
+  const BM_ORDER = ['esri-topo','carto-voyager','carto-light','esri-imagery','s2cloudless','esri-relief','carto-dark','esri-dark'];
+  const bmKeys = BM_ORDER.filter(k => BASEMAPS[k]).concat(Object.keys(BASEMAPS).filter(k => !BM_ORDER.includes(k)));
+  const D = {
+    pts: pts.map(p => ({ lat:p.lat, lng:p.lng, name:p.name })),
+    legs: P.legs.map(l => ({ lbl: `${pad3(l.mh)}°M · ${l.d.toFixed(0)} NM` })),
+    basemaps: bmKeys.map(k => ({ key:k, label: BASEMAPS[k].label + (/dark/.test(k) ? ' (prints dark)' : ''), url: BASEMAPS[k].url, attr: BASEMAPS[k].attr, max: BASEMAPS[k].max || 19 })),
+    defaultBase: BASEMAPS['esri-topo'] ? 'esri-topo' : bmKeys[0],
+    airfields: REF_AIRFIELDS.filter(a => !routeNames.has(a.c)).map(a => ({ la:a.la, lo:a.lo, c:a.c, icao:/^VE[A-Z0-9]{2}$/.test(a.c) })),
+    navaids: REF_NAVAIDS.filter(n => !routeNames.has(n.c)).map(n => ({ la:n.la, lo:n.lo, c:n.c, f:n.f }))
+  };
+  const LF = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min';
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Briefing Pack — ${fpEsc(routeTxt)}</title>
+  <style>${FP_PRINT_CSS}${FP_PACK_CSS}</style><style id="pageRule">@page{size:A4 portrait;margin:10mm}</style></head><body>
+  <div class="tools">
+    <button class="pri" onclick="window.print()">Print / Save as PDF</button>
+    <span class="seg"><button data-or="portrait">Portrait</button><button data-or="landscape">Landscape</button></span>
+    <label class="map-only">Basemap <select id="bmSel"></select></label>
+    <label class="map-only">Scale <select id="scSel">
+      <option value="fit">Fit route</option><option value="250000">1:250 000</option><option value="500000">1:500 000</option>
+      <option value="1000000">1:1 000 000</option><option value="custom" disabled>Custom (zoomed)</option></select></label>
+    <button class="map-only" id="fitBtn">Fit route</button>
+    <span id="scRead"></span>
+    <span class="hint">Drag the map to pan · scroll or ± to zoom · pick a chart scale or fit the route · for a true scale print on A4 at 100% (turn off "Fit to page").</span>
+  </div>
+  <div class="sheet">
   <h1>Jharkhand Flying Institute — VFR Briefing Pack</h1>
   <div class="sub">VEDK Dumka · generated ${nowIST} IST (${fmtUTC(now)}) · ${fpEsc(ac.name)}</div>
   ${isDemo ? '<div class="demo">DEMO DATA — the METARs below are built-in sample data, not real observations. Do not use for flight.</div>' : ''}
@@ -3558,8 +3722,13 @@ function fpBriefingHtml(BP){
     <div><b>Cruise / distance</b>${inp.alt} ft · ${P.totDist.toFixed(1)} NM · ${P.anyBad ? '—' : fmtMin(P.cumMin)}</div><div><b>Exercise</b>${blank}</div>
     <div><b>ETA destination</b>${P.anyBad ? '—' : fmtIST(P.arrUTC) + ' IST (' + fmtUTC(P.arrUTC) + ')'}</div><div><b>Authorising instructor</b>${blank}</div>
   </div>
+  <div id="routeHome"></div>
+  <div id="routeSec">
   <h2>Route</h2>
-  ${fpRouteSvg(pts, P.legs)}
+  <div id="packMap"></div>
+  <div id="packMapFallback">${fpRouteSvg(pts, P.legs)}</div>
+  <div class="map-cap">Course line magenta (great-circle legs) · headings magnetic · yellow = airfields, purple = navaids (OurAirports reference — verify against the AAI eAIP). Not a substitute for a current aeronautical chart.</div>
+  </div>
   <h2>Weather</h2>
   <table><thead><tr><th>Station</th><th>From VEDK</th><th>Cat</th><th>METAR</th></tr></thead><tbody>${metarRows || '<tr><td colspan="4">No METARs loaded</td></tr>'}</tbody></table>
   <div class="plog-note">${fpWindNote(P, inp)} TAF: not shown here — obtain from IMD / aviationweather.gov.</div>
@@ -3572,13 +3741,30 @@ function fpBriefingHtml(BP){
   <div class="sign"><div>PIC signature &amp; time</div><div>Authorising instructor signature &amp; time</div></div>
   <div class="foot">Advisory planning aid — not an official briefing. Verify against the AAI eAIP, NOTAMs, the POH and current meteorological information before flight.
     Winds: Open-Meteo.com (CC BY 4.0) where shown. Magnetic variation: World Magnetic Model 2025 (NOAA NCEI / BGS). Airfield &amp; navaid reference: OurAirports (public domain).</div>
+  <div id="routeEnd"></div>
+  </div>
+  <script>
+  // Load Leaflet without blocking the page: text & tables show at once; if the map library fails
+  // or is slow (> 10 s), the init falls back to the route schematic instead of a blank page.
+  (function(){
+    var D = ${JSON.stringify(D).replace(/</g, '\\u003c')}, init = ${fpPackMapInit.toString()}, done = false;
+    var go = function(){ if(done) return; done = true; init(D); };
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '${LF}.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = '${LF}.js'; js.onload = go; js.onerror = go;
+    setTimeout(go, 10000);
+    document.head.appendChild(js);
+  })();
+  <\/script>
   </body></html>`;
 }
 function openBriefingPack(){
   if(!lastPLOG){ showToast('Generate a PLOG first'); return; }
-  const w = window.open('', '_blank');
-  if(!w){ showToast('Allow pop-ups to open the briefing pack'); return; }
-  w.document.write(fpBriefingHtml(lastPLOG)); w.document.close(); w.focus();
+  // A self-contained blob page loads its map library & tiles like any normal page
+  // (a document.write'd about:blank window is an unreliable host for external scripts).
+  const url = URL.createObjectURL(new Blob([fpBriefingHtml(lastPLOG)], { type:'text/html' }));
+  const w = window.open(url, '_blank');
+  if(!w){ URL.revokeObjectURL(url); showToast('Allow pop-ups to open the briefing pack'); return; }
+  setTimeout(() => URL.revokeObjectURL(url), 30 * 60 * 1000);
 }
 
 (function initFlightPlan(){
