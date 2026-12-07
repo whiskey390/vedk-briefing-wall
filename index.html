@@ -207,10 +207,16 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
 /* SIDEBAR */
 .sb{
   width:var(--sbw);flex-shrink:0;background:var(--bg-panel);
-  border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;
+  border-right:1px solid var(--border);display:flex;flex-direction:column;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:rgba(0,200,240,.45) transparent;
   transition:width .28s ease,opacity .2s;
 }
-.sb.hide{width:0;opacity:0;pointer-events:none}
+.sb::-webkit-scrollbar{width:10px}
+.sb::-webkit-scrollbar-track{background:rgba(127,160,200,.06)}
+.sb::-webkit-scrollbar-thumb{background:rgba(0,200,240,.38);border-radius:5px;border:2px solid var(--bg-panel)}
+.sb::-webkit-scrollbar-thumb:hover{background:rgba(0,200,240,.7)}
+.sb.hide{width:0;opacity:0;pointer-events:none;overflow:hidden}
 .ps{border-bottom:1px solid var(--border);flex-shrink:0}
 .ps-h{
   padding:10px 12px;display:flex;align-items:center;gap:8px;
@@ -400,7 +406,7 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
 .daylight-lbl{font-family:var(--fm);font-size:9px;color:var(--text-lo);text-align:center;margin-top:4px}
 
 /* Sidebar footer */
-.sb-foot{margin-top:auto;border-top:1px solid var(--border);padding:7px 10px;flex-shrink:0;display:flex;gap:0}
+.sb-foot{margin-top:auto;border-top:1px solid var(--border);padding:7px 10px;flex-shrink:0;display:flex;gap:0;position:sticky;bottom:0;background:var(--bg-panel);z-index:2}
 .sb-stat{flex:1;text-align:center;padding:3px 0;border-right:1px solid var(--border)}
 .sb-stat:last-child{border-right:none}
 .sb-stat .v{font-family:var(--fm);font-size:14px;color:var(--accent);display:block}
@@ -533,7 +539,7 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
 .wx-hint{font-size:9.5px;color:var(--text-lo);line-height:1.55;margin-top:11px}
 .wx-hint i{color:var(--mvfr);margin-right:3px}
 /* Windy interactive forecast overlay (covers the map area on demand) */
-.windy-overlay{position:absolute;inset:0;z-index:650;background:var(--bg-panel);display:none;flex-direction:column}
+.windy-overlay{position:absolute;inset:0;z-index:1100;background:var(--bg-panel);display:none;flex-direction:column}
 .windy-overlay.show{display:flex}
 .windy-bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(var(--panel-rgb),.97);border-bottom:1px solid var(--mvfr);flex-shrink:0}
 .windy-title{font-family:var(--fn);font-size:12px;font-weight:600;color:var(--text-hi)}
@@ -543,6 +549,88 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
 .windy-x:hover{border-color:var(--accent3);color:var(--accent3)}
 .windy-overlay iframe{flex:1;width:100%;border:0;background:#0a1520}
 
+/* VFR Flight Plan (PLOG) — sidebar panel */
+.fp-panel{padding:10px 12px}
+.fp-lay{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);color:var(--text-mid);cursor:pointer;font-family:var(--fn);font-size:11px;font-weight:600;transition:all .15s}
+.fp-lay:hover{border-color:var(--accent);color:var(--text-hi)}
+.fp-lay.on{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.fp-routestat{font-family:var(--fm);font-size:9.5px;color:var(--text-lo);margin:7px 0 2px;line-height:1.5}
+.fp-sec-h{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--text-lo);margin:13px 0 7px;border-top:1px solid var(--border);padding-top:10px}
+.fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.fp-grid label{display:flex;flex-direction:column;gap:3px;font-family:var(--fm);font-size:8.5px;color:var(--text-lo);text-transform:uppercase;letter-spacing:.4px}
+.fp-grid input{background:var(--bg-input);border:1px solid var(--border);color:var(--text-hi);padding:5px 7px;border-radius:var(--r);font-family:var(--fm);font-size:11px;outline:none}
+.fp-grid input:focus{border-color:var(--accent)}
+.fp-sel{width:100%;background:var(--bg-input);border:1px solid var(--border);color:var(--text-hi);padding:6px 8px;border-radius:var(--r);font-family:var(--fn);font-size:11px;outline:none;margin-bottom:7px}
+.fp-ac-actions{display:flex;gap:5px;margin-top:7px}
+.fp-ac-actions button{flex:1;background:var(--bg-card);border:1px solid var(--border);color:var(--text-mid);cursor:pointer;font-family:var(--fn);font-size:9px;font-weight:600;padding:5px 3px;border-radius:var(--r);transition:all .15s}
+.fp-ac-actions button:hover{border-color:var(--accent);color:var(--text-hi)}
+.fp-gen{width:100%;margin-top:13px;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;background:var(--accent);border:none;border-radius:var(--r);color:#07131f;cursor:pointer;font-family:var(--fn);font-size:12px;font-weight:700;transition:transform .12s}
+.fp-gen:hover{transform:translateY(-1px)}
+.fp-hint{font-size:9px;color:var(--text-lo);line-height:1.55;margin-top:9px}
+.fp-hint i{color:var(--accent);margin-right:3px}
+/* PLOG output overlay (covers the map on demand) */
+.plog-overlay{position:absolute;inset:0;z-index:1100;background:var(--bg-panel);display:none;flex-direction:column}
+.plog-overlay.show{display:flex}
+.plog-bar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:rgba(var(--panel-rgb),.97);border-bottom:1px solid var(--accent);flex-shrink:0;flex-wrap:wrap}
+.plog-title{font-family:var(--fn);font-size:13px;font-weight:700;color:var(--text-hi)}
+.plog-title b{color:var(--accent)}
+.plog-sub{font-family:var(--fm);font-size:9.5px;color:var(--text-lo)}
+.plog-btn{display:inline-flex;align-items:center;gap:5px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-mid);cursor:pointer;font-family:var(--fn);font-size:11px;font-weight:600;padding:6px 11px;border-radius:var(--r);transition:all .15s}
+.plog-btn:hover{border-color:var(--accent);color:var(--text-hi)}
+.plog-bar .plog-btn.push{margin-left:auto}
+.plog-scroll{flex:1;overflow:auto;padding:14px}
+.plog-table{width:100%;border-collapse:collapse;font-family:var(--fm);font-size:11px;color:var(--text-hi)}
+.plog-table th{background:var(--bg-card);color:var(--text-lo);font-weight:600;text-transform:uppercase;font-size:8px;letter-spacing:.5px;padding:7px 5px;border:1px solid var(--border);position:sticky;top:0;line-height:1.2}
+.plog-table td{padding:6px 5px;border:1px solid var(--border);text-align:center;white-space:nowrap}
+.plog-table td:nth-child(2){text-align:left}
+.plog-table tr.plog-bad td{background:rgba(255,106,61,.14);color:#ff9f7a}
+.plog-sum{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.plog-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:9px 13px;min-width:112px}
+.plog-card .pc-l{font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-lo)}
+.plog-card .pc-v{font-family:var(--fm);font-size:15px;font-weight:700;color:var(--text-hi);margin-top:3px}
+.plog-card.ok .pc-v{color:var(--accent2)}
+.plog-card.bad .pc-v{color:var(--accent3)}
+.plog-warn{margin-top:12px;padding:9px 12px;border-radius:var(--r);background:rgba(255,106,61,.1);border:1px solid rgba(255,106,61,.4);color:#ff9f7a;font-size:10.5px;line-height:1.5}
+.plog-warn i{margin-right:5px}
+/* VFR Flight Plan — Phase 2: route list, saved routes, wind status */
+.fp-rl{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.fp-rl-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto 20px;align-items:center;gap:6px;padding:4px 6px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r)}
+.fp-rl-n{font-family:var(--fm);font-size:10px;font-weight:700;color:#07131f;background:#fff;border:2px solid #00c8f0;border-radius:50%;width:19px;height:19px;line-height:15px;text-align:center}
+.fp-rl-n.snap{border-color:#f0c040;background:#fff6d6}
+.fp-rl-row input{min-width:0;width:100%;background:transparent;border:1px solid transparent;color:var(--text-hi);font-family:var(--fm);font-size:11px;font-weight:600;padding:3px 4px;border-radius:3px;outline:none}
+.fp-rl-row input:hover{border-color:var(--border)}
+.fp-rl-row input:focus{border-color:var(--accent);background:var(--bg-input)}
+.fp-rl-c{font-family:var(--fm);font-size:8.5px;line-height:1.35;color:var(--text-lo);white-space:nowrap;text-align:right}
+.fp-rl-x{background:none;border:none;color:var(--text-lo);cursor:pointer;font-size:11px;padding:2px}
+.fp-rl-x:hover{color:var(--accent3)}
+.fp-btn-row,.fp-saved{display:flex;gap:5px;margin-top:7px}
+.fp-btn-row button,.fp-saved button{flex:1;background:var(--bg-card);border:1px solid var(--border);color:var(--text-mid);cursor:pointer;font-family:var(--fn);font-size:9.5px;font-weight:600;padding:5px 4px;border-radius:var(--r);transition:all .15s}
+.fp-saved button{flex:0 0 30px}
+.fp-btn-row button:hover,.fp-saved button:hover{border-color:var(--accent);color:var(--text-hi)}
+.fp-saved select{flex:1;min-width:0;background:var(--bg-input);border:1px solid var(--border);color:var(--text-hi);padding:5px 6px;border-radius:var(--r);font-family:var(--fn);font-size:10.5px;outline:none}
+.fp-grid select{background:var(--bg-input);border:1px solid var(--border);color:var(--text-hi);padding:5px 6px;border-radius:var(--r);font-family:var(--fn);font-size:10.5px;outline:none;text-transform:none;letter-spacing:0}
+.fp-grid .fp-span2{grid-column:1/-1}
+.fp-status{font-family:var(--fm);font-size:9.5px;line-height:1.5;margin-top:8px;padding:6px 8px;border-radius:var(--r);background:var(--bg-card);border:1px solid var(--border);color:var(--text-mid)}
+.fp-status.ok{border-color:rgba(0,232,150,.35);color:var(--accent2)}
+.fp-status.warn{border-color:rgba(240,192,64,.5);color:var(--accent5)}
+.fp-status.err{border-color:rgba(255,106,61,.5);color:#ff9f7a}
+.fp-status button{background:none;border:none;color:var(--accent);cursor:pointer;font-family:var(--fm);font-size:9.5px;text-decoration:underline;padding:0}
+.fp-routestat b{color:var(--accent)}
+/* Map: route waypoints & reference airfields/navaids */
+.wp-ico{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #00c8f0;color:#07131f;font:700 10px/18px var(--fm);text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.55)}
+.wp-ico.snap{border-color:#f0c040;background:#fff6d6}
+.wp-ico.edit{cursor:grab}
+.ref-nav{width:9px;height:9px;transform:rotate(45deg);background:#c97aff;border:1.5px solid #fff;box-shadow:0 0 4px rgba(0,0,0,.6);cursor:pointer}
+/* While editing a route only route elements & reference points take the mouse;
+   station dots, the VEDK marker etc. let clicks fall through to the map (which then snaps). */
+.route-edit .leaflet-marker-pane .leaflet-interactive:not(.fp-int),
+.route-edit .leaflet-overlay-pane .leaflet-interactive:not(.fp-int){pointer-events:none!important}
+/* PLOG overlay additions */
+.plog-note{font-family:var(--fm);font-size:9.5px;color:var(--text-lo);margin-top:9px;line-height:1.6}
+.plog-table td.wv{color:var(--accent5)}
+.plog-table .man,.plog-note .man{color:var(--accent3);font-weight:700}
+.plog-btn.pri{background:var(--accent);border-color:var(--accent);color:#07131f}
+.plog-btn.pri:hover{color:#07131f;filter:brightness(1.08)}
 /* Measure / route planning box */
 .measure-box{
   position:absolute;bottom:18px;right:58px;z-index:500;width:250px;
@@ -968,6 +1056,75 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
       </div>
     </div>
 
+    <!-- VFR Flight Plan (PLOG) panel -->
+    <div class="ps">
+      <div class="ps-h closed" onclick="togglePs('psPlog',this)">
+        <i class="fa-solid fa-route ico"></i>
+        <span>VFR Flight Plan · PLOG</span>
+        <i class="fa-solid fa-chevron-down chev"></i>
+      </div>
+      <div class="ps-b shut" id="psPlog">
+        <div class="fp-panel">
+          <button class="fp-lay" id="fpLayBtn" onclick="fpToggleRoute()"><i class="fa-solid fa-ruler"></i> <span id="fpLayLbl">Lay / edit route on map</span></button>
+          <div class="fp-routestat" id="fpRouteStat">No route yet — click "Lay / edit route", then click points on the map.</div>
+          <div class="fp-rl" id="fpRouteList"></div>
+          <div class="fp-btn-row">
+            <button onclick="fpReverseRoute()" title="Reverse the route (return leg)"><i class="fa-solid fa-right-left"></i> Reverse</button>
+            <button onclick="fpClearRoute()" title="Remove all waypoints"><i class="fa-solid fa-eraser"></i> Clear</button>
+          </div>
+          <div class="fp-saved">
+            <select id="fpSavedSel" title="Saved routes" aria-label="Saved routes"></select>
+            <button onclick="fpLoadRoute()" title="Load the selected route"><i class="fa-solid fa-folder-open"></i></button>
+            <button onclick="fpSaveRoute()" title="Save the current route"><i class="fa-solid fa-floppy-disk"></i></button>
+            <button onclick="fpDeleteRoute()" title="Delete the selected route"><i class="fa-solid fa-trash"></i></button>
+          </div>
+
+          <div class="fp-sec-h">Aircraft</div>
+          <select class="fp-sel" id="fpAircraft" onchange="fpAircraftChanged()" aria-label="Aircraft"></select>
+          <div class="fp-grid">
+            <label>Cruise TAS (kt)<input type="number" id="fpTas" min="30" max="400" step="1" oninput="fpInput()"/></label>
+            <label>Fuel flow (L/h)<input type="number" id="fpFf" min="1" max="200" step="0.5" oninput="fpInput()"/></label>
+            <label>Usable fuel (L)<input type="number" id="fpUsable" min="1" max="1000" step="1" oninput="fpInput()"/></label>
+            <label>Reserve (min)<input type="number" id="fpReserve" min="0" max="120" step="5" oninput="fpInput()"/></label>
+          </div>
+          <div class="fp-ac-actions">
+            <button onclick="fpSaveAircraft()"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+            <button onclick="fpNewAircraft()"><i class="fa-solid fa-plus"></i> New</button>
+            <button onclick="fpDeleteAircraft()"><i class="fa-solid fa-trash"></i> Delete</button>
+          </div>
+
+          <div class="fp-sec-h">Wind &amp; variation</div>
+          <div class="fp-grid">
+            <label class="fp-span2">Wind source
+              <select id="fpWindSrc" onchange="fpWindSrcChanged()">
+                <option value="fc" selected>Forecast per leg — Open-Meteo</option>
+                <option value="man">Manual — one wind for all legs</option>
+              </select></label>
+            <label>Wind dir (°T)<input type="number" id="fpWindDir" value="270" min="0" max="360" step="1" oninput="fpInput()"/></label>
+            <label>Wind speed (kt)<input type="number" id="fpWindSpd" value="10" min="0" max="200" step="1" oninput="fpInput()"/></label>
+            <label>Variation
+              <select id="fpVarMode" onchange="fpInput()">
+                <option value="auto" selected>Auto · WMM2025</option>
+                <option value="man">Manual</option>
+              </select></label>
+            <label>Manual var (°E)<input type="number" id="fpVar" value="0" min="-30" max="30" step="0.1" oninput="fpInput()"/></label>
+          </div>
+          <div class="fp-status" id="fpWindStatus"></div>
+
+          <div class="fp-sec-h">Flight</div>
+          <div class="fp-grid">
+            <label>Dep date<input type="date" id="fpDate" oninput="fpInput()"/></label>
+            <label>Dep time (IST)<input type="time" id="fpDep" value="06:00" oninput="fpInput()"/></label>
+            <label>Cruise alt (ft)<input type="number" id="fpAlt" value="2500" min="0" max="18000" step="500" oninput="fpInput()"/></label>
+            <label>Taxi fuel (L)<input type="number" id="fpTaxi" value="3" min="0" max="50" step="0.5" oninput="fpInput()"/></label>
+          </div>
+
+          <button class="fp-gen" onclick="generatePLOG()"><i class="fa-solid fa-table-list"></i> Generate PLOG</button>
+          <div class="fp-hint"><i class="fa-solid fa-circle-info"></i> VFR nav log. Forecast winds are fetched per leg at cruise altitude and each leg's time; the manual wind is the fallback. Variation is computed from WMM2025 at each leg. Aircraft defaults are editable — <b>confirm TAS &amp; fuel against the POH</b>.</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Runway preference panel -->
     <div class="ps">
       <div class="ps-h closed" onclick="togglePs('psRwy',this)">
@@ -1142,6 +1299,20 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
         <input type="number" id="measureGS" value="100" min="30" max="500" step="5" oninput="measureGS=parseFloat(this.value)||100;renderMeasure()"/>
         <span>kt</span>
       </div>
+    </div>
+
+    <!-- VFR PLOG output overlay -->
+    <div class="plog-overlay" id="plogOverlay">
+      <div class="plog-bar">
+        <i class="fa-solid fa-route" style="color:var(--accent)"></i>
+        <span class="plog-title">VFR PLOG · <b id="plogAcName">—</b></span>
+        <span class="plog-sub" id="plogSub"></span>
+        <button class="plog-btn push" onclick="fpEditRoute()" title="Close the PLOG and edit the route on the map"><i class="fa-solid fa-pen-ruler"></i> Edit route</button>
+        <button class="plog-btn" onclick="printPLOG()"><i class="fa-solid fa-print"></i> Print PLOG</button>
+        <button class="plog-btn pri" onclick="openBriefingPack()"><i class="fa-solid fa-file-lines"></i> Briefing pack</button>
+        <button class="plog-btn" onclick="closePLOG()"><i class="fa-solid fa-xmark"></i> Close</button>
+      </div>
+      <div class="plog-scroll" id="plogScroll"></div>
     </div>
   </div>
 </div>
@@ -2174,65 +2345,74 @@ function toggleMeasure(){
   measureMode = !measureMode;
   document.getElementById('btnMeasure').classList.toggle('on', measureMode);
   document.getElementById('measureBox').classList.toggle('show', measureMode);
-  if(MAP) MAP.getContainer().style.cursor = measureMode ? 'crosshair' : '';
-  if(!measureMode){ /* keep points but hide box */ }
-  else { renderMeasure(); }
+  if(MAP){ MAP.getContainer().style.cursor = measureMode ? 'crosshair' : ''; MAP.getContainer().classList.toggle('route-edit', measureMode); }
+  if(typeof fpShowRefLayer === 'function') fpShowRefLayer(measureMode);
+  renderMeasure();   // re-draws waypoints draggable / fixed to match the mode
 }
-
 function onMapClick(e){
   if(!measureMode) return;
-  measurePts.push(e.latlng);
+  const p = (typeof fpSnap === 'function' && fpSnap(e.latlng)) || L.latLng(e.latlng.lat, e.latlng.lng);
+  measurePts.push(p);
   renderMeasure();
 }
-
 function renderMeasure(){
   if(!measureLayer) return;
   measureLayer.clearLayers();
+  fpLegLines = [];
   const body = document.getElementById('measureBody');
 
   if(measurePts.length === 0){
     body.innerHTML = `<div class="measure-hint">Click points on the map to lay a route. Distances, true track and ETE appear here.</div>`;
+    if(typeof fpOnRouteChange === 'function') fpOnRouteChange();
     return;
   }
 
-  // Draw the polyline + numbered vertices
-  if(measurePts.length >= 2){
-    L.polyline(measurePts, { color:'#00c8f0', weight:2.5, dashArray:'6,5', opacity:.9 }).addTo(measureLayer);
+  // Legs: a visible dashed line plus a wide invisible "hit" line — click it to insert a waypoint
+  for(let i = 1; i < measurePts.length; i++){
+    const seg = [measurePts[i-1], measurePts[i]];
+    const vis = L.polyline(seg, { color:'#00c8f0', weight:2.5, dashArray:'6,5', opacity:.9, interactive:false }).addTo(measureLayer);
+    const hit = L.polyline(seg, { color:'#00c8f0', weight:16, opacity:0, interactive:measureMode, bubblingMouseEvents:false, className:'fp-int' }).addTo(measureLayer);
+    if(measureMode){
+      hit.bindTooltip('Click to insert a waypoint', { sticky:true, direction:'top', opacity:.85 });
+      hit.on('click', ev => { L.DomEvent.stopPropagation(ev); fpInsertAt(i, ev.latlng); });
+    }
+    fpLegLines.push({ vis, hit });
   }
+  // Waypoints: numbered, draggable while editing, right-click to delete
   measurePts.forEach((pt, i) => {
-    L.circleMarker(pt, { radius:5, color:'#00c8f0', fillColor:'#fff', fillOpacity:1, weight:2 }).addTo(measureLayer);
+    const m = L.marker(pt, {
+      icon: L.divIcon({ className:'fp-int', html:`<div class="wp-ico${pt.snap ? ' snap' : ''}${measureMode ? ' edit' : ''}">${i+1}</div>`, iconSize:[22,22], iconAnchor:[11,11] }),
+      draggable: measureMode, keyboard:false, autoPan:true, zIndexOffset:1000 });
+    m.bindTooltip(`<b>${fpEsc(wpName(i))}</b>${pt.full ? ' · ' + fpEsc(pt.full) : ''}`, { direction:'top', offset:[0,-10], opacity:.92 });
+    if(measureMode){
+      m.on('drag',    ev => fpDragUpdate(i, ev.target.getLatLng()));
+      m.on('dragend', ev => fpDragEnd(i, ev.target.getLatLng()));
+      m.on('contextmenu', ev => { L.DomEvent.stopPropagation(ev); fpDeleteWp(i); });
+    }
+    m.addTo(measureLayer);
   });
 
-  // Build legs
-  let total = 0;
-  let rows = '';
+  // Leg readout in the map box
+  let total = 0, rows = '';
   for(let i = 1; i < measurePts.length; i++){
     const a = measurePts[i-1], b = measurePts[i];
-    const d = distNM(a.lat, a.lng, b.lat, b.lng);
-    const brg = bearingTo(a.lat, a.lng, b.lat, b.lng);
+    const d = distNM(a.lat, a.lng, b.lat, b.lng), brg = bearingTo(a.lat, a.lng, b.lat, b.lng);
     total += d;
     rows += `<div class="measure-leg"><span class="ml-n">${i}</span><span class="ml-d">${d.toFixed(1)} NM</span><span class="ml-b">${brg.toFixed(0).padStart(3,'0')}°T</span></div>`;
   }
-
   const eteMin = measureGS > 0 ? (total / measureGS) * 60 : 0;
-  const eteH = Math.floor(eteMin / 60);
-  const eteM = Math.round(eteMin % 60);
+  const eteH = Math.floor(eteMin / 60), eteM = Math.round(eteMin % 60);
   const eteTxt = eteH > 0 ? `${eteH}h ${eteM}m` : `${eteM} min`;
-
-  let totalHtml = '';
-  if(measurePts.length >= 2){
-    totalHtml = `
-      <div class="measure-total">
-        <div class="mt-row"><span>Total distance</span><b>${total.toFixed(1)} NM</b></div>
-        <div class="mt-row"><span>ETE @ ${measureGS} kt</span><b>${eteTxt}</b></div>
-      </div>`;
-  } else {
-    totalHtml = `<div class="measure-hint" style="margin-top:6px">Click a second point to measure the first leg.</div>`;
-  }
-
-  body.innerHTML = (rows || '') + totalHtml;
+  const totalHtml = measurePts.length >= 2
+    ? `<div class="measure-total">
+         <div class="mt-row"><span>Total distance</span><b>${total.toFixed(1)} NM</b></div>
+         <div class="mt-row"><span>ETE @ ${measureGS} kt</span><b>${eteTxt}</b></div>
+       </div>`
+    : `<div class="measure-hint" style="margin-top:6px">Click a second point to measure the first leg.</div>`;
+  const tip = measureMode ? `<div class="measure-hint" style="margin-top:6px">Drag a point to move it · click a leg to insert · right-click a point to delete. Yellow = airfields, purple = navaids (click to add).</div>` : '';
+  body.innerHTML = rows + totalHtml + tip;
+  if(typeof fpOnRouteChange === 'function') fpOnRouteChange();
 }
-
 function clearMeasure(){
   measurePts = [];
   if(measureLayer) measureLayer.clearLayers();
@@ -2449,9 +2629,21 @@ function toggleLayer(key){
 function togglePs(id, head){
   const b = document.getElementById(id);
   if(!b) return;
-  const shut = b.classList.toggle('shut');
-  head.classList.toggle('closed', shut);
+  const opening = b.classList.contains('shut');
+  clearTimeout(b._psT);
+  if(opening){
+    b.classList.remove('shut');
+    b.style.maxHeight = b.scrollHeight + 'px';            // animate to the real content height…
+    b._psT = setTimeout(() => { if(!b.classList.contains('shut')) b.style.maxHeight = 'none'; }, 280);  // …then never clip
+  } else {
+    b.style.maxHeight = b.scrollHeight + 'px';
+    void b.offsetHeight;                                   // reflow so the collapse animates
+    b.classList.add('shut');
+  }
+  if(head) head.classList.toggle('closed', !opening);
 }
+// Panels open at start-up must not clip growing content: the sidebar itself is the one scroll area
+document.querySelectorAll('.ps-b:not(.shut)').forEach(b => { b.style.maxHeight = 'none'; });
 function toggleSb(){
   const sb = document.getElementById('sb');
   sb.classList.toggle('hide');
@@ -2798,6 +2990,601 @@ function closeWindy(){
 (function initWeatherControls(){
   const op = document.getElementById('wxOpacity');
   if(op) op.value = owm.opacity;
+})();
+
+/* ═══════════════════════════════════════
+   VFR FLIGHT PLAN · WIND-CORRECTED PLOG  (Phase 2)
+   ──────────────────────────────────────
+   Route editor on the map (add / drag / insert / delete / rename / reverse,
+   snap to airfields & navaids, saved routes), per-leg forecast winds
+   (Open-Meteo, interpolated to cruise altitude and each leg's mid-time),
+   automatic magnetic variation (WMM2025), nav log, and a printable
+   briefing pack.
+   Conventions: courses & winds TRUE; variation +E, magnetic = true − var
+   ("East is least"); fuel in litres; departure time entered in IST.
+═══════════════════════════════════════ */
+// Reference points within ~260 NM of VEDK — OurAirports open data (public domain), extracted Dec 2026.
+// Reference only: verify identifiers, positions and navaid status against the AAI eAIP before flight.
+const REF_AIRFIELDS = [{"c":"VEDK","n":"Sido Kanhu Airport","la":24.2297,"lo":87.2697,"e":470,"t":"S"},{"c":"SURICHUA","n":"Surichua Air Base","la":24.18824,"lo":87.70172,"e":280,"t":"S"},{"c":"VEDO","n":"Deoghar Airport","la":24.44684,"lo":86.70495,"e":361,"t":"S"},{"c":"VEDG","n":"Kazi Nazrul Islam Airport","la":23.6225,"lo":87.243,"e":300,"t":"M"},{"c":"DURGAPUR","n":"Durgapur Steel Plant Airport","la":23.58331,"lo":87.33979,"e":290,"t":"S"},{"c":"VE23","n":"Burnpur Airport","la":23.6315,"lo":86.9755,"e":310,"t":"S"},{"c":"VEPH","n":"Panagarh Air Force Station","la":23.4743,"lo":87.4275,"e":240,"t":"M"},{"c":"VEDB","n":"Dhanbad Airport","la":23.834,"lo":86.4253,"e":847,"t":"M"},{"c":"VE41","n":"Giridih Airport","la":24.2019,"lo":86.2898,"e":1000,"t":"S"},{"c":"BHAGALPUR","n":"Bhagalpur Airport","la":25.24954,"lo":87.01198,"e":null,"t":"S"},{"c":"VEMH","n":"Malda Airport","la":25.01018,"lo":88.12692,"e":79,"t":"S"},{"c":"VEBK","n":"Bokaro Airport","la":23.6435,"lo":86.1489,"e":715,"t":"S"},{"c":"VEPU","n":"Purnea Airport","la":25.7596,"lo":87.41,"e":129,"t":"S"},{"c":"ULAO","n":"Ulao Aerodrome","la":25.42788,"lo":86.08819,"e":null,"t":"S"},{"c":"VEBG","n":"Balurghat Airport","la":25.2617,"lo":88.7956,"e":78,"t":"S"},{"c":"VEJS","n":"Sonari Airport","la":22.81371,"lo":86.16898,"e":475,"t":"M"},{"c":"VEPI","n":"Barrackpore Air Force Station","la":22.781,"lo":88.3592,"e":18,"t":"S"},{"c":"SAHARSA","n":"Saharsa Airport","la":25.89221,"lo":86.58302,"e":null,"t":"S"},{"c":"VECK","n":"Chakulia Airport","la":22.46363,"lo":86.70522,"e":430,"t":"S"},{"c":"VEDX","n":"Kharagpur Airport / Kalaikunda Air Force Station","la":22.3395,"lo":87.2145,"e":200,"t":"S"},{"c":"VECC","n":"Netaji Subhash Chandra Bose International Airport","la":22.65401,"lo":88.44765,"e":16,"t":"L"},{"c":"VEKG","n":"Kishanganj Airport","la":26.07584,"lo":87.93965,"e":139,"t":"S"},{"c":"VEBA","n":"Behala Airport","la":22.50423,"lo":88.29343,"e":10,"t":"S"},{"c":"VERC","n":"Birsa Munda Airport","la":23.3143,"lo":85.3217,"e":2148,"t":"M"},{"c":"VEGY","n":"Gaya Airport","la":24.7443,"lo":84.9512,"e":380,"t":"M"},{"c":"VEDH","n":"Darbhanga Airport","la":26.1928,"lo":85.9169,"e":156,"t":"M"},{"c":"MADHUBANI","n":"Madhubani Airport","la":26.32917,"lo":86.06,"e":null,"t":"S"},{"c":"VEPT","n":"Jay Prakash Narayan Airport","la":25.5913,"lo":85.088,"e":170,"t":"M"},{"c":"VEBT","n":"Bihta Air Force Station","la":25.59124,"lo":84.88312,"e":194,"t":"S"},{"c":"NOAMUNDI","n":"Noamundi Airport","la":22.19222,"lo":85.54889,"e":1402,"t":"S"},{"c":"VEMZ","n":"Muzaffarpur Airport","la":26.1191,"lo":85.3137,"e":174,"t":"M"},{"c":"VEBD","n":"Bagdogra Airport","la":26.6812,"lo":88.3286,"e":412,"t":"L"},{"c":"VEBL","n":"Barbil Tonto Airstrip","la":22.04583,"lo":85.37347,"e":null,"t":"S"},{"c":"VECO","n":"Cooch Behar Airport","la":26.3305,"lo":89.4672,"e":138,"t":"S"},{"c":"VE54","n":"Daltonganj Airport","la":24.0193,"lo":84.0951,"e":803,"t":"S"},{"c":"VEKJ","n":"Kendujhar Airport","la":21.69667,"lo":85.58167,"e":null,"t":"S"},{"c":"VERK","n":"Rourkela Airport","la":22.25657,"lo":84.81519,"e":659,"t":"M"},{"c":"VERU","n":"Rupsi Airport","la":26.14187,"lo":89.90789,"e":131,"t":"S"},{"c":"VEHX","n":"Hashimara Air Force Station","la":26.6983,"lo":89.3691,"e":340,"t":"M"},{"c":"BALJEK","n":"Baljek Airport","la":25.66149,"lo":90.34504,"e":null,"t":"S"},{"c":"VEPY","n":"Pakyong Airport","la":27.2313,"lo":88.5872,"e":4590,"t":"S"},{"c":"VERL","n":"Raxaul Airport","la":26.9667,"lo":84.8333,"e":259,"t":"S"},{"c":"BIRASAL","n":"Birasal Airport","la":20.98366,"lo":85.68162,"e":240,"t":"S"},{"c":"ANDHAU","n":"Andhau Airfield","la":25.6155,"lo":83.56064,"e":null,"t":"S"},{"c":"VEAT","n":"Agartala - Maharaja Bir Bikram Airport","la":23.887,"lo":91.2404,"e":46,"t":"M"},{"c":"VEJH","n":"Jharsuguda Airport","la":21.9135,"lo":84.0504,"e":751,"t":"S"},{"c":"MUIRPUR","n":"Muirpur Airport","la":24.1252,"lo":83.0406,"e":1122,"t":"S"},{"c":"VE62","n":"Cuttack Airport / Charbatia Air Force Station","la":20.5496,"lo":85.8863,"e":115,"t":"S"},{"c":"SAVITRI","n":"Savitri Jindal Airport","la":20.91005,"lo":85.03667,"e":623,"t":"S"},{"c":"VEAP","n":"Maa Mahamaya Airport","la":22.98753,"lo":83.19612,"e":1930,"t":"M"},{"c":"VEKW","n":"Khowai Airport","la":24.0619,"lo":91.6039,"e":95,"t":"S"},{"c":"VEKI","n":"Kushinagar International Airport","la":26.77653,"lo":83.88921,"e":266,"t":"M"},{"c":"VEHK","n":"Hirakud Airport","la":21.5802,"lo":84.0057,"e":658,"t":"S"},{"c":"VEKM","n":"Kamalpur Airport","la":24.13433,"lo":91.81077,"e":131,"t":"S"},{"c":"VEBN","n":"Lal Bahadur Shastri International Airport","la":25.45217,"lo":82.86255,"e":266,"t":"L"},{"c":"VEBS","n":"Biju Patnaik International Airport","la":20.25102,"lo":85.81475,"e":138,"t":"L"},{"c":"VEAH","n":"Azamgarh Airport","la":26.15333,"lo":83.11833,"e":250,"t":"S"},{"c":"VEGK","n":"Gorakhpur Airport","la":26.7397,"lo":83.4497,"e":259,"t":"M"},{"c":"RAIGARH","n":"Raigarh Airport (JSPL)","la":21.93528,"lo":83.35021,"e":null,"t":"S"},{"c":"VEKR","n":"Kailashahar Airport","la":24.30866,"lo":92.00768,"e":79,"t":"M"}];
+const REF_NAVAIDS = [{"c":"KH","n":"Katihar","ty":"NDB","f":"242","la":25.5671,"lo":87.5557},{"c":"TK","n":"Tarkeshwar","ty":"NDB","f":"390","la":22.9007,"lo":88.0307},{"c":"JJS","n":"Jamshedpur","ty":"VOR-DME","f":"115.40","la":22.8124,"lo":86.1676},{"c":"DU","n":"Kolkata","ty":"NDB","f":"385","la":22.7402,"lo":88.4576},{"c":"CEA","n":"Kolkata","ty":"VOR-DME","f":"112.50","la":22.6452,"lo":88.4529},{"c":"CA","n":"Kolkata","ty":"NDB","f":"293","la":22.5838,"lo":88.4399},{"c":"KG","n":"Kishanganj","ty":"NDB","f":"263","la":26.1013,"lo":87.9418},{"c":"RC","n":"Ranchi","ty":"NDB","f":"285","la":23.317,"lo":85.3218},{"c":"RRC","n":"Ranchi","ty":"VOR-DME","f":"116.90","la":23.3087,"lo":85.3266},{"c":"GGC","n":"Gaya","ty":"VOR-DME","f":"115.00","la":24.7419,"lo":84.9439},{"c":"PPT","n":"Patna","ty":"VOR-DME","f":"112.10","la":25.5904,"lo":85.0899},{"c":"BBD","n":"Bagdogra","ty":"VOR-DME","f":"116.60","la":26.6876,"lo":88.326},{"c":"BD","n":"Bagdogra","ty":"NDB","f":"345","la":26.6879,"lo":88.3264},{"c":"CO","n":"Cooch Behar","ty":"NDB","f":"337","la":26.3304,"lo":89.4824},{"c":"AT","n":"Agartala","ty":"NDB","f":"237","la":23.8873,"lo":91.2344},{"c":"AAT","n":"Agartala","ty":"VOR-DME","f":"116.10","la":23.8896,"lo":91.2397},{"c":"JH","n":"Jharsuguda","ty":"NDB","f":"314","la":21.8966,"lo":84.0387},{"c":"KM","n":"Kamalpur","ty":"NDB","f":"246","la":24.1323,"lo":91.811},{"c":"BN","n":"Varanasi","ty":"NDB","f":"222","la":25.446,"lo":82.8661},{"c":"BBN","n":"Varanasi","ty":"VOR-DME","f":"113.90","la":25.454,"lo":82.8593},{"c":"BS","n":"Bhubaneshwar","ty":"NDB","f":"302","la":20.2595,"lo":85.8141},{"c":"BBS","n":"Bhubaneshwar","ty":"VOR-DME","f":"113.50","la":20.2448,"lo":85.8113},{"c":"GH","n":"Gorakhpur","ty":"NDB","f":"278","la":26.7336,"lo":83.4456},{"c":"KR","n":"Kailashahar","ty":"NDB","f":"310","la":24.3095,"lo":92.0063}];
+// World Magnetic Model 2025 (NOAA NCEI / BGS), epoch 2025.0, valid 2025.0–2030.0.
+// Rows n=1..12, m=0..n: g, h, g-dot, h-dot  (nT, nT/yr)
+const WMM_COEF = [-29351.8,0,12,0,-1410.8,4545.4,9.7,-21.5,-2556.6,0,-11.6,0,2951.1,-3133.6,-5.2,-27.7,1649.3,-815.1,-8,-12.1,1361,0,-1.3,0,-2404.1,-56.6,-4.2,4,1243.8,237.5,0.4,-0.3,453.6,-549.5,-15.6,-4.1,895,0,-1.6,0,799.5,278.6,-2.4,-1.1,55.7,-133.9,-6,4.1,-281.1,212,5.6,1.6,12.1,-375.6,-7,-4.4,-233.2,0,0.6,0,368.9,45.4,1.4,-0.5,187.2,220.2,0,2.2,-138.7,-122.9,0.6,0.4,-142,43,2.2,1.7,20.9,106.1,0.9,1.9,64.4,0,-0.2,0,63.8,-18.4,-0.4,0.3,76.9,16.8,0.9,-1.6,-115.7,48.8,1.2,-0.4,-40.9,-59.8,-0.9,0.9,14.9,10.9,0.3,0.7,-60.7,72.7,0.9,0.9,79.5,0,0,0,-77,-48.9,-0.1,0.6,-8.8,-14.4,-0.1,0.5,59.3,-1,0.5,-0.8,15.8,23.4,-0.1,0,2.5,-7.4,-0.8,-1,-11.1,-25.1,-0.8,0.6,14.2,-2.3,0.8,-0.2,23.2,0,-0.1,0,10.8,7.1,0.2,-0.2,-17.5,-12.6,0,0.5,2,11.4,0.5,-0.4,-21.7,-9.7,-0.1,0.4,16.9,12.7,0.3,-0.5,15,0.7,0.2,-0.6,-16.8,-5.2,0,0.3,0.9,3.9,0.2,0.2,4.6,0,0,0,7.8,-24.8,-0.1,-0.3,3,12.2,0.1,0.3,-0.2,8.3,0.3,-0.3,-2.5,-3.3,-0.3,0.3,-13.1,-5.2,0,0.2,2.4,7.2,0.3,-0.1,8.6,-0.6,-0.1,-0.2,-8.7,0.8,0.1,0.4,-12.9,10,-0.1,0.1,-1.3,0,0.1,0,-6.4,3.3,0,0,0.2,0,0.1,0,2,2.4,0.1,-0.2,-1,5.3,0,0.1,-0.6,-9.1,-0.3,-0.1,-0.9,0.4,0,0.1,1.5,-4.2,-0.1,0,0.9,-3.8,-0.1,-0.1,-2.7,0.9,0,0.2,-3.9,-9.1,0,0,2.9,0,0,0,-1.5,0,0,0,-2.5,2.9,0,0.1,2.4,-0.6,0,0,-0.6,0.2,0,0.1,-0.1,0.5,-0.1,0,-0.6,-0.3,0,0,-0.1,-1.2,0,0.1,1.1,-1.7,-0.1,0,-1,-2.9,-0.1,0,-0.2,-1.8,-0.1,0,2.6,-2.3,-0.1,0,-2,0,0,0,-0.2,-1.3,0,0,0.3,0.7,0,0,1.2,1,0,-0.1,-1.3,-1.4,0,0.1,0.6,0,0,0,0.6,0.6,0.1,0,0.5,-0.1,0,0,-0.1,0.8,0,0,-0.4,0.1,0,0,-0.2,-1,-0.1,0,-1.3,0.1,0,0,-0.7,0.2,-0.1,-0.1];
+
+
+const fpEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IST_MS = 330 * 60000;
+
+/* ── World Magnetic Model 2025 — declination (validated against NOAA's
+      official WMM2025 test values) ─────────────────────────────────── */
+const wmmDeclination = (function makeWMM(C){
+  const N = 12, EPOCH = 2025.0, A = 6371.2, WA = 6378.137, WF = 1/298.257223563, E2 = WF*(2-WF);
+  const g=[],h=[],gd=[],hd=[],S=[];
+  for(let n=0;n<=N;n++){ g[n]=[];h[n]=[];gd[n]=[];hd[n]=[];S[n]=[]; }
+  let k=0;
+  for(let n=1;n<=N;n++) for(let m=0;m<=n;m++){ g[n][m]=C[k++]; h[n][m]=C[k++]; gd[n][m]=C[k++]; hd[n][m]=C[k++]; }
+  S[0][0]=1;
+  for(let n=1;n<=N;n++){ S[n][0]=S[n-1][0]*(2*n-1)/n;
+    for(let m=1;m<=n;m++) S[n][m]=S[n][m-1]*Math.sqrt((n-m+1)*(m===1?2:1)/(n+m)); }
+  return function(latDeg, lonDeg, altKm, decYear){
+    const dt = decYear - EPOCH, phi = latDeg*Math.PI/180, lam = lonDeg*Math.PI/180;
+    const sphi=Math.sin(phi), cphi=Math.cos(phi), Rc = WA/Math.sqrt(1-E2*sphi*sphi);
+    const p = (Rc+altKm)*cphi, z = (Rc*(1-E2)+altKm)*sphi, r = Math.hypot(p,z), phic = Math.asin(z/r);
+    const ct = Math.sin(phic), st = Math.cos(phic);
+    const P=[], dP=[]; for(let n=0;n<=N;n++){ P[n]=[]; dP[n]=[]; }
+    P[0][0]=1; dP[0][0]=0;
+    for(let n=1;n<=N;n++) for(let m=0;m<=n;m++){
+      if(m===n){ P[n][m]=st*P[n-1][m-1]; dP[n][m]=st*dP[n-1][m-1]+ct*P[n-1][m-1]; }
+      else { const K = n>1 ? ((n-1)*(n-1)-m*m)/((2*n-1)*(2*n-3)) : 0;
+        const ok = n>1 && m<=n-2, p2 = ok ? P[n-2][m] : 0, dp2 = ok ? dP[n-2][m] : 0;
+        P[n][m]=ct*P[n-1][m]-K*p2; dP[n][m]=ct*dP[n-1][m]-st*P[n-1][m]-K*dp2; }
+    }
+    let Xp=0, Yp=0, Zp=0;
+    for(let n=1;n<=N;n++){
+      const ar = Math.pow(A/r, n+2);
+      for(let m=0;m<=n;m++){
+        const gg=(g[n][m]+dt*gd[n][m])*S[n][m], hh=(h[n][m]+dt*hd[n][m])*S[n][m];
+        const cm=Math.cos(m*lam), sm=Math.sin(m*lam), t1=gg*cm+hh*sm;
+        Xp += ar*t1*dP[n][m]; Yp += ar*m*(gg*sm-hh*cm)*P[n][m]; Zp -= (n+1)*ar*t1*P[n][m];
+      }
+    }
+    Yp = st>1e-10 ? Yp/st : Yp;
+    const psi = phic - phi, X = Xp*Math.cos(psi) - Zp*Math.sin(psi);
+    return Math.atan2(Yp, X)*180/Math.PI;
+  };
+})(WMM_COEF);
+function decYear(ms){ const y=new Date(ms).getUTCFullYear(), a=Date.UTC(y,0,1), b=Date.UTC(y+1,0,1); return y+(ms-a)/(b-a); }
+
+// The wind triangle (unchanged from Phase 1, validated against textbook / E6B cases).
+// tc & wdir in °true, tas & wspd in kt.
+function windTriangle(tc, tas, wdir, wspd){
+  const beta  = (wdir - tc) * Math.PI/180;      // wind-from angle relative to course
+  const cross = wspd * Math.sin(beta);          // +ve = from the right
+  const head  = wspd * Math.cos(beta);          // +ve = headwind
+  const ratio = Math.max(-1, Math.min(1, cross / tas));
+  const wca   = Math.asin(ratio) * 180/Math.PI; // crab, +ve = right
+  const gs    = tas * Math.cos(wca*Math.PI/180) - head;
+  const flyable = Math.abs(cross) < tas && gs > 0;
+  return { wca, th:(tc + wca + 360) % 360, gs, cross, head, flyable };
+}
+
+/* ── Aircraft profiles ─────────────────────────────────────────────── */
+const DEFAULT_AIRCRAFT = [
+  // Editable defaults — CONFIRM against each aircraft's POH.
+  { id:'zlin143l', name:'Zlin Z-143L',          tas:120, ff:42, usable:120, reserve:45 },
+  { id:'sinus912', name:'Pipistrel Sinus 912',  tas:110, ff:15, usable:100, reserve:45 }
+];
+let acProfiles = null;
+try { const s = localStorage.getItem('fpAircraft_v1'); if(s) acProfiles = JSON.parse(s); } catch(e){}
+if(!Array.isArray(acProfiles) || !acProfiles.length) acProfiles = JSON.parse(JSON.stringify(DEFAULT_AIRCRAFT));
+let fpSelId = acProfiles[0].id;
+let lastPLOG = null;
+
+function fpSaveProfiles(){ try { localStorage.setItem('fpAircraft_v1', JSON.stringify(acProfiles)); } catch(e){} }
+function fpCurrent(){ return acProfiles.find(a => a.id === fpSelId) || acProfiles[0]; }
+function fpRenderAircraftSelect(){
+  const sel = document.getElementById('fpAircraft'); if(!sel) return;
+  sel.innerHTML = acProfiles.map(a => `<option value="${fpEsc(a.id)}" ${a.id===fpSelId?'selected':''}>${fpEsc(a.name)}</option>`).join('');
+  const a = fpCurrent();
+  document.getElementById('fpTas').value     = a.tas;
+  document.getElementById('fpFf').value      = a.ff;
+  document.getElementById('fpUsable').value  = a.usable;
+  document.getElementById('fpReserve').value = a.reserve;
+}
+function fpAircraftChanged(){ fpSelId = document.getElementById('fpAircraft').value; fpRenderAircraftSelect(); fpInput(); }
+function fpSaveAircraft(){
+  const a = fpCurrent();
+  a.tas     = +document.getElementById('fpTas').value     || a.tas;
+  a.ff      = +document.getElementById('fpFf').value      || a.ff;
+  a.usable  = +document.getElementById('fpUsable').value  || a.usable;
+  a.reserve = +document.getElementById('fpReserve').value || a.reserve;
+  fpSaveProfiles(); showToast('Saved ' + a.name); fpInput();
+}
+function fpNewAircraft(){
+  const name = (prompt('New aircraft name:') || '').trim(); if(!name) return;
+  const id = 'ac' + Date.now();
+  acProfiles.push({ id, name,
+    tas:    +document.getElementById('fpTas').value    || 100,
+    ff:     +document.getElementById('fpFf').value     || 20,
+    usable: +document.getElementById('fpUsable').value || 80,
+    reserve:+document.getElementById('fpReserve').value|| 45 });
+  fpSelId = id; fpSaveProfiles(); fpRenderAircraftSelect(); showToast('Added ' + name);
+}
+function fpDeleteAircraft(){
+  if(acProfiles.length <= 1){ showToast('Keep at least one profile'); return; }
+  const nm = fpCurrent().name;
+  acProfiles = acProfiles.filter(a => a.id !== fpSelId);
+  fpSelId = acProfiles[0].id;
+  fpSaveProfiles(); fpRenderAircraftSelect(); showToast('Deleted ' + nm);
+}
+
+/* ── Waypoints, snapping & the reference layer ─────────────────────── */
+let refLayer = null, fpLegLines = [];
+const SNAP_PX = 14;
+
+function wpName(idx){
+  const p = measurePts[idx];
+  if(p && p.name) return p.name;
+  if(p && distNM(p.lat, p.lng, VEDK.lat, VEDK.lon) < 1.5) return 'VEDK';
+  return 'WP' + String(idx+1).padStart(2,'0');
+}
+function fpRefPoint(o, kind){
+  const p = L.latLng(o.la, o.lo);
+  p.name = o.c; p.snap = true;
+  p.full = kind === 'af' ? `${o.n}${o.e!=null ? ' · ' + o.e + ' ft' : ''}` : `${o.ty} ${o.f} · ${o.n}`;
+  return p;
+}
+// Nearest airfield / navaid within SNAP_PX screen pixels of a clicked point
+function fpSnap(ll){
+  if(!MAP) return null;
+  const cp = MAP.latLngToContainerPoint(ll);
+  let best = null, bd = SNAP_PX;
+  const test = (o, kind) => { const q = MAP.latLngToContainerPoint([o.la, o.lo]); const dd = Math.hypot(q.x-cp.x, q.y-cp.y); if(dd < bd){ bd = dd; best = { o, kind }; } };
+  REF_AIRFIELDS.forEach(a => test(a, 'af'));
+  REF_NAVAIDS.forEach(n => test(n, 'nav'));
+  return best ? fpRefPoint(best.o, best.kind) : null;
+}
+function fpBuildRefLayer(){
+  refLayer = L.layerGroup();
+  const addRef = (o, kind) => ev => { if(!measureMode) return; L.DomEvent.stopPropagation(ev); measurePts.push(fpRefPoint(o, kind)); renderMeasure(); };
+  REF_AIRFIELDS.forEach(a => {
+    const icao = /^VE[A-Z0-9]{2}$/.test(a.c);
+    L.circleMarker([a.la, a.lo], { radius: icao ? 5 : 3.5, color:'#f0c040', weight:1.5,
+        fillColor: icao ? '#f0c040' : '#8a7a3a', fillOpacity:.85, bubblingMouseEvents:false, className:'fp-int' })
+      .bindTooltip(`<b>${fpEsc(a.c)}</b> · ${fpEsc(a.n)}${a.e!=null ? ' · ' + a.e + ' ft' : ''}<br><span style="opacity:.7">click to add to route</span>`, { direction:'top' })
+      .on('click', addRef(a, 'af')).addTo(refLayer);
+  });
+  REF_NAVAIDS.forEach(n => {
+    L.marker([n.la, n.lo], { icon: L.divIcon({ className:'fp-int', html:'<div class="ref-nav"></div>', iconSize:[10,10], iconAnchor:[5,5] }), keyboard:false })
+      .bindTooltip(`<b>${fpEsc(n.c)}</b> ${fpEsc(n.ty)} ${fpEsc(n.f)} · ${fpEsc(n.n)}<br><span style="opacity:.7">click to add to route</span>`, { direction:'top' })
+      .on('click', addRef(n, 'nav')).addTo(refLayer);
+  });
+}
+function fpShowRefLayer(on){
+  if(!MAP) return;
+  if(!refLayer) fpBuildRefLayer();
+  if(on) refLayer.addTo(MAP); else MAP.removeLayer(refLayer);
+}
+
+// Live update of the two legs touching waypoint i while it is dragged
+function fpDragUpdate(i, ll){
+  const p = measurePts[i]; p.lat = ll.lat; p.lng = ll.lng;
+  const upd = (k) => { const L2 = fpLegLines[k]; if(!L2) return; const s = [measurePts[k], measurePts[k+1]]; L2.vis.setLatLngs(s); L2.hit.setLatLngs(s); };
+  upd(i-1); upd(i);
+}
+function fpDragEnd(i, ll){
+  const s = fpSnap(ll), p = measurePts[i];
+  if(s) measurePts[i] = s;
+  else { p.lat = ll.lat; p.lng = ll.lng; if(p.snap){ delete p.name; delete p.full; p.snap = false; } }
+  renderMeasure();
+}
+function fpInsertAt(idx, ll){
+  measurePts.splice(idx, 0, fpSnap(ll) || L.latLng(ll.lat, ll.lng));
+  renderMeasure(); showToast('Waypoint inserted');
+}
+function fpDeleteWp(i){ measurePts.splice(i, 1); renderMeasure(); }
+function fpRenameWp(i, v){
+  const p = measurePts[i]; if(!p) return;
+  v = (v || '').trim().toUpperCase().slice(0, 12);
+  if(v){ p.name = v; p.custom = true; } else { delete p.name; p.custom = false; }
+  renderMeasure();
+}
+function fpReverseRoute(){ if(measurePts.length < 2){ showToast('Nothing to reverse'); return; } measurePts.reverse(); renderMeasure(); showToast('Route reversed'); }
+function fpClearRoute(){ if(!measurePts.length) return; clearMeasure(); showToast('Route cleared'); }
+
+function fmtLL(v, hemi){ const a=Math.abs(v), d=Math.floor(a); let m=(a-d)*60; if(m>=59.95){ return `${d+1}°00.0'${v>=0?hemi[0]:hemi[1]}`; } return `${d}°${m.toFixed(1).padStart(4,'0')}'${v>=0?hemi[0]:hemi[1]}`; }
+function fpRenderRouteList(){
+  const el = document.getElementById('fpRouteList'); if(!el) return;
+  el.innerHTML = measurePts.map((p, i) => `
+    <div class="fp-rl-row" title="${fpEsc(p.full || '')}">
+      <span class="fp-rl-n${p.snap ? ' snap' : ''}">${i+1}</span>
+      <input value="${fpEsc(wpName(i))}" maxlength="12" aria-label="Waypoint ${i+1} name"
+             onchange="fpRenameWp(${i}, this.value)" onkeydown="if(event.key==='Enter') this.blur()"/>
+      <span class="fp-rl-c">${fmtLL(p.lat,'NS')}<br>${fmtLL(p.lng,'EW')}</span>
+      <button class="fp-rl-x" onclick="fpDeleteWp(${i})" title="Delete waypoint"><i class="fa-solid fa-xmark"></i></button>
+    </div>`).join('');
+}
+
+/* ── Route editing mode, route status, saved routes ────────────────── */
+function fpToggleRoute(){ toggleMeasure(); }
+function fpUpdateRouteStat(){
+  const el = document.getElementById('fpRouteStat'); if(!el) return;
+  const n = measurePts.length;
+  el.innerHTML = n >= 2 ? `${n} waypoints · ${n-1} leg${n-1 > 1 ? 's' : ''}${measureMode ? ' — <b>editing</b>: drag to move, click a leg to insert, right-click to delete' : ''}.`
+               : n === 1 ? '1 waypoint — click more points on the map.'
+               : measureMode ? 'Click the map to add waypoints. Yellow dots are airfields, purple diamonds are navaids — click one to add it.'
+               : 'No route yet — click "Lay / edit route", then click points on the map.';
+  const btn = document.getElementById('fpLayBtn');
+  if(btn){ btn.classList.toggle('on', measureMode);
+    const lbl = document.getElementById('fpLayLbl'); if(lbl) lbl.textContent = measureMode ? 'Done editing route' : 'Lay / edit route on map'; }
+}
+function fpOnRouteChange(){
+  fpUpdateRouteStat(); fpRenderRouteList();
+  if(plogIsOpen()) generatePLOG();
+}
+const FP_ROUTES_KEY = 'fpRoutes_v1';
+function fpLoadSaved(){ try { const a = JSON.parse(localStorage.getItem(FP_ROUTES_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function fpStoreSaved(a){ try { localStorage.setItem(FP_ROUTES_KEY, JSON.stringify(a)); return true; } catch(e){ showToast('Could not save — browser storage unavailable'); return false; } }
+function fpRenderSaved(selName){
+  const s = document.getElementById('fpSavedSel'); if(!s) return;
+  const a = fpLoadSaved();
+  s.innerHTML = `<option value="">Saved routes (${a.length})</option>` + a.map((r, i) => `<option value="${i}" ${r.name===selName?'selected':''}>${fpEsc(r.name)}</option>`).join('');
+}
+function fpSaveRoute(){
+  if(measurePts.length < 2){ showToast('Lay a route of 2+ points first'); return; }
+  const def = `${wpName(0)}–${wpName(measurePts.length-1)}`;
+  const name = (prompt('Save route as:', def) || '').trim(); if(!name) return;
+  const a = fpLoadSaved().filter(r => r.name !== name);
+  a.push({ name, saved: new Date().toISOString(),
+           pts: measurePts.map(p => ({ la:+p.lat.toFixed(6), lo:+p.lng.toFixed(6), n:p.name||null, s:!!p.snap, f:p.full||null, c:!!p.custom })) });
+  a.sort((x, y) => x.name.localeCompare(y.name));
+  if(fpStoreSaved(a)){ fpRenderSaved(name); showToast('Route saved: ' + name); }
+}
+function fpLoadRoute(){
+  const s = document.getElementById('fpSavedSel'), a = fpLoadSaved(), r = a[+s.value];
+  if(s.value === '' || !r){ showToast('Pick a saved route first'); return; }
+  measurePts = r.pts.map(q => { const p = L.latLng(q.la, q.lo); if(q.n) p.name = q.n; if(q.s) p.snap = true; if(q.f) p.full = q.f; if(q.c) p.custom = true; return p; });
+  renderMeasure();
+  if(MAP && measurePts.length) MAP.fitBounds(L.latLngBounds(measurePts).pad(0.25));
+  showToast('Loaded: ' + r.name);
+}
+function fpDeleteRoute(){
+  const s = document.getElementById('fpSavedSel'), a = fpLoadSaved();
+  if(s.value === '' || !a[+s.value]){ showToast('Pick a saved route first'); return; }
+  const nm = a[+s.value].name; a.splice(+s.value, 1);
+  if(fpStoreSaved(a)){ fpRenderSaved(); showToast('Deleted: ' + nm); }
+}
+
+/* ── Forecast winds per leg (Open-Meteo) ───────────────────────────── */
+const WIND_API = {
+  // The free endpoint is for NON-COMMERCIAL use (Open-Meteo terms; data CC BY 4.0).
+  // For commercial use: base 'https://customer-api.open-meteo.com/v1/forecast' + key from a paid plan.
+  base: 'https://api.open-meteo.com/v1/forecast', key: ''
+};
+const WX_LEVELS = [1000, 975, 950, 925, 900, 850, 800, 700, 600, 500];      // hPa
+const isaFt = p => 145366.45 * (1 - Math.pow(p / 1013.25, 0.190284));      // ISA pressure altitude of a level
+const WX_TTL_MS = 3 * 3600 * 1000, WX_RETRY_MS = 60 * 1000;
+let fpWx = { cache:{}, failed:{}, fetching:false, lastErr:null, lastFetch:null };
+
+function wxKey(lat, lon, d0){ return `${d0}|${lat.toFixed(2)},${lon.toFixed(2)}`; }
+async function fpFetchWinds(points, d0, d1){
+  const vars = WX_LEVELS.flatMap(p => [`wind_speed_${p}hPa`, `wind_direction_${p}hPa`]).join(',');
+  let url = `${WIND_API.base}?latitude=${points.map(p => p.lat.toFixed(2)).join(',')}&longitude=${points.map(p => p.lon.toFixed(2)).join(',')}`
+          + `&hourly=${vars}&wind_speed_unit=kn&timezone=GMT&timeformat=unixtime&start_date=${d0}&end_date=${d1}`;
+  if(WIND_API.key) url += `&apikey=${encodeURIComponent(WIND_API.key)}`;
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
+  let r; try { r = await fetch(url, { signal: ctl.signal }); } finally { clearTimeout(t); }
+  if(!r.ok){ let msg = 'HTTP ' + r.status; try { const j = await r.json(); if(j && j.reason) msg += ' — ' + j.reason; } catch(e){} throw new Error(msg); }
+  let j = await r.json(); if(!Array.isArray(j)) j = [j];
+  if(j.length !== points.length) throw new Error('unexpected response');
+  j.forEach((loc, k) => {
+    const H = loc.hourly || {};
+    const times = (H.time || []).map(t => typeof t === 'number' ? t * 1000 : Date.parse(t + 'Z'));
+    const lv = {};
+    WX_LEVELS.forEach(p => {
+      const sp = H[`wind_speed_${p}hPa`] || [], dr = H[`wind_direction_${p}hPa`] || [];
+      const ok = i => sp[i] != null && dr[i] != null;
+      lv[p] = { u: times.map((_, i) => ok(i) ? -sp[i]*Math.sin(dr[i]*Math.PI/180) : NaN),
+                v: times.map((_, i) => ok(i) ? -sp[i]*Math.cos(dr[i]*Math.PI/180) : NaN) };
+    });
+    fpWx.cache[points[k].key] = { times, lv, at: Date.now() };
+  });
+}
+// Wind (from °T, kt) at a cached point, time (ms UTC) and altitude (ft):
+// linear in time between forecast hours, linear in altitude between ISA level heights, done on u/v components.
+function fpWindAt(key, tMs, altFt){
+  const c = fpWx.cache[key]; if(!c || c.times.length < 2) return null;
+  const T = c.times; let i = 0;
+  if(tMs >= T[T.length-1]) i = T.length-2; else while(i < T.length-2 && T[i+1] <= tMs) i++;
+  const f = Math.min(1, Math.max(0, (tMs - T[i]) / (T[i+1] - T[i])));
+  const lvls = WX_LEVELS.map(p => { const L2 = c.lv[p];
+      const u = L2.u[i] + (L2.u[i+1] - L2.u[i]) * f, v = L2.v[i] + (L2.v[i+1] - L2.v[i]) * f;
+      return { p, h: isaFt(p), u, v }; }).filter(x => isFinite(x.u) && isFinite(x.v));
+  if(!lvls.length) return null;
+  let a = lvls[0], b = lvls[lvls.length-1];
+  if(altFt <= a.h) b = a; else if(altFt >= b.h) a = b;
+  else for(let k = 0; k < lvls.length-1; k++) if(lvls[k].h <= altFt && altFt <= lvls[k+1].h){ a = lvls[k]; b = lvls[k+1]; break; }
+  const g = b.h > a.h ? (altFt - a.h) / (b.h - a.h) : 0;
+  const u = a.u + (b.u - a.u) * g, v = a.v + (b.v - a.v) * g;
+  return { dir: (Math.atan2(-u, -v)*180/Math.PI + 360) % 360, spd: Math.hypot(u, v),
+           lvl: a.p === b.p ? `${a.p}` : `${a.p}/${b.p}`, inRange: tMs >= T[0] && tMs <= T[T.length-1] };
+}
+function fpLegMid(i){ const a = measurePts[i-1], b = measurePts[i]; return { lat:(a.lat+b.lat)/2, lon:(a.lng+b.lng)/2 }; }
+function fpEnsureWinds(inp){
+  const pts = [], seen = {}, now = Date.now();
+  for(let i = 1; i < measurePts.length; i++){
+    const m = fpLegMid(i), key = wxKey(m.lat, m.lon, inp.d0), c = fpWx.cache[key];
+    if((c && now - c.at < WX_TTL_MS) || seen[key]) continue;
+    const f = fpWx.failed[key]; if(f && now - f < WX_RETRY_MS) continue;
+    seen[key] = 1; pts.push({ lat:m.lat, lon:m.lon, key });
+  }
+  if(!pts.length || fpWx.fetching) return;
+  fpWx.fetching = true;
+  fpFetchWinds(pts, inp.d0, inp.d1)
+    .then(() => { fpWx.lastErr = null; fpWx.lastFetch = Date.now(); })
+    .catch(e => { fpWx.lastErr = (e && e.name === 'AbortError') ? 'timed out' : ((e && e.message) || 'network error'); pts.forEach(p => fpWx.failed[p.key] = Date.now()); })
+    .finally(() => { fpWx.fetching = false; if(plogIsOpen()) generatePLOG(); else fpSetWindStatus(); });
+}
+function fpRetryWinds(){ fpWx.failed = {}; fpWx.lastErr = null; generatePLOG(); }
+function fpWindSrcChanged(){ fpSetWindStatus(); fpInput(); }
+
+/* ── Inputs & the plan computation ─────────────────────────────────── */
+function fpVal(id, d){ const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : d; }
+function fpReadInputs(){
+  const date = document.getElementById('fpDate').value || new Date(Date.now()+IST_MS).toISOString().slice(0,10);
+  const dep  = document.getElementById('fpDep').value || '06:00';
+  const [y, mo, d] = date.split('-').map(Number), [hh, mm] = dep.split(':').map(Number);
+  const depUTC = Date.UTC(y, mo-1, d, hh, mm) - IST_MS;
+  const d0 = new Date(depUTC).toISOString().slice(0,10), d1 = new Date(depUTC + 86400000).toISOString().slice(0,10);
+  return { tas: fpVal('fpTas', 100) || 100, ff: fpVal('fpFf', 0), usable: fpVal('fpUsable', 0), reserveMin: fpVal('fpReserve', 0),
+           wdir: fpVal('fpWindDir', 0), wspd: fpVal('fpWindSpd', 0), src: document.getElementById('fpWindSrc').value,
+           varMode: document.getElementById('fpVarMode').value, varMan: fpVal('fpVar', 0),
+           alt: fpVal('fpAlt', 0), taxi: fpVal('fpTaxi', 0), date, dep, depUTC, d0, d1 };
+}
+function fpComputePlan(inp){
+  const legs = []; let t = inp.depUTC, cumFuel = inp.taxi, cumMin = 0, totDist = 0, anyBad = false, nFc = 0, nMan = 0, outOfRange = false, wmmOut = false;
+  for(let i = 1; i < measurePts.length; i++){
+    const a = measurePts[i-1], b = measurePts[i], m = fpLegMid(i);
+    const tc = bearingTo(a.lat, a.lng, b.lat, b.lng), d = distNM(a.lat, a.lng, b.lat, b.lng);
+    const key = wxKey(m.lat, m.lon, inp.d0);
+    let ete = 60 * d / inp.tas, w = null, wt = null;
+    for(let it = 0; it < 3; it++){                         // leg mid-time depends on GS, GS on wind: iterate
+      w = inp.src === 'fc' ? fpWindAt(key, t + ete * 30000, inp.alt) : null;
+      wt = windTriangle(tc, inp.tas, w ? w.dir : inp.wdir, w ? w.spd : inp.wspd);
+      if(!wt.flyable) break;
+      ete = 60 * d / wt.gs;
+    }
+    const tMid = t + ete * 30000, yr = decYear(tMid);
+    if(yr < 2025 || yr >= 2030) wmmOut = true;
+    const variation = inp.varMode === 'auto' ? wmmDeclination(m.lat, m.lon, inp.alt * 0.0003048, yr) : inp.varMan;
+    if(inp.src === 'fc'){ w ? nFc++ : nMan++; } if(w && !w.inRange) outOfRange = true;
+    const leg = { i, from: wpName(i-1), to: wpName(i), tc, d, wd: w ? w.dir : inp.wdir, ws: w ? w.spd : inp.wspd,
+                  wsrc: w ? 'fc' : 'man', lvl: w ? w.lvl : null, variation,
+                  mc: (tc - variation + 360) % 360, mh: (wt.th - variation + 360) % 360, wca: wt.wca, gs: wt.gs, flyable: wt.flyable };
+    totDist += d;
+    if(wt.flyable){ const fuel = ete / 60 * inp.ff; cumMin += ete; cumFuel += fuel; t += ete * 60000;
+      Object.assign(leg, { ete, eta: t, fuel, rem: Math.max(0, inp.usable - cumFuel) }); }
+    else anyBad = true;
+    legs.push(leg);
+  }
+  const reserveFuel = inp.reserveMin / 60 * inp.ff, fuelReq = cumFuel + reserveFuel;
+  return { legs, totDist, cumMin, cumFuel, reserveFuel, fuelReq, endurMin: inp.ff > 0 ? inp.usable / inp.ff * 60 : 0,
+           fuelOK: inp.usable >= fuelReq && !anyBad, anyBad, nFc, nMan, outOfRange, wmmOut, arrUTC: inp.depUTC + cumMin * 60000 };
+}
+
+/* ── Formatting helpers ────────────────────────────────────────────── */
+function fmtMin(min){ const h = Math.floor(min/60), m = Math.round(min%60); return h > 0 ? `${h}h ${String(m).padStart(2,'0')}m` : `${m} min`; }
+function pad3(x){ return Math.round(((x%360)+360)%360).toString().padStart(3,'0'); }
+const roundMin = ms => Math.round(ms / 60000) * 60000;   // ETA/clock times round to the nearest minute, like ETE
+function fmtIST(ms){ const d = new Date(roundMin(ms) + IST_MS); return String(d.getUTCHours()).padStart(2,'0') + ':' + String(d.getUTCMinutes()).padStart(2,'0'); }
+function fmtUTC(ms){ const d = new Date(roundMin(ms)); return String(d.getUTCHours()).padStart(2,'0') + String(d.getUTCMinutes()).padStart(2,'0') + 'Z'; }
+function fmtVar(v){ return Math.abs(v) < 0.05 ? '0.0°' : `${Math.abs(v).toFixed(1)}°${v >= 0 ? 'E' : 'W'}`; }
+function fmtDateLong(ymd){ const [y,m,d] = ymd.split('-').map(Number); return new Date(Date.UTC(y,m-1,d)).toUTCString().slice(0,16); }
+function plogIsOpen(){ const el = document.getElementById('plogOverlay'); return !!(el && el.classList.contains('show')); }
+
+// One table builder for the on-screen PLOG, the print view and the briefing pack
+function fpPlogTable(P, inp){
+  const head = `<thead><tr><th>#</th><th>Leg</th><th>W/V<br>°T/kt</th><th>TC<br>°T</th><th>Var</th><th>MC<br>°M</th><th>WCA</th><th>MH<br>°M</th>
+                <th>Dist<br>NM</th><th>GS<br>kt</th><th>ETE</th><th>ETA<br>IST</th><th>Fuel<br>L</th><th>Rem<br>L</th></tr></thead>`;
+  const rows = P.legs.map(l => {
+    const fb = inp.src === 'fc' && l.wsrc === 'man' && !fpWx.fetching;
+    const ok = l.flyable;
+    return `<tr class="${ok ? '' : 'plog-bad'}"><td>${l.i}</td><td>${fpEsc(l.from)} → ${fpEsc(l.to)}</td>
+      <td class="wv">${pad3(l.wd)}/${Math.round(l.ws)}${fb ? '<span class="man" title="manual wind — forecast unavailable for this leg">*</span>' : ''}</td>
+      <td>${pad3(l.tc)}</td><td>${fmtVar(l.variation)}</td><td>${pad3(l.mc)}</td>
+      <td>${l.wca >= 0 ? '+' : ''}${l.wca.toFixed(0)}</td><td><b>${pad3(l.mh)}</b></td><td>${l.d.toFixed(1)}</td>
+      <td>${ok ? l.gs.toFixed(0) : '—'}</td><td>${ok ? fmtMin(l.ete) : '—'}</td><td>${ok ? fmtIST(l.eta) : '—'}</td>
+      <td>${ok ? l.fuel.toFixed(1) : '—'}</td><td>${ok ? l.rem.toFixed(0) : '—'}</td></tr>`; }).join('');
+  return `<table class="plog-table">${head}<tbody>${rows}</tbody></table>`;
+}
+function fpPlogCards(P, inp){
+  const bad = P.anyBad, card = (l, v, cls) => `<div class="plog-card ${cls||''}"><div class="pc-l">${l}</div><div class="pc-v">${v}</div></div>`;
+  return `<div class="plog-sum">
+    ${card('Total distance', P.totDist.toFixed(1) + ' NM')}
+    ${card('Total time', bad ? '—' : fmtMin(P.cumMin))}
+    ${card('ETA dest (IST)', bad ? '—' : fmtIST(P.arrUTC))}
+    ${card('Trip fuel (+taxi)', (bad ? '—' : P.cumFuel.toFixed(1)) + ' L')}
+    ${card(`Reserve (${inp.reserveMin}m)`, P.reserveFuel.toFixed(1) + ' L')}
+    ${card('Fuel required', (bad ? '—' : P.fuelReq.toFixed(1)) + ' L')}
+    ${card('Usable fuel', inp.usable.toFixed(0) + ' L')}
+    ${card('Endurance', fmtMin(P.endurMin))}
+    ${card('Fuel check', bad ? 'CHECK LEGS' : (P.fuelOK ? 'OK' : 'SHORT'), P.fuelOK ? 'ok' : 'bad')}
+  </div>`;
+}
+function fpWindNote(P, inp){
+  const parts = [];
+  if(inp.src === 'fc' && fpWx.fetching && P.nMan) parts.push(`Fetching forecast winds… manual ${pad3(inp.wdir)}/${inp.wspd} kt shown meanwhile.`);
+  else if(inp.src === 'fc') parts.push(P.nFc ? `Winds: Open-Meteo forecast (open-meteo.com, CC BY 4.0), interpolated to ${inp.alt} ft (ISA) at each leg's mid-time${P.nMan ? `; <span class="man">*</span> = manual wind ${pad3(inp.wdir)}/${inp.wspd} used where forecast unavailable` : ''}.`
+                                    : `Winds: manual ${pad3(inp.wdir)}/${inp.wspd} kt — forecast not available.`);
+  else parts.push(`Winds: manual ${pad3(inp.wdir)}°T/${inp.wspd} kt on all legs.`);
+  parts.push(inp.varMode === 'auto' ? 'Variation: World Magnetic Model 2025 (NOAA/BGS) at each leg midpoint.' : `Variation: manual ${fmtVar(inp.varMan)}.`);
+  if(P.outOfRange) parts.push('Some leg times fall outside the forecast window — the nearest forecast hour was used.');
+  if(P.wmmOut) parts.push('Flight date is outside WMM2025 validity (2025–2029).');
+  return parts.join(' ');
+}
+
+/* ── Wind status line in the panel ─────────────────────────────────── */
+function fpSetWindStatus(P, inp){
+  const el = document.getElementById('fpWindStatus'); if(!el) return;
+  const src = document.getElementById('fpWindSrc').value;
+  let cls = '', html;
+  if(src === 'man'){ html = 'Manual wind applied to every leg. Enter it in <b>true</b> north.'; }
+  else if(fpWx.fetching){ html = '<i class="fa-solid fa-spinner fa-spin"></i> Fetching forecast winds from Open-Meteo…'; }
+  else if(fpWx.lastErr && (!P || P.nMan)){ cls = 'err';
+    html = `Forecast unavailable (${fpEsc(fpWx.lastErr)}) — manual wind used${P ? ` on ${P.nMan} leg${P.nMan > 1 ? 's' : ''}` : ''}. <button onclick="fpRetryWinds()">Retry</button>`; }
+  else if(P && P.nFc){ cls = P.outOfRange ? 'warn' : 'ok';
+    html = `Forecast winds on ${P.nFc} leg${P.nFc > 1 ? 's' : ''} · Open-Meteo, at ${inp.alt} ft and each leg's time` + (fpWx.lastFetch ? ` · fetched ${fmtIST(fpWx.lastFetch)} IST` : '') + (P.outOfRange ? ' · some times outside forecast range' : ''); }
+  else if(fpWx.lastFetch && !fpWx.lastErr) html = 'Forecast winds loaded — generate the PLOG to apply them.';
+  else html = 'Forecast winds load per leg when you generate the PLOG. Manual wind below is the fallback.';
+  el.className = 'fp-status ' + cls; el.innerHTML = html;
+}
+
+/* ── Generate / print ──────────────────────────────────────────────── */
+function fpInput(){ if(plogIsOpen()) generatePLOG(); }
+function generatePLOG(){
+  if(measurePts.length < 2){ showToast('Lay a route first (2+ points)'); return; }
+  const inp = fpReadInputs();
+  if(inp.src === 'fc') fpEnsureWinds(inp);
+  const P = fpComputePlan(inp), ac = fpCurrent();
+  const warn = P.anyBad ? `<div class="plog-warn"><i class="fa-solid fa-triangle-exclamation"></i> One or more legs are not flyable with this wind — the crosswind component meets or exceeds TAS, or the headwind cancels ground speed. Raise TAS, change altitude, or re-route.</div>` : '';
+  document.getElementById('plogScroll').innerHTML =
+    fpPlogTable(P, inp) + `<div class="plog-note">${fpWindNote(P, inp)}</div>` + fpPlogCards(P, inp) + warn;
+  document.getElementById('plogAcName').textContent = ac.name;
+  document.getElementById('plogSub').textContent =
+    `TAS ${inp.tas} kt · Alt ${inp.alt} ft · Dep ${inp.date} ${inp.dep} IST · Winds ${inp.src === 'fc' ? 'forecast per leg' : 'manual ' + pad3(inp.wdir) + '/' + inp.wspd} · Var ${inp.varMode === 'auto' ? 'WMM2025' : fmtVar(inp.varMan)}`;
+  document.getElementById('plogOverlay').classList.add('show');
+  fpSetWindStatus(P, inp);
+  lastPLOG = { inp, P, ac: { ...ac }, pts: measurePts.map((p, i) => ({ lat:p.lat, lng:p.lng, name: wpName(i) })), at: Date.now() };
+}
+function closePLOG(){ const el = document.getElementById('plogOverlay'); if(el) el.classList.remove('show'); }
+function fpEditRoute(){ closePLOG(); if(!measureMode) toggleMeasure(); if(MAP && measurePts.length) MAP.fitBounds(L.latLngBounds(measurePts).pad(0.25)); }
+
+const FP_PRINT_CSS = `
+  body{font-family:Arial,Helvetica,sans-serif;margin:22px;color:#111;font-size:12px}
+  h1{font-size:18px;margin:0 0 3px} h2{font-size:13px;margin:16px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #333;text-transform:uppercase;letter-spacing:.5px}
+  .sub{color:#555;font-size:11.5px;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:4px}
+  th,td{border:1px solid #888;padding:4px 5px;text-align:center} th{background:#eee;font-size:10px}
+  .plog-table td:nth-child(2){text-align:left;white-space:nowrap}
+  tr.plog-bad td{background:#ffe3e3} .man{color:#c0392b;font-weight:700}
+  .plog-note{font-size:10.5px;color:#444;margin-top:6px;line-height:1.5}
+  .plog-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .plog-card{border:1px solid #999;padding:5px 9px;min-width:100px} .pc-l{font-size:9.5px;color:#555;text-transform:uppercase}
+  .pc-v{font-size:14px;font-weight:700} .plog-card.ok .pc-v{color:#137a3a} .plog-card.bad .pc-v{color:#c0392b}
+  .plog-warn{margin-top:8px;padding:6px 9px;border:1px solid #c0392b;color:#c0392b}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px} .grid div{padding:4px 0;border-bottom:1px dotted #aaa}
+  .grid b{display:inline-block;min-width:150px;color:#333}
+  .demo{background:#c0392b;color:#fff;padding:8px 12px;font-weight:700;margin:8px 0}
+  .chk{columns:2;font-size:12px;line-height:2} .sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px}
+  .sign div{border-top:1px solid #333;padding-top:4px;font-size:11px;color:#444}
+  .foot{margin-top:18px;font-size:9.5px;color:#666;line-height:1.5;border-top:1px solid #ccc;padding-top:6px}
+  .bar{position:sticky;top:0;background:#fff;padding:8px 0;margin-bottom:6px;border-bottom:1px solid #ddd}
+  .bar button{font-size:13px;padding:7px 14px;cursor:pointer}
+  td.raw{text-align:left;font-family:'Courier New',monospace;font-size:10.5px}
+  svg{width:100%;height:auto;border:1px solid #999;background:#fbfdff}
+  @media print{ .bar{display:none} body{margin:10mm} h2{break-after:avoid} table,svg{break-inside:avoid} }`;
+
+function printPLOG(){
+  if(!lastPLOG){ showToast('Generate a PLOG first'); return; }
+  const w = window.open('', '_blank');
+  if(!w){ showToast('Allow pop-ups to print the PLOG'); return; }
+  const { inp, P, ac } = lastPLOG;
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>VFR PLOG — ${fpEsc(ac.name)}</title><style>${FP_PRINT_CSS}</style></head><body>
+    <h1>VFR PLOG — ${fpEsc(ac.name)}</h1>
+    <div class="sub">TAS ${inp.tas} kt · Cruise ${inp.alt} ft · Dep ${fmtDateLong(inp.date)} ${inp.dep} IST (${fmtUTC(inp.depUTC)})</div>
+    ${fpPlogTable(P, inp)}<div class="plog-note">${fpWindNote(P, inp)}</div>${fpPlogCards(P, inp)}
+    <div class="foot">Advisory planning aid — verify against official briefing, NOTAMs, the POH and current met before flight.</div></body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch(e){} }, 350);
+}
+
+/* ── Briefing pack ─────────────────────────────────────────────────── */
+function fpRouteSvg(pts, legs){
+  const W = 760, H = 380, pad = 46;
+  const HALO = 'stroke="#fbfdff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"';   // keeps labels legible over lines
+  const lat0 = pts.reduce((s, p) => s + p.lat, 0) / pts.length, k = Math.cos(lat0 * Math.PI/180);
+  let x0 = Math.min(...pts.map(p => p.lng*k)), x1 = Math.max(...pts.map(p => p.lng*k));
+  let y0 = Math.min(...pts.map(p => p.lat)),   y1 = Math.max(...pts.map(p => p.lat));
+  const minSpan = 0.25; if(x1-x0 < minSpan){ const c=(x0+x1)/2; x0=c-minSpan/2; x1=c+minSpan/2; } if(y1-y0 < minSpan){ const c=(y0+y1)/2; y0=c-minSpan/2; y1=c+minSpan/2; }
+  const s = Math.min((W - 2*pad) / (x1 - x0), (H - 2*pad) / (y1 - y0)), cx = (x0 + x1)/2, cy = (y0 + y1)/2;
+  const X = (lng) => W/2 + (lng*k - cx) * s, Y = (lat) => H/2 - (lat - cy) * s;
+  const inView = (la, lo) => { const x = X(lo), y = Y(la); return x > 8 && x < W-8 && y > 8 && y < H-8; };
+  let g = '';
+  // context: ICAO airfields in view
+  REF_AIRFIELDS.filter(a => /^VE[A-Z0-9]{2}$/.test(a.c) && inView(a.la, a.lo) && !pts.some(p => p.name === a.c))
+    .forEach(a => { g += `<circle cx="${X(a.lo).toFixed(1)}" cy="${Y(a.la).toFixed(1)}" r="3" fill="#b8a24a"/><text x="${(X(a.lo)+5).toFixed(1)}" y="${(Y(a.la)+3.5).toFixed(1)}" font-size="9" fill="#8a7a3a">${fpEsc(a.c)}</text>`; });
+  // legs with direction arrow and MH / distance label
+  legs.forEach((l, i) => {
+    const a = pts[i], b = pts[i+1], ax = X(a.lng), ay = Y(a.lat), bx = X(b.lng), by = Y(b.lat);
+    const mx = (ax+bx)/2, my = (ay+by)/2, ang = Math.atan2(by-ay, bx-ax), deg = ang*180/Math.PI;
+    g += `<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#0a6fa0" stroke-width="2.2"/>`;
+    g += `<path d="M -6 -4 L 4 0 L -6 4 Z" fill="#0a6fa0" transform="translate(${mx.toFixed(1)},${my.toFixed(1)}) rotate(${deg.toFixed(1)})"/>`;
+    const nx = -Math.sin(ang), ny = Math.cos(ang), off = 13, flip = ny < 0 ? -1 : 1;
+    const lx = mx + nx*off*flip, ly = my + ny*off*flip; let tdeg = deg; if(tdeg > 90) tdeg -= 180; if(tdeg < -90) tdeg += 180;
+    g += `<text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" font-size="10" font-weight="700" fill="#0a3d5c" text-anchor="middle" ${HALO} transform="rotate(${tdeg.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})">${pad3(l.mh)}°M · ${l.d.toFixed(0)} NM</text>`;
+  });
+  // waypoints — points at the same spot (e.g. a round trip from VEDK) share one marker: "1/4 VEDK"
+  const spots = [];
+  pts.forEach((p, i) => { const x = X(p.lng), y = Y(p.lat), s = spots.find(q => Math.hypot(q.x - x, q.y - y) < 2);
+    if(s){ s.nums.push(i+1); if(!s.names.includes(p.name)) s.names.push(p.name); } else spots.push({ x, y, nums:[i+1], names:[p.name] }); });
+  spots.forEach(s => {
+    g += `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="5.5" fill="#fff" stroke="#0a6fa0" stroke-width="2"/>`;
+    g += `<text x="${(s.x+8).toFixed(1)}" y="${(s.y-7).toFixed(1)}" font-size="11" font-weight="700" fill="#111" ${HALO}>${s.nums.join('/')} ${fpEsc(s.names.join(' / '))}</text>`;
+  });
+  // north arrow + scale bar (1° lat = 60 NM)
+  g += `<g transform="translate(${W-30},34)"><path d="M0 -18 L7 6 L0 1 L-7 6 Z" fill="#333"/><text x="0" y="20" font-size="11" text-anchor="middle" font-weight="700">N</text></g>`;
+  const pxPerNM = s / 60, nice = [5,10,20,25,50,100,200].find(n => n*pxPerNM >= W/7) || 200, len = nice*pxPerNM;
+  g += `<g transform="translate(18,${H-18})"><rect x="0" y="-5" width="${len.toFixed(1)}" height="5" fill="#333"/><rect x="0" y="-5" width="${(len/2).toFixed(1)}" height="5" fill="#fff" stroke="#333"/><text x="${(len/2).toFixed(1)}" y="-9" font-size="10" text-anchor="middle">${nice} NM</text></g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">${g}</svg>`;
+}
+function fpBriefingHtml(BP){
+  const { inp, P, ac, pts } = BP, now = Date.now();
+  const nowIST = new Date(now + IST_MS).toISOString().slice(0,16).replace('T', ' ');
+  const stations = (typeof metarStations !== 'undefined' ? metarStations : []).map(f => f.properties || {})
+    .sort((a, b) => (a._dist_nm || 0) - (b._dist_nm || 0)).slice(0, 6);
+  const isDemo = typeof dataSource !== 'undefined' && dataSource === 'DEMO';
+  const metarRows = stations.map(s => `<tr><td><b>${fpEsc(s.icao)}</b></td><td>${s._dist_nm != null ? s._dist_nm.toFixed(0) + ' NM / ' + pad3(s._brg) + '°' : ''}</td><td>${fpEsc(s.flight_category || '')}</td><td class="raw">${fpEsc(s.raw_metar || '—')}</td></tr>`).join('');
+  const routeTxt = pts.map(p => p.name).join(' – ');
+  const blank = '<span style="display:inline-block;min-width:170px;border-bottom:1px solid #333">&nbsp;</span>';
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Briefing Pack — ${fpEsc(routeTxt)}</title><style>${FP_PRINT_CSS}</style></head><body>
+  <div class="bar"><button onclick="window.print()">Print / Save as PDF</button></div>
+  <h1>Jharkhand Flying Institute — VFR Briefing Pack</h1>
+  <div class="sub">VEDK Dumka · generated ${nowIST} IST (${fmtUTC(now)}) · ${fpEsc(ac.name)}</div>
+  ${isDemo ? '<div class="demo">DEMO DATA — the METARs below are built-in sample data, not real observations. Do not use for flight.</div>' : ''}
+  <h2>Flight</h2>
+  <div class="grid">
+    <div><b>Aircraft</b>${fpEsc(ac.name)} · TAS ${inp.tas} kt · ${inp.ff} L/h</div><div><b>Registration</b>${blank}</div>
+    <div><b>Departure</b>${fmtDateLong(inp.date)} ${inp.dep} IST (${fmtUTC(inp.depUTC)})</div><div><b>PIC</b>${blank}</div>
+    <div><b>Route</b>${fpEsc(routeTxt)}</div><div><b>Student</b>${blank}</div>
+    <div><b>Cruise / distance</b>${inp.alt} ft · ${P.totDist.toFixed(1)} NM · ${P.anyBad ? '—' : fmtMin(P.cumMin)}</div><div><b>Exercise</b>${blank}</div>
+    <div><b>ETA destination</b>${P.anyBad ? '—' : fmtIST(P.arrUTC) + ' IST (' + fmtUTC(P.arrUTC) + ')'}</div><div><b>Authorising instructor</b>${blank}</div>
+  </div>
+  <h2>Route</h2>
+  ${fpRouteSvg(pts, P.legs)}
+  <h2>Weather</h2>
+  <table><thead><tr><th>Station</th><th>From VEDK</th><th>Cat</th><th>METAR</th></tr></thead><tbody>${metarRows || '<tr><td colspan="4">No METARs loaded</td></tr>'}</tbody></table>
+  <div class="plog-note">${fpWindNote(P, inp)} TAF: not shown here — obtain from IMD / aviationweather.gov.</div>
+  <h2>Navigation log</h2>
+  ${fpPlogTable(P, inp)}
+  ${fpPlogCards(P, inp)}
+  <div class="grid" style="margin-top:8px"><div><b>Fuel on board (dipped)</b>${blank} L</div><div><b>Fuel check by</b>${blank}</div></div>
+  <h2>Pre-flight checks</h2>
+  <div class="chk">☐ NOTAMs checked (AAI AIM — aim-india.aai.aero.in)<br>☐ TAF / forecast reviewed<br>☐ Weight &amp; balance within limits<br>☐ Fuel dipped and ≥ required<br>☐ Aircraft documents &amp; tech log<br>☐ ATC / flight plan as required<br>☐ Sunset / last light checked<br>☐ Diversion & alternate briefed</div>
+  <div class="sign"><div>PIC signature &amp; time</div><div>Authorising instructor signature &amp; time</div></div>
+  <div class="foot">Advisory planning aid — not an official briefing. Verify against the AAI eAIP, NOTAMs, the POH and current meteorological information before flight.
+    Winds: Open-Meteo.com (CC BY 4.0) where shown. Magnetic variation: World Magnetic Model 2025 (NOAA NCEI / BGS). Airfield &amp; navaid reference: OurAirports (public domain).</div>
+  </body></html>`;
+}
+function openBriefingPack(){
+  if(!lastPLOG){ showToast('Generate a PLOG first'); return; }
+  const w = window.open('', '_blank');
+  if(!w){ showToast('Allow pop-ups to open the briefing pack'); return; }
+  w.document.write(fpBriefingHtml(lastPLOG)); w.document.close(); w.focus();
+}
+
+(function initFlightPlan(){
+  const dEl = document.getElementById('fpDate');
+  if(dEl && !dEl.value) dEl.value = new Date(Date.now() + IST_MS).toISOString().slice(0,10);
+  fpRenderAircraftSelect(); fpRenderSaved(); fpUpdateRouteStat(); fpRenderRouteList(); fpSetWindStatus();
 })();
 
 /* ═══════════════════════════════════════
