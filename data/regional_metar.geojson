@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-08T01:05:36.664953+00:00",
+  "generated_at_utc": "2026-12-08T01:10:49.497633+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VECC",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 623,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-08T01:05:36.664926+00:00"
+        "updated_utc": "2026-12-08T01:10:49.497576+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 080030Z 26004KT 2000 BR NSC 14/08 Q1017 NOSIG",
-        "obs_time": "2026-12-08T00:30:00.000Z",
+        "raw_metar": "METAR VERC 080100Z 24002KT 2000 BR NSC 13/09 Q1018 NOSIG",
+        "obs_time": "2026-12-08T01:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 14,
-        "dewpoint_c": 8,
-        "qnh_hpa": 1017.0,
-        "wind_dir": 260,
-        "wind_speed_kt": 4,
+        "temp_c": 13,
+        "dewpoint_c": 9,
+        "qnh_hpa": 1018.0,
+        "wind_dir": 240,
+        "wind_speed_kt": 2,
         "wind_gust_kt": null,
         "visibility_sm": 1.24,
         "ceiling_ft": null,
-        "density_altitude_ft": 540,
+        "density_altitude_ft": 383,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-08T01:05:36.664943+00:00"
+        "updated_utc": "2026-12-08T01:10:49.497610+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 38,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-08T01:05:36.664882+00:00"
+        "updated_utc": "2026-12-08T01:10:49.497625+00:00"
       }
     }
   ]
