@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-09T03:01:15.306361+00:00",
+  "generated_at_utc": "2026-12-09T03:05:34.404118+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 090230Z 00000KT 0800 R16/1500 MIFG NSC 17/15 Q1016 NOSIG",
-        "obs_time": "2026-12-09T02:30:00.000Z",
+        "raw_metar": "METAR VEDG 090300Z 23002KT 0800 R16/1500 FU NSC 19/15 Q1016 NOSIG",
+        "obs_time": "2026-12-09T03:00:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 17,
+        "temp_c": 19,
         "dewpoint_c": 15,
         "qnh_hpa": 1016.0,
-        "wind_dir": 0,
-        "wind_speed_kt": 0,
+        "wind_dir": 230,
+        "wind_speed_kt": 2,
         "wind_gust_kt": null,
         "visibility_sm": 0.5,
         "ceiling_ft": null,
-        "density_altitude_ft": 247,
+        "density_altitude_ft": 487,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-09T03:01:15.306352+00:00"
+        "updated_utc": "2026-12-09T03:05:34.404101+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 090230Z 00000KT 1300 R19L/2000 BR NSC 21/18 Q1015 NOSIG",
-        "obs_time": "2026-12-09T02:30:00.000Z",
+        "raw_metar": "METAR VECC 090300Z 32003KT 1400 R19L/P2000 BR NSC 22/18 Q1016 BECMG 1500 BR",
+        "obs_time": "2026-12-09T03:00:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 21,
+        "temp_c": 22,
         "dewpoint_c": 18,
-        "qnh_hpa": 1015.0,
-        "wind_dir": 0,
-        "wind_speed_kt": 0,
+        "qnh_hpa": 1016.0,
+        "wind_dir": 320,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 0.81,
+        "visibility_sm": 0.87,
         "ceiling_ft": null,
-        "density_altitude_ft": 669,
+        "density_altitude_ft": 752,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-09T03:01:15.306329+00:00"
+        "updated_utc": "2026-12-09T03:05:34.404110+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 090230Z 00000KT 2500 BR NSC 17/12 Q1019 BECMG 3000 HZ",
-        "obs_time": "2026-12-09T02:30:00.000Z",
+        "raw_metar": "METAR VERC 090300Z 00000KT 2500 HZ NSC 18/11 Q1019 BECMG 3000 HZ",
+        "obs_time": "2026-12-09T03:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 17,
-        "dewpoint_c": 12,
+        "temp_c": 18,
+        "dewpoint_c": 11,
         "qnh_hpa": 1019.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
         "visibility_sm": 1.55,
         "ceiling_ft": null,
-        "density_altitude_ft": 826,
+        "density_altitude_ft": 946,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-09T03:01:15.306342+00:00"
+        "updated_utc": "2026-12-09T03:05:34.404050+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 090230Z 25005KT 2000 HZ NSC 17/10 Q1016 NOSIG",
-        "obs_time": "2026-12-09T02:30:00.000Z",
+        "raw_metar": "METAR VEPT 090300Z 25008KT 2500 HZ NSC 18/10 Q1016 NOSIG",
+        "obs_time": "2026-12-09T03:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 17,
+        "temp_c": 18,
         "dewpoint_c": 10,
         "qnh_hpa": 1016.0,
         "wind_dir": 250,
-        "wind_speed_kt": 5,
+        "wind_speed_kt": 8,
         "wind_gust_kt": null,
-        "visibility_sm": 1.24,
+        "visibility_sm": 1.55,
         "ceiling_ft": null,
-        "density_altitude_ft": 203,
+        "density_altitude_ft": 323,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-09T03:01:15.306293+00:00"
+        "updated_utc": "2026-12-09T03:05:34.404088+00:00"
       }
     }
   ]
