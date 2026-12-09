@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-09T15:25:37.139067+00:00",
+  "generated_at_utc": "2026-12-09T15:31:08.879416+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 117,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-09T15:25:37.139057+00:00"
+        "updated_utc": "2026-12-09T15:31:08.879409+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 44,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-09T15:25:37.139031+00:00"
+        "updated_utc": "2026-12-09T15:31:08.879379+00:00"
       }
     },
     {
@@ -79,10 +79,10 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 091500Z 00000KT 2800 HZ NSC 24/13 Q1014 NOSIG",
-        "obs_time": "2026-12-09T15:00:00.000Z",
+        "raw_metar": "METAR VECC 091530Z 00000KT 2800 HZ NSC 23/13 Q1014 NOSIG",
+        "obs_time": "2026-12-09T15:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 24,
+        "temp_c": 23,
         "dewpoint_c": 13,
         "qnh_hpa": 1014.0,
         "wind_dir": 0,
@@ -90,10 +90,10 @@
         "wind_gust_kt": null,
         "visibility_sm": 1.74,
         "ceiling_ft": null,
-        "density_altitude_ft": 1066,
+        "density_altitude_ft": 946,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-09T15:25:37.139013+00:00"
+        "updated_utc": "2026-12-09T15:31:08.879345+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 623,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-09T15:25:37.139044+00:00"
+        "updated_utc": "2026-12-09T15:31:08.879391+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 278,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-09T15:25:37.138971+00:00"
+        "updated_utc": "2026-12-09T15:31:08.879400+00:00"
       }
     }
   ]
