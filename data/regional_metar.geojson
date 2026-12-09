@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-09T00:35:34.258810+00:00",
+  "generated_at_utc": "2026-12-09T00:40:45.144152+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VECC",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 090000Z 00000KT 1500 BR NSC 17/16 Q1013 NOSIG",
-        "obs_time": "2026-12-09T00:00:00.000Z",
+        "raw_metar": "METAR VECC 090030Z 00000KT 1200 R19L/P2000 BR NSC 17/16 Q1014 NOSIG",
+        "obs_time": "2026-12-09T00:30:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 17,
         "dewpoint_c": 16,
-        "qnh_hpa": 1013.0,
+        "qnh_hpa": 1014.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 0.93,
+        "visibility_sm": 0.75,
         "ceiling_ft": null,
-        "density_altitude_ft": 263,
+        "density_altitude_ft": 226,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-09T00:35:34.258792+00:00"
+        "updated_utc": "2026-12-09T00:40:45.144093+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 60,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-09T00:35:34.258802+00:00"
+        "updated_utc": "2026-12-09T00:40:45.144141+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": -45,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-09T00:35:34.258760+00:00"
+        "updated_utc": "2026-12-09T00:40:45.144128+00:00"
       }
     }
   ]
