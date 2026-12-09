@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-09T08:55:35.223031+00:00",
+  "generated_at_utc": "2026-12-09T09:01:21.447502+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 1511,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-09T08:55:35.223022+00:00"
+        "updated_utc": "2026-12-09T09:01:21.447458+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1678,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-09T08:55:35.222984+00:00"
+        "updated_utc": "2026-12-09T09:01:21.447484+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 090830Z 30007KT 4800 HZ NSC 29/09 Q1012 BECMG 5000 HZ",
-        "obs_time": "2026-12-09T08:30:00.000Z",
-        "flight_category": "IFR",
-        "temp_c": 29,
+        "raw_metar": "METAR VECC 090900Z 31008KT 5000 HZ NSC 28/09 Q1012 NOSIG",
+        "obs_time": "2026-12-09T09:00:00.000Z",
+        "flight_category": "MVFR",
+        "temp_c": 28,
         "dewpoint_c": 9,
         "qnh_hpa": 1012.0,
-        "wind_dir": 300,
-        "wind_speed_kt": 7,
+        "wind_dir": 310,
+        "wind_speed_kt": 8,
         "wind_gust_kt": null,
-        "visibility_sm": 2.98,
+        "visibility_sm": 3.11,
         "ceiling_ft": null,
-        "density_altitude_ft": 1740,
+        "density_altitude_ft": 1620,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-09T08:55:35.223011+00:00"
+        "updated_utc": "2026-12-09T09:01:21.447424+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1740,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-09T08:55:35.222951+00:00"
+        "updated_utc": "2026-12-09T09:01:21.447473+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 1432,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-09T08:55:35.223000+00:00"
+        "updated_utc": "2026-12-09T09:01:21.447495+00:00"
       }
     }
   ]
