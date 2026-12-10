@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-10T20:05:36.874086+00:00",
+  "generated_at_utc": "2026-12-10T20:10:52.653620+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VECC",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 503,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-10T20:05:36.873956+00:00"
+        "updated_utc": "2026-12-10T20:10:52.653573+00:00"
       }
     },
     {
@@ -50,10 +50,10 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 101900Z 00000KT 2000 BR NSC 15/12 Q1018 NOSIG",
-        "obs_time": "2026-12-10T19:00:00.000Z",
+        "raw_metar": "METAR VERC 102000Z 00000KT 2000 BR NSC 14/12 Q1018 NOSIG",
+        "obs_time": "2026-12-10T20:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 15,
+        "temp_c": 14,
         "dewpoint_c": 12,
         "qnh_hpa": 1018.0,
         "wind_dir": 0,
@@ -61,10 +61,10 @@
         "wind_gust_kt": null,
         "visibility_sm": 1.24,
         "ceiling_ft": null,
-        "density_altitude_ft": 623,
+        "density_altitude_ft": 503,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-10T20:05:36.874075+00:00"
+        "updated_utc": "2026-12-10T20:10:52.653603+00:00"
       }
     },
     {
@@ -79,8 +79,8 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 101930Z 00000KT 1600 BR NSC 15/14 Q1014 NOSIG",
-        "obs_time": "2026-12-10T19:30:00.000Z",
+        "raw_metar": "METAR VEPT 102000Z 00000KT 1600 BR NSC 15/14 Q1014 NOSIG",
+        "obs_time": "2026-12-10T20:00:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 15,
         "dewpoint_c": 14,
@@ -93,7 +93,7 @@
         "density_altitude_ft": 38,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-10T20:05:36.874044+00:00"
+        "updated_utc": "2026-12-10T20:10:52.653613+00:00"
       }
     }
   ]
