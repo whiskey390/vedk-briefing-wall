@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-10T14:55:43.465023+00:00",
+  "generated_at_utc": "2026-12-10T15:01:31.356022+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 237,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-10T14:55:43.465014+00:00"
+        "updated_utc": "2026-12-10T15:01:31.356014+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 164,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-10T14:55:43.464986+00:00"
+        "updated_utc": "2026-12-10T15:01:31.355976+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 946,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-10T14:55:43.464998+00:00"
+        "updated_utc": "2026-12-10T15:01:31.355994+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 101430Z 33004KT 3000 HZ NSC 19/12 Q1018 NOSIG",
-        "obs_time": "2026-12-10T14:30:00.000Z",
+        "raw_metar": "METAR VERC 101500Z 19004KT 2500 HZ NSC 18/12 Q1019 NOSIG",
+        "obs_time": "2026-12-10T15:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 19,
+        "temp_c": 18,
         "dewpoint_c": 12,
-        "qnh_hpa": 1018.0,
-        "wind_dir": 330,
+        "qnh_hpa": 1019.0,
+        "wind_dir": 190,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 1.86,
+        "visibility_sm": 1.55,
         "ceiling_ft": null,
-        "density_altitude_ft": 1103,
+        "density_altitude_ft": 946,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-10T14:55:43.464925+00:00"
+        "updated_utc": "2026-12-10T15:01:31.355943+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 241,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-10T14:55:43.465005+00:00"
+        "updated_utc": "2026-12-10T15:01:31.356005+00:00"
       }
     }
   ]
