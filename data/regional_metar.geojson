@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-10T07:25:33.887581+00:00",
+  "generated_at_utc": "2026-12-10T07:31:19.903777+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 1317,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-10T07:25:33.887564+00:00"
+        "updated_utc": "2026-12-10T07:31:19.903770+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1364,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-10T07:25:33.887556+00:00"
+        "updated_utc": "2026-12-10T07:31:19.903752+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 100700Z 34006KT 5000 HZ NSC 27/10 Q1014 NOSIG",
-        "obs_time": "2026-12-10T07:00:00.000Z",
+        "raw_metar": "METAR VECC 100730Z 33007KT 5000 HZ NSC 27/10 Q1013 NOSIG",
+        "obs_time": "2026-12-10T07:30:00.000Z",
         "flight_category": "MVFR",
         "temp_c": 27,
         "dewpoint_c": 10,
-        "qnh_hpa": 1014.0,
-        "wind_dir": 340,
-        "wind_speed_kt": 6,
+        "qnh_hpa": 1013.0,
+        "wind_dir": 330,
+        "wind_speed_kt": 7,
         "wind_gust_kt": null,
         "visibility_sm": 3.11,
         "ceiling_ft": null,
-        "density_altitude_ft": 1426,
+        "density_altitude_ft": 1463,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-10T07:25:33.887545+00:00"
+        "updated_utc": "2026-12-10T07:31:19.903710+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 100700Z 30010KT 4000 HZ NSC 25/11 Q1018 NOSIG",
-        "obs_time": "2026-12-10T07:00:00.000Z",
+        "raw_metar": "METAR VERC 100730Z 29010KT 4000 HZ NSC 26/11 Q1017 NOSIG",
+        "obs_time": "2026-12-10T07:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 25,
+        "temp_c": 26,
         "dewpoint_c": 11,
-        "qnh_hpa": 1018.0,
-        "wind_dir": 300,
+        "qnh_hpa": 1017.0,
+        "wind_dir": 290,
         "wind_speed_kt": 10,
         "wind_gust_kt": null,
         "visibility_sm": 2.49,
         "ceiling_ft": null,
-        "density_altitude_ft": 1823,
+        "density_altitude_ft": 1980,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-10T07:25:33.887508+00:00"
+        "updated_utc": "2026-12-10T07:31:19.903741+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 961,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-10T07:25:33.887574+00:00"
+        "updated_utc": "2026-12-10T07:31:19.903762+00:00"
       }
     }
   ]
