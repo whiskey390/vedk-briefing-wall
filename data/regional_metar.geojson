@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-10T05:30:59.244278+00:00",
+  "generated_at_utc": "2026-12-10T05:35:38.538740+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 100500Z 06004KT 2200 HZ NSC 24/11 Q1017 NOSIG",
-        "obs_time": "2026-12-10T05:00:00.000Z",
+        "raw_metar": "METAR VEDG 100530Z 35003KT 2200 HZ NSC 24/11 Q1016 NOSIG",
+        "obs_time": "2026-12-10T05:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 24,
         "dewpoint_c": 11,
-        "qnh_hpa": 1017.0,
-        "wind_dir": 60,
-        "wind_speed_kt": 4,
+        "qnh_hpa": 1016.0,
+        "wind_dir": 350,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 1.37,
         "ceiling_ft": null,
-        "density_altitude_ft": 1050,
+        "density_altitude_ft": 1087,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-10T05:30:59.244245+00:00"
+        "updated_utc": "2026-12-10T05:35:38.538700+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1232,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-10T05:30:59.244230+00:00"
+        "updated_utc": "2026-12-10T05:35:38.538732+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1629,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-10T05:30:59.244193+00:00"
+        "updated_utc": "2026-12-10T05:35:38.538659+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 100500Z 04006KT 1000 R25/1500 R07/1600 MIFG NSC 20/14 Q1017 NOSIG",
-        "obs_time": "2026-12-10T05:00:00.000Z",
+        "raw_metar": "METAR VEPT 100530Z 36004KT 1000 R25/1500 R07/1600 MIFG NSC 20/14 Q1017 NOSIG",
+        "obs_time": "2026-12-10T05:30:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 20,
         "dewpoint_c": 14,
         "qnh_hpa": 1017.0,
-        "wind_dir": 40,
-        "wind_speed_kt": 6,
+        "wind_dir": 360,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 0.62,
         "ceiling_ft": null,
         "density_altitude_ft": 526,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-10T05:30:59.244268+00:00"
+        "updated_utc": "2026-12-10T05:35:38.538721+00:00"
       }
     }
   ]
