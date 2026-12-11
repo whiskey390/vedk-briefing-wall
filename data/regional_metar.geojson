@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-11T19:01:21.083593+00:00",
+  "generated_at_utc": "2026-12-11T19:05:33.575287+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VECC",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 111830Z 00000KT 2000 BR NSC 21/18 Q1014 NOSIG",
-        "obs_time": "2026-12-11T18:30:00.000Z",
+        "raw_metar": "METAR VECC 111900Z 00000KT 1800 BR NSC 20/18 Q1014 NOSIG",
+        "obs_time": "2026-12-11T19:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 21,
+        "temp_c": 20,
         "dewpoint_c": 18,
         "qnh_hpa": 1014.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 1.24,
+        "visibility_sm": 1.12,
         "ceiling_ft": null,
-        "density_altitude_ft": 706,
+        "density_altitude_ft": 586,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-11T19:01:21.083568+00:00"
+        "updated_utc": "2026-12-11T19:05:33.575167+00:00"
       }
     },
     {
@@ -50,8 +50,8 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 111800Z 00000KT 1500 BR NSC 15/14 Q1018 NOSIG",
-        "obs_time": "2026-12-11T18:00:00.000Z",
+        "raw_metar": "METAR VERC 111900Z 00000KT 1500 BR NSC 15/14 Q1018 NOSIG",
+        "obs_time": "2026-12-11T19:00:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 15,
         "dewpoint_c": 14,
@@ -64,7 +64,7 @@
         "density_altitude_ft": 623,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-11T19:01:21.083584+00:00"
+        "updated_utc": "2026-12-11T19:05:33.575280+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 111830Z 08003KT 1800 BR NSC 17/15 Q1014 NOSIG",
-        "obs_time": "2026-12-11T18:30:00.000Z",
-        "flight_category": "IFR",
-        "temp_c": 17,
+        "raw_metar": "METAR VEPT 111900Z 00000KT 1600 BR NSC 16/15 Q1014 NOSIG",
+        "obs_time": "2026-12-11T19:00:00.000Z",
+        "flight_category": "LIFR",
+        "temp_c": 16,
         "dewpoint_c": 15,
         "qnh_hpa": 1014.0,
-        "wind_dir": 80,
-        "wind_speed_kt": 3,
+        "wind_dir": 0,
+        "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 1.12,
+        "visibility_sm": 0.99,
         "ceiling_ft": null,
-        "density_altitude_ft": 278,
+        "density_altitude_ft": 158,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-11T19:01:21.083531+00:00"
+        "updated_utc": "2026-12-11T19:05:33.575250+00:00"
       }
     }
   ]
