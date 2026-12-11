@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-11T17:31:04.247795+00:00",
+  "generated_at_utc": "2026-12-11T17:35:32.990603+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 404,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-11T17:31:04.247786+00:00"
+        "updated_utc": "2026-12-11T17:35:32.990585+00:00"
       }
     },
     {
@@ -50,8 +50,8 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 111700Z 00000KT 2200 BR NSC 21/18 Q1014 NOSIG",
-        "obs_time": "2026-12-11T17:00:00.000Z",
+        "raw_metar": "METAR VECC 111730Z 00000KT 2200 BR NSC 21/18 Q1014 NOSIG",
+        "obs_time": "2026-12-11T17:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 21,
         "dewpoint_c": 18,
@@ -64,7 +64,7 @@
         "density_altitude_ft": 706,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-11T17:31:04.247717+00:00"
+        "updated_utc": "2026-12-11T17:35:32.990472+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 743,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-11T17:31:04.247773+00:00"
+        "updated_utc": "2026-12-11T17:35:32.990572+00:00"
       }
     },
     {
@@ -108,8 +108,8 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 111700Z 00000KT 2000 BR NSC 17/15 Q1014 NOSIG",
-        "obs_time": "2026-12-11T17:00:00.000Z",
+        "raw_metar": "METAR VEPT 111730Z 00000KT 1800 BR NSC 17/15 Q1014 NOSIG",
+        "obs_time": "2026-12-11T17:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 17,
         "dewpoint_c": 15,
@@ -117,12 +117,12 @@
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 1.24,
+        "visibility_sm": 1.12,
         "ceiling_ft": null,
         "density_altitude_ft": 278,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-11T17:31:04.247755+00:00"
+        "updated_utc": "2026-12-11T17:35:32.990552+00:00"
       }
     }
   ]
