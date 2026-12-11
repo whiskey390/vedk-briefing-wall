@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-11T22:01:20.070684+00:00",
+  "generated_at_utc": "2026-12-11T22:05:40.508108+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VECC",
@@ -21,8 +21,8 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 112100Z 00000KT 1200 R19L/P2000 BR NSC 19/18 Q1013 BECMG 0800 MIFG",
-        "obs_time": "2026-12-11T21:00:00.000Z",
+        "raw_metar": "METAR VECC 112200Z 00000KT 1200 R19L/P2000 BR NSC 19/18 Q1013 BECMG 0800 MIFG",
+        "obs_time": "2026-12-11T22:00:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 19,
         "dewpoint_c": 18,
@@ -35,7 +35,7 @@
         "density_altitude_ft": 503,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-11T22:01:20.070649+00:00"
+        "updated_utc": "2026-12-11T22:05:40.508018+00:00"
       }
     },
     {
@@ -50,7 +50,7 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 112100Z 00000KT 1200 BR NSC 14/13 Q1017 NOSIG",
+        "raw_metar": "METAR VERC 112100Z COR 00000KT 1200 R31/2000 BR NSC 14/13 Q1017 NOSIG",
         "obs_time": "2026-12-11T21:00:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 14,
@@ -64,7 +64,7 @@
         "density_altitude_ft": 540,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-11T22:01:20.070669+00:00"
+        "updated_utc": "2026-12-11T22:05:40.508099+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 112100Z 00000KT 1500 BR NSC 16/15 Q1013 NOSIG",
-        "obs_time": "2026-12-11T21:00:00.000Z",
+        "raw_metar": "METAR VEPT 112130Z 00000KT 1300 R25/1600 R07/1400 BR NSC 15/15 Q1013 NOSIG",
+        "obs_time": "2026-12-11T21:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 16,
+        "temp_c": 15,
         "dewpoint_c": 15,
         "qnh_hpa": 1013.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 0.93,
+        "visibility_sm": 0.81,
         "ceiling_ft": null,
-        "density_altitude_ft": 195,
+        "density_altitude_ft": 75,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-11T22:01:20.070679+00:00"
+        "updated_utc": "2026-12-11T22:05:40.508082+00:00"
       }
     }
   ]
