@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-11T15:01:32.653959+00:00",
+  "generated_at_utc": "2026-12-11T15:05:36.154008+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 477,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-11T15:01:32.653913+00:00"
+        "updated_utc": "2026-12-11T15:05:36.154001+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 111430Z 00000KT 2200 BR NSC 17/16 Q1014 NOSIG",
-        "obs_time": "2026-12-11T14:30:00.000Z",
+        "raw_metar": "METAR VEDG 111500Z 36002KT 2200 BR NSC 18/14 Q1014 NOSIG",
+        "obs_time": "2026-12-11T15:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 17,
-        "dewpoint_c": 16,
+        "temp_c": 18,
+        "dewpoint_c": 14,
         "qnh_hpa": 1014.0,
-        "wind_dir": 0,
-        "wind_speed_kt": 0,
+        "wind_dir": 360,
+        "wind_speed_kt": 2,
         "wind_gust_kt": null,
         "visibility_sm": 1.37,
         "ceiling_ft": null,
-        "density_altitude_ft": 321,
+        "density_altitude_ft": 441,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-11T15:01:32.653928+00:00"
+        "updated_utc": "2026-12-11T15:05:36.153936+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 111430Z 03003KT 2400 HZ NSC 24/17 Q1014 NOSIG",
-        "obs_time": "2026-12-11T14:30:00.000Z",
+        "raw_metar": "METAR VECC 111500Z 08004KT 2400 HZ NSC 23/17 Q1014 NOSIG",
+        "obs_time": "2026-12-11T15:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 24,
+        "temp_c": 23,
         "dewpoint_c": 17,
         "qnh_hpa": 1014.0,
-        "wind_dir": 30,
-        "wind_speed_kt": 3,
+        "wind_dir": 80,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 1.49,
         "ceiling_ft": null,
-        "density_altitude_ft": 1066,
+        "density_altitude_ft": 946,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-11T15:01:32.653939+00:00"
+        "updated_utc": "2026-12-11T15:05:36.153972+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 111430Z 19003KT 2000 BR NSC 18/13 Q1018 NOSIG",
-        "obs_time": "2026-12-11T14:30:00.000Z",
+        "raw_metar": "METAR VERC 111500Z 00000KT 2000 BR NSC 18/13 Q1018 NOSIG",
+        "obs_time": "2026-12-11T15:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 18,
         "dewpoint_c": 13,
         "qnh_hpa": 1018.0,
-        "wind_dir": 190,
-        "wind_speed_kt": 3,
+        "wind_dir": 0,
+        "wind_speed_kt": 0,
         "wind_gust_kt": null,
         "visibility_sm": 1.24,
         "ceiling_ft": null,
         "density_altitude_ft": 983,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-11T15:01:32.653878+00:00"
+        "updated_utc": "2026-12-11T15:05:36.153984+00:00"
       }
     },
     {
@@ -137,8 +137,8 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 111430Z 00000KT 2000 BR NSC 18/15 Q1014 NOSIG",
-        "obs_time": "2026-12-11T14:30:00.000Z",
+        "raw_metar": "METAR VEPT 111500Z 00000KT 2000 BR NSC 18/15 Q1014 NOSIG",
+        "obs_time": "2026-12-11T15:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 18,
         "dewpoint_c": 15,
@@ -151,7 +151,7 @@
         "density_altitude_ft": 398,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-11T15:01:32.653950+00:00"
+        "updated_utc": "2026-12-11T15:05:36.153992+00:00"
       }
     }
   ]
