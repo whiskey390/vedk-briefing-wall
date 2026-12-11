@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-11T11:01:21.853866+00:00",
+  "generated_at_utc": "2026-12-11T11:05:38.474542+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 111030Z 36004KT 3000 HZ NSC 23/11 Q1013 NOSIG",
-        "obs_time": "2026-12-11T10:30:00.000Z",
+        "raw_metar": "METAR VEDO 111100Z 00000KT 3000 HZ NSC 22/11 Q1013 NOSIG",
+        "obs_time": "2026-12-11T11:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 23,
+        "temp_c": 22,
         "dewpoint_c": 11,
         "qnh_hpa": 1013.0,
-        "wind_dir": 360,
-        "wind_speed_kt": 4,
+        "wind_dir": 0,
+        "wind_speed_kt": 0,
         "wind_gust_kt": null,
         "visibility_sm": 1.86,
         "ceiling_ft": null,
-        "density_altitude_ft": 1271,
+        "density_altitude_ft": 1151,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-11T11:01:21.853833+00:00"
+        "updated_utc": "2026-12-11T11:05:38.474454+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 111030Z 33002KT 3000 HZ NSC 26/14 Q1012 NOSIG",
-        "obs_time": "2026-12-11T10:30:00.000Z",
+        "raw_metar": "METAR VEDG 111100Z 01003KT 2400 HZ NSC 24/15 Q1012 NOSIG",
+        "obs_time": "2026-12-11T11:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 26,
-        "dewpoint_c": 14,
+        "temp_c": 24,
+        "dewpoint_c": 15,
         "qnh_hpa": 1012.0,
-        "wind_dir": 330,
-        "wind_speed_kt": 2,
+        "wind_dir": 10,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 1.86,
+        "visibility_sm": 1.49,
         "ceiling_ft": null,
-        "density_altitude_ft": 1475,
+        "density_altitude_ft": 1235,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-11T11:01:21.853819+00:00"
+        "updated_utc": "2026-12-11T11:05:38.474418+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 111030Z 28004KT 3500 HZ NSC 28/16 Q1011 NOSIG",
-        "obs_time": "2026-12-11T10:30:00.000Z",
+        "raw_metar": "METAR VECC 111100Z 30003KT 3200 HZ NSC 27/16 Q1011 NOSIG",
+        "obs_time": "2026-12-11T11:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 28,
+        "temp_c": 27,
         "dewpoint_c": 16,
         "qnh_hpa": 1011.0,
-        "wind_dir": 280,
-        "wind_speed_kt": 4,
+        "wind_dir": 300,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 2.17,
+        "visibility_sm": 1.99,
         "ceiling_ft": null,
-        "density_altitude_ft": 1657,
+        "density_altitude_ft": 1537,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-11T11:01:21.853857+00:00"
+        "updated_utc": "2026-12-11T11:05:38.474468+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1657,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-11T11:01:21.853785+00:00"
+        "updated_utc": "2026-12-11T11:05:38.474529+00:00"
       }
     },
     {
@@ -137,21 +137,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 111030Z 32004KT 2000 HZ NSC 24/13 Q1012 NOSIG",
-        "obs_time": "2026-12-11T10:30:00.000Z",
+        "raw_metar": "METAR VEPT 111100Z 03005KT 2000 HZ NSC 23/15 Q1012 NOSIG",
+        "obs_time": "2026-12-11T11:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 24,
-        "dewpoint_c": 13,
+        "temp_c": 23,
+        "dewpoint_c": 15,
         "qnh_hpa": 1012.0,
-        "wind_dir": 320,
-        "wind_speed_kt": 4,
+        "wind_dir": 30,
+        "wind_speed_kt": 5,
         "wind_gust_kt": null,
         "visibility_sm": 1.24,
         "ceiling_ft": null,
-        "density_altitude_ft": 1192,
+        "density_altitude_ft": 1072,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-11T11:01:21.853846+00:00"
+        "updated_utc": "2026-12-11T11:05:38.474479+00:00"
       }
     }
   ]
