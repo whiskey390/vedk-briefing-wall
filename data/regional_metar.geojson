@@ -1,43 +1,14 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-12T17:25:33.291329+00:00",
+  "generated_at_utc": "2026-12-12T17:31:01.052956+00:00",
   "home_base": "VEDK",
   "nearest_three": [
-    "VEDO",
     "VEDG",
-    "VECC"
+    "VECC",
+    "VERC"
   ],
   "features": [
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          86.707,
-          24.446
-        ]
-      },
-      "properties": {
-        "icao": "VEDO",
-        "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 121430Z 12003KT 1200 R27/2000 BR FEW100 18/15 Q1014 NOSIG",
-        "obs_time": "2026-12-12T14:30:00.000Z",
-        "flight_category": "LIFR",
-        "temp_c": 18,
-        "dewpoint_c": 15,
-        "qnh_hpa": 1014.0,
-        "wind_dir": 120,
-        "wind_speed_kt": 3,
-        "wind_gust_kt": null,
-        "visibility_sm": 0.75,
-        "ceiling_ft": null,
-        "density_altitude_ft": 634,
-        "dist_nm": 33.4,
-        "bearing_deg": 293,
-        "updated_utc": "2026-12-12T17:25:33.291321+00:00"
-      }
-    },
     {
       "type": "Feature",
       "geometry": {
@@ -64,7 +35,7 @@
         "density_altitude_ft": 838,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-12T17:25:33.291310+00:00"
+        "updated_utc": "2026-12-12T17:31:01.052947+00:00"
       }
     },
     {
@@ -93,7 +64,7 @@
         "density_altitude_ft": 983,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-12T17:25:33.291298+00:00"
+        "updated_utc": "2026-12-12T17:31:01.052933+00:00"
       }
     },
     {
@@ -108,21 +79,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 121700Z 24004KT 1300 R31/1600 BR SCT020 SCT100 20/18 Q1017 NOSIG",
-        "obs_time": "2026-12-12T17:00:00.000Z",
+        "raw_metar": "METAR VERC 121730Z 23004KT 1300 R31/1600 BR SCT020 SCT100 19/18 Q1016 NOSIG",
+        "obs_time": "2026-12-12T17:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 20,
+        "temp_c": 19,
         "dewpoint_c": 18,
-        "qnh_hpa": 1017.0,
-        "wind_dir": 240,
+        "qnh_hpa": 1016.0,
+        "wind_dir": 230,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 0.81,
         "ceiling_ft": null,
-        "density_altitude_ft": 1260,
+        "density_altitude_ft": 1177,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-12T17:25:33.291246+00:00"
+        "updated_utc": "2026-12-12T17:31:01.052874+00:00"
       }
     },
     {
@@ -151,7 +122,7 @@
         "density_altitude_ft": 592,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-12T17:25:33.291282+00:00"
+        "updated_utc": "2026-12-12T17:31:01.052914+00:00"
       }
     }
   ]
