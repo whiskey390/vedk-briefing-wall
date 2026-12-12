@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-12T12:31:02.078093+00:00",
+  "generated_at_utc": "2026-12-12T12:35:35.184841+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 121200Z 08005KT 1600 BR NSC 21/16 Q1013 BECMG 1500 BR",
-        "obs_time": "2026-12-12T12:00:00.000Z",
+        "raw_metar": "METAR VEDO 121230Z 10004KT 1500 BR NSC 20/16 Q1013 NOSIG",
+        "obs_time": "2026-12-12T12:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 21,
+        "temp_c": 20,
         "dewpoint_c": 16,
         "qnh_hpa": 1013.0,
-        "wind_dir": 80,
-        "wind_speed_kt": 5,
+        "wind_dir": 100,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 0.99,
+        "visibility_sm": 0.93,
         "ceiling_ft": null,
-        "density_altitude_ft": 1031,
+        "density_altitude_ft": 911,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-12T12:31:02.078069+00:00"
+        "updated_utc": "2026-12-12T12:35:35.184827+00:00"
       }
     },
     {
@@ -50,13 +50,13 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 121200Z 06003KT 1500 BR NSC 23/19 Q1012 NOSIG",
-        "obs_time": "2026-12-12T12:00:00.000Z",
+        "raw_metar": "METAR VEDG 121230Z 07003KT 1500 BR NSC 23/19 Q1012 NOSIG",
+        "obs_time": "2026-12-12T12:30:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 23,
         "dewpoint_c": 19,
         "qnh_hpa": 1012.0,
-        "wind_dir": 60,
+        "wind_dir": 70,
         "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 0.93,
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1115,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-12T12:31:02.078035+00:00"
+        "updated_utc": "2026-12-12T12:35:35.184821+00:00"
       }
     },
     {
@@ -79,8 +79,8 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 121200Z 12006KT 1800 BR FEW020 SCT100 25/23 Q1012 NOSIG",
-        "obs_time": "2026-12-12T12:00:00.000Z",
+        "raw_metar": "METAR VECC 121230Z 12006KT 1800 BR FEW020 SCT100 25/23 Q1012 NOSIG",
+        "obs_time": "2026-12-12T12:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 25,
         "dewpoint_c": 23,
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1260,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-12T12:31:02.078054+00:00"
+        "updated_utc": "2026-12-12T12:35:35.184811+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 121200Z 24004KT 2500 HZ SCT020 SCT100 23/16 Q1015 NOSIG",
-        "obs_time": "2026-12-12T12:00:00.000Z",
+        "raw_metar": "METAR VERC 121230Z 21004KT 2500 HZ SCT020 SCT100 22/17 Q1015 NOSIG",
+        "obs_time": "2026-12-12T12:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 23,
-        "dewpoint_c": 16,
+        "temp_c": 22,
+        "dewpoint_c": 17,
         "qnh_hpa": 1015.0,
-        "wind_dir": 240,
+        "wind_dir": 210,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 1.55,
         "ceiling_ft": null,
-        "density_altitude_ft": 1695,
+        "density_altitude_ft": 1575,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-12T12:31:02.077989+00:00"
+        "updated_utc": "2026-12-12T12:35:35.184782+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 952,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-12T12:31:02.078082+00:00"
+        "updated_utc": "2026-12-12T12:35:35.184834+00:00"
       }
     }
   ]
