@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-12T18:01:17.323008+00:00",
+  "generated_at_utc": "2026-12-12T18:05:32.229366+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 838,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-12T18:01:17.323003+00:00"
+        "updated_utc": "2026-12-12T18:05:32.229359+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 121730Z 14005KT 1500 BR FEW100 23/22 Q1013 NOSIG",
-        "obs_time": "2026-12-12T17:30:00.000Z",
+        "raw_metar": "METAR VECC 121800Z 16006KT 1500 BR FEW100 23/22 Q1012 NOSIG",
+        "obs_time": "2026-12-12T18:00:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 23,
         "dewpoint_c": 22,
-        "qnh_hpa": 1013.0,
-        "wind_dir": 140,
-        "wind_speed_kt": 5,
+        "qnh_hpa": 1012.0,
+        "wind_dir": 160,
+        "wind_speed_kt": 6,
         "wind_gust_kt": null,
         "visibility_sm": 0.93,
         "ceiling_ft": null,
-        "density_altitude_ft": 983,
+        "density_altitude_ft": 1020,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-12T18:01:17.322996+00:00"
+        "updated_utc": "2026-12-12T18:05:32.229336+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1177,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-12T18:01:17.322956+00:00"
+        "updated_utc": "2026-12-12T18:05:32.229296+00:00"
       }
     },
     {
@@ -108,13 +108,13 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 121730Z 09006KT 2000 BR NSC 19/17 Q1012 NOSIG",
-        "obs_time": "2026-12-12T17:30:00.000Z",
+        "raw_metar": "METAR VEPT 121800Z 08006KT 2000 BR NSC 19/17 Q1012 NOSIG",
+        "obs_time": "2026-12-12T18:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 19,
         "dewpoint_c": 17,
         "qnh_hpa": 1012.0,
-        "wind_dir": 90,
+        "wind_dir": 80,
         "wind_speed_kt": 6,
         "wind_gust_kt": null,
         "visibility_sm": 1.24,
@@ -122,7 +122,7 @@
         "density_altitude_ft": 592,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-12T18:01:17.322985+00:00"
+        "updated_utc": "2026-12-12T18:05:32.229350+00:00"
       }
     }
   ]
