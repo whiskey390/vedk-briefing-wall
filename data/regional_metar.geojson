@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-13T23:31:01.630634+00:00",
+  "generated_at_utc": "2026-12-13T23:35:34.432302+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 635,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-13T23:31:01.630628+00:00"
+        "updated_utc": "2026-12-13T23:35:34.432295+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 132300Z 34006KT 1500 BR SCT020 BKN100 20/20 Q1011 NOSIG",
-        "obs_time": "2026-12-13T23:00:00.000Z",
+        "raw_metar": "METAR VECC 132330Z 35007KT 1500 BR FEW020 SCT100 20/19 Q1011 NOSIG",
+        "obs_time": "2026-12-13T23:30:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 20,
-        "dewpoint_c": 20,
+        "dewpoint_c": 19,
         "qnh_hpa": 1011.0,
-        "wind_dir": 340,
-        "wind_speed_kt": 6,
+        "wind_dir": 350,
+        "wind_speed_kt": 7,
         "wind_gust_kt": null,
         "visibility_sm": 0.93,
-        "ceiling_ft": 10000,
+        "ceiling_ft": null,
         "density_altitude_ft": 697,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-13T23:31:01.630575+00:00"
+        "updated_utc": "2026-12-13T23:35:34.432244+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 255,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-13T23:31:01.630606+00:00"
+        "updated_utc": "2026-12-13T23:35:34.432285+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 132300Z 25007KT 1500 BR NSC 14/13 Q1012 NOSIG",
-        "obs_time": "2026-12-13T23:00:00.000Z",
+        "raw_metar": "METAR VEPT 132330Z 26008KT 1500 BR NSC 15/12 Q1013 NOSIG",
+        "obs_time": "2026-12-13T23:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 14,
-        "dewpoint_c": 13,
-        "qnh_hpa": 1012.0,
-        "wind_dir": 250,
-        "wind_speed_kt": 7,
+        "temp_c": 15,
+        "dewpoint_c": 12,
+        "qnh_hpa": 1013.0,
+        "wind_dir": 260,
+        "wind_speed_kt": 8,
         "wind_gust_kt": null,
         "visibility_sm": 0.93,
         "ceiling_ft": null,
-        "density_altitude_ft": -8,
+        "density_altitude_ft": 75,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-13T23:31:01.630618+00:00"
+        "updated_utc": "2026-12-13T23:35:34.432273+00:00"
       }
     }
   ]
