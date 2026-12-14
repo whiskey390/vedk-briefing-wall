@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-14T07:25:32.192502+00:00",
+  "generated_at_utc": "2026-12-14T07:30:58.376843+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 837,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-14T07:25:32.192487+00:00"
+        "updated_utc": "2026-12-14T07:30:58.376821+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1041,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-14T07:25:32.192494+00:00"
+        "updated_utc": "2026-12-14T07:30:58.376836+00:00"
       }
     },
     {
@@ -79,8 +79,8 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 140700Z 32009KT 2000 HZ SCT100 24/15 Q1012 NOSIG",
-        "obs_time": "2026-12-14T07:00:00.000Z",
+        "raw_metar": "METAR VECC 140730Z 32009KT 2200 HZ FEW100 24/15 Q1012 NOSIG",
+        "obs_time": "2026-12-14T07:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 24,
         "dewpoint_c": 15,
@@ -88,12 +88,12 @@
         "wind_dir": 320,
         "wind_speed_kt": 9,
         "wind_gust_kt": null,
-        "visibility_sm": 1.24,
+        "visibility_sm": 1.37,
         "ceiling_ft": null,
         "density_altitude_ft": 1140,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-14T07:25:32.192464+00:00"
+        "updated_utc": "2026-12-14T07:30:58.376776+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1140,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-14T07:25:32.192477+00:00"
+        "updated_utc": "2026-12-14T07:30:58.376829+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 758,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-14T07:25:32.192425+00:00"
+        "updated_utc": "2026-12-14T07:30:58.376810+00:00"
       }
     }
   ]
