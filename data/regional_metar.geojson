@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-15T15:25:31.313029+00:00",
+  "generated_at_utc": "2026-12-15T15:31:07.925795+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": -234,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-15T15:25:31.313021+00:00"
+        "updated_utc": "2026-12-15T15:31:07.925788+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": -187,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-15T15:25:31.313007+00:00"
+        "updated_utc": "2026-12-15T15:31:07.925774+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 151500Z 03005KT 3200 HZ NSC 18/11 Q1017 NOSIG",
-        "obs_time": "2026-12-15T15:00:00.000Z",
+        "raw_metar": "METAR VECC 151530Z 04003KT 3200 HZ NSC 17/11 Q1017 NOSIG",
+        "obs_time": "2026-12-15T15:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 18,
+        "temp_c": 17,
         "dewpoint_c": 11,
         "qnh_hpa": 1017.0,
-        "wind_dir": 30,
-        "wind_speed_kt": 5,
+        "wind_dir": 40,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 1.99,
         "ceiling_ft": null,
-        "density_altitude_ft": 234,
+        "density_altitude_ft": 114,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-15T15:25:31.313015+00:00"
+        "updated_utc": "2026-12-15T15:31:07.925764+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 151500Z 32004KT 2000 HZ NSC 13/04 Q1020 NOSIG",
-        "obs_time": "2026-12-15T15:00:00.000Z",
+        "raw_metar": "METAR VERC 151530Z 32003KT 2000 HZ NSC 12/04 Q1021 NOSIG",
+        "obs_time": "2026-12-15T15:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 13,
+        "temp_c": 12,
         "dewpoint_c": 4,
-        "qnh_hpa": 1020.0,
+        "qnh_hpa": 1021.0,
         "wind_dir": 320,
-        "wind_speed_kt": 4,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 1.24,
         "ceiling_ft": null,
-        "density_altitude_ft": 309,
+        "density_altitude_ft": 152,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-15T15:25:31.312996+00:00"
+        "updated_utc": "2026-12-15T15:31:07.925733+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": -231,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-15T15:25:31.312963+00:00"
+        "updated_utc": "2026-12-15T15:31:07.925781+00:00"
       }
     }
   ]
