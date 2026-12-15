@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-15T12:35:33.522753+00:00",
+  "generated_at_utc": "2026-12-15T12:40:46.616022+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 151200Z 34004KT 4500 HZ NSC 15/06 Q1016 NOSIG",
-        "obs_time": "2026-12-15T12:00:00.000Z",
+        "raw_metar": "METAR VEDO 151230Z 35004KT 4000 HZ NSC 14/06 Q1017 BECMG 3000 HZ",
+        "obs_time": "2026-12-15T12:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 15,
+        "temp_c": 14,
         "dewpoint_c": 6,
-        "qnh_hpa": 1016.0,
-        "wind_dir": 340,
+        "qnh_hpa": 1017.0,
+        "wind_dir": 350,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 2.8,
+        "visibility_sm": 2.49,
         "ceiling_ft": null,
-        "density_altitude_ft": 200,
+        "density_altitude_ft": 43,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-15T12:35:33.522745+00:00"
+        "updated_utc": "2026-12-15T12:40:46.616002+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 7,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-15T12:35:33.522728+00:00"
+        "updated_utc": "2026-12-15T12:40:46.616009+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 512,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-15T12:35:33.522715+00:00"
+        "updated_utc": "2026-12-15T12:40:46.615992+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 623,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-15T12:35:33.522737+00:00"
+        "updated_utc": "2026-12-15T12:40:46.616016+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 203,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-15T12:35:33.522680+00:00"
+        "updated_utc": "2026-12-15T12:40:46.615965+00:00"
       }
     }
   ]
