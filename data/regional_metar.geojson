@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-18T10:45:48.527539+00:00",
+  "generated_at_utc": "2026-12-18T10:51:10.457893+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 181000Z 32008KT 4000 HZ NSC 20/02 Q1017 NOSIG",
-        "obs_time": "2026-12-18T10:00:00.000Z",
+        "raw_metar": "METAR VEDO 181030Z 31006KT 4000 HZ NSC 19/04 Q1017 NOSIG",
+        "obs_time": "2026-12-18T10:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 20,
-        "dewpoint_c": 2,
+        "temp_c": 19,
+        "dewpoint_c": 4,
         "qnh_hpa": 1017.0,
-        "wind_dir": 320,
-        "wind_speed_kt": 8,
+        "wind_dir": 310,
+        "wind_speed_kt": 6,
         "wind_gust_kt": null,
         "visibility_sm": 2.49,
         "ceiling_ft": null,
-        "density_altitude_ft": 763,
+        "density_altitude_ft": 643,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-18T10:45:48.527509+00:00"
+        "updated_utc": "2026-12-18T10:51:10.457825+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 727,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-18T10:45:48.527532+00:00"
+        "updated_utc": "2026-12-18T10:51:10.457886+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 632,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-18T10:45:48.527453+00:00"
+        "updated_utc": "2026-12-18T10:51:10.457861+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 181000Z 29010G20KT 4500 HZ NSC 20/M00 Q1019 NOSIG",
-        "obs_time": "2026-12-18T10:00:00.000Z",
+        "raw_metar": "METAR VERC 181030Z 31010G20KT 4000 HZ NSC 19/01 Q1019 NOSIG",
+        "obs_time": "2026-12-18T10:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 20,
-        "dewpoint_c": 0,
+        "temp_c": 19,
+        "dewpoint_c": 1,
         "qnh_hpa": 1019.0,
-        "wind_dir": 290,
+        "wind_dir": 310,
         "wind_speed_kt": 10,
         "wind_gust_kt": 20,
-        "visibility_sm": 2.8,
+        "visibility_sm": 2.49,
         "ceiling_ft": null,
-        "density_altitude_ft": 1186,
+        "density_altitude_ft": 1066,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-18T10:45:48.527520+00:00"
+        "updated_utc": "2026-12-18T10:51:10.457872+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 166,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-18T10:45:48.527494+00:00"
+        "updated_utc": "2026-12-18T10:51:10.457880+00:00"
       }
     }
   ]
