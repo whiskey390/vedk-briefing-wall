@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-18T07:06:18.044820+00:00",
+  "generated_at_utc": "2026-12-18T07:10:42.677766+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 643,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-18T07:06:18.044774+00:00"
+        "updated_utc": "2026-12-18T07:10:42.677748+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 180630Z 32006KT 2500 HZ NSC 21/06 Q1017 NOSIG",
-        "obs_time": "2026-12-18T06:30:00.000Z",
+        "raw_metar": "METAR VEDG 180700Z 35005KT 2600 HZ NSC 22/06 Q1017 NOSIG",
+        "obs_time": "2026-12-18T07:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 21,
+        "temp_c": 22,
         "dewpoint_c": 6,
         "qnh_hpa": 1017.0,
-        "wind_dir": 320,
-        "wind_speed_kt": 6,
+        "wind_dir": 350,
+        "wind_speed_kt": 5,
         "wind_gust_kt": null,
-        "visibility_sm": 1.55,
+        "visibility_sm": 1.62,
         "ceiling_ft": null,
-        "density_altitude_ft": 690,
+        "density_altitude_ft": 810,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-18T07:06:18.044798+00:00"
+        "updated_utc": "2026-12-18T07:10:42.677687+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 752,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-18T07:06:18.044734+00:00"
+        "updated_utc": "2026-12-18T07:10:42.677722+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 180630Z 33006KT 3500 HZ NSC 21/M00 Q1020 NOSIG",
-        "obs_time": "2026-12-18T06:30:00.000Z",
+        "raw_metar": "METAR VERC 180700Z 32009KT 4000 HZ NSC 20/00 Q1020 NOSIG",
+        "obs_time": "2026-12-18T07:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 21,
+        "temp_c": 20,
         "dewpoint_c": 0,
         "qnh_hpa": 1020.0,
-        "wind_dir": 330,
-        "wind_speed_kt": 6,
+        "wind_dir": 320,
+        "wind_speed_kt": 9,
         "wind_gust_kt": null,
-        "visibility_sm": 2.17,
+        "visibility_sm": 2.49,
         "ceiling_ft": null,
-        "density_altitude_ft": 1269,
+        "density_altitude_ft": 1149,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-18T07:06:18.044808+00:00"
+        "updated_utc": "2026-12-18T07:10:42.677758+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 406,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-18T07:06:18.044788+00:00"
+        "updated_utc": "2026-12-18T07:10:42.677737+00:00"
       }
     }
   ]
