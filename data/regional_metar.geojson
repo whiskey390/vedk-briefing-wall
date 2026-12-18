@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-18T03:46:03.944870+00:00",
+  "generated_at_utc": "2026-12-18T03:50:42.938072+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 180300Z 34003KT 0800 R16/1300 MIFG NSC 15/11 Q1018 NOSIG",
-        "obs_time": "2026-12-18T03:00:00.000Z",
+        "raw_metar": "METAR VEDG 180330Z 32004KT 1100 R16/1700 FU NSC 17/09 Q1019 BECMG 1500 FU",
+        "obs_time": "2026-12-18T03:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 15,
-        "dewpoint_c": 11,
-        "qnh_hpa": 1018.0,
-        "wind_dir": 340,
-        "wind_speed_kt": 3,
+        "temp_c": 17,
+        "dewpoint_c": 9,
+        "qnh_hpa": 1019.0,
+        "wind_dir": 320,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 0.5,
+        "visibility_sm": 0.68,
         "ceiling_ft": null,
-        "density_altitude_ft": -67,
+        "density_altitude_ft": 135,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-18T03:46:03.944857+00:00"
+        "updated_utc": "2026-12-18T03:50:42.938011+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 197,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-18T03:46:03.944823+00:00"
+        "updated_utc": "2026-12-18T03:50:42.938048+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 180300Z 31010KT 1200 R31/1800 BR NSC 13/06 Q1020 BECMG 1500 BR",
-        "obs_time": "2026-12-18T03:00:00.000Z",
-        "flight_category": "LIFR",
-        "temp_c": 13,
-        "dewpoint_c": 6,
+        "raw_metar": "METAR VERC 180330Z 32010KT 1800 HZ NSC 15/02 Q1020 NOSIG",
+        "obs_time": "2026-12-18T03:30:00.000Z",
+        "flight_category": "IFR",
+        "temp_c": 15,
+        "dewpoint_c": 2,
         "qnh_hpa": 1020.0,
-        "wind_dir": 310,
+        "wind_dir": 320,
         "wind_speed_kt": 10,
         "wind_gust_kt": null,
-        "visibility_sm": 0.75,
+        "visibility_sm": 1.12,
         "ceiling_ft": null,
-        "density_altitude_ft": 309,
+        "density_altitude_ft": 549,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-18T03:46:03.944864+00:00"
+        "updated_utc": "2026-12-18T03:50:42.938065+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": -388,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-18T03:46:03.944847+00:00"
+        "updated_utc": "2026-12-18T03:50:42.938058+00:00"
       }
     }
   ]
