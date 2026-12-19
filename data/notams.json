@@ -1,0 +1,21 @@
+{
+ "generated": null,
+ "notams": [],
+ "count": 0,
+ "halted": true,
+ "error": "HTTP 404: \"Invalid API Call\"",
+ "error_at": "2026-12-19T19:21:38Z",
+ "source": "ICAO API Data Service — Realtime NOTAMs",
+ "locations": [
+  "VECF",
+  "VEDK",
+  "VEDO",
+  "VEDG",
+  "VEDB",
+  "VEBK",
+  "VERC",
+  "VEGY",
+  "VEPT",
+  "VECC"
+ ]
+}
