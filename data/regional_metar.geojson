@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-19T19:55:36.363179+00:00",
+  "generated_at_utc": "2026-12-19T20:01:13.518163+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VECC",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 191930Z 00000KT 2400 BR NSC 15/11 Q1017 NOSIG",
-        "obs_time": "2026-12-19T19:30:00.000Z",
+        "raw_metar": "METAR VECC 192000Z 36004KT 2200 BR NSC 15/11 Q1017 NOSIG",
+        "obs_time": "2026-12-19T20:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 15,
         "dewpoint_c": 11,
         "qnh_hpa": 1017.0,
-        "wind_dir": 0,
-        "wind_speed_kt": 0,
+        "wind_dir": 360,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 1.49,
+        "visibility_sm": 1.37,
         "ceiling_ft": null,
         "density_altitude_ft": -126,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-19T19:55:36.363160+00:00"
+        "updated_utc": "2026-12-19T20:01:13.518121+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 191900Z 32005KT 2000 HZ NSC 11/03 Q1020 NOSIG",
-        "obs_time": "2026-12-19T19:00:00.000Z",
+        "raw_metar": "METAR VERC 192000Z 32005KT 2000 HZ NSC 10/04 Q1020 NOSIG",
+        "obs_time": "2026-12-19T20:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 11,
-        "dewpoint_c": 3,
+        "temp_c": 10,
+        "dewpoint_c": 4,
         "qnh_hpa": 1020.0,
         "wind_dir": 320,
         "wind_speed_kt": 5,
         "wind_gust_kt": null,
         "visibility_sm": 1.24,
         "ceiling_ft": null,
-        "density_altitude_ft": 69,
+        "density_altitude_ft": -51,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-19T19:55:36.363173+00:00"
+        "updated_utc": "2026-12-19T20:01:13.518147+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": -628,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-19T19:55:36.363132+00:00"
+        "updated_utc": "2026-12-19T20:01:13.518157+00:00"
       }
     }
   ]
