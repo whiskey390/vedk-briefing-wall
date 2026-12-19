@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-19T02:05:37.445837+00:00",
+  "generated_at_utc": "2026-12-19T02:11:06.694964+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": -779,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-19T02:05:37.445822+00:00"
+        "updated_utc": "2026-12-19T02:11:06.694948+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": -274,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-19T02:05:37.445779+00:00"
+        "updated_utc": "2026-12-19T02:11:06.694938+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": -403,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-19T02:05:37.445811+00:00"
+        "updated_utc": "2026-12-19T02:11:06.694957+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 190130Z 00000KT 0100 R25/0125 R07/0125 FG VV/// 08/08 Q1021 NOSIG",
-        "obs_time": "2026-12-19T01:30:00.000Z",
+        "raw_metar": "METAR VEPT 190200Z 09002KT 0100 R25/0400 R07/0150 FG VV/// 09/09 Q1021 BECMG 0150 FG",
+        "obs_time": "2026-12-19T02:00:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 8,
-        "dewpoint_c": 8,
+        "temp_c": 9,
+        "dewpoint_c": 9,
         "qnh_hpa": 1021.0,
-        "wind_dir": 0,
-        "wind_speed_kt": 0,
+        "wind_dir": 90,
+        "wind_speed_kt": 2,
         "wind_gust_kt": null,
         "visibility_sm": 0.06,
         "ceiling_ft": null,
-        "density_altitude_ft": -1062,
+        "density_altitude_ft": -942,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-19T02:05:37.445830+00:00"
+        "updated_utc": "2026-12-19T02:11:06.694905+00:00"
       }
     }
   ]
