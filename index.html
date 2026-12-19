@@ -631,6 +631,61 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
 .plog-table .man,.plog-note .man{color:var(--accent3);font-weight:700}
 .plog-btn.pri{background:var(--accent);border-color:var(--accent);color:#07131f}
 .plog-btn.pri:hover{color:#07131f;filter:brightness(1.08)}
+/* Phase 3 — share/import, alternates, manual columns, NOTAMs, planned vs flown */
+.fp-io{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.fp-io button{flex:1 1 auto;background:var(--bg-card);border:1px solid var(--border);color:var(--text-mid);cursor:pointer;font-family:var(--fn);font-size:9.5px;font-weight:600;padding:5px 7px;border-radius:var(--r);transition:all .15s;white-space:nowrap}
+.fp-io button:hover{border-color:var(--accent);color:var(--text-hi)}
+.fp-paste{margin-top:6px}
+.fp-paste textarea{width:100%;box-sizing:border-box;background:var(--bg-input);border:1px solid var(--border);color:var(--text-hi);padding:6px 7px;border-radius:var(--r);font-family:var(--fm);font-size:10.5px;resize:vertical;outline:none}
+.fp-paste textarea:focus{border-color:var(--accent)}
+.fp-status code{font-family:var(--fm);color:var(--text-hi);word-break:break-all}
+.fp-status a{color:var(--accent)}
+.fp-alt{margin-top:8px}
+.fp-alt-row{display:flex;align-items:center;gap:5px;margin-top:6px}
+.fp-alt-k{font-family:var(--fm);font-size:9px;font-weight:700;color:#ff9f43;letter-spacing:.4px;flex:0 0 40px}
+.fp-alt-row input{min-width:0;background:var(--bg-input);border:1px solid var(--border);color:var(--text-hi);padding:5px 6px;border-radius:var(--r);font-family:var(--fm);font-size:11px;outline:none}
+.fp-alt-row > input{flex:1 1 40px;width:40px;text-transform:uppercase}
+.fp-alt-row input:focus{border-color:var(--accent)} .fp-alt-row input.bad{border-color:var(--accent3)}
+.fp-alt-row input.manual{border-color:var(--accent5);color:var(--accent5)}
+.fp-alt-row button{flex:0 0 24px;height:24px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-mid);cursor:pointer;border-radius:var(--r);font-size:9.5px;padding:0}
+.fp-alt-row button:hover{border-color:var(--accent);color:var(--text-hi)}
+.fp-alt-f{display:flex;align-items:center;gap:3px;font-family:var(--fm);font-size:8.5px;color:var(--text-lo);text-transform:uppercase}
+.fp-alt-f input{width:52px;flex:0 0 52px;padding:5px 4px}
+.fp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fp-grid input{min-width:0;width:100%;box-sizing:border-box}
+.fp-alt-tag{font-family:var(--fm);font-size:8px;padding:2px 4px;border-radius:3px;text-transform:uppercase;letter-spacing:.3px}
+.fp-alt-tag.auto{color:var(--accent2);border:1px solid rgba(0,232,150,.35)} .fp-alt-tag.man{color:var(--accent5);border:1px solid rgba(240,192,64,.5)}
+.fp-alt-info{font-family:var(--fm);font-size:9px;color:var(--text-lo);line-height:1.5;margin:3px 0 0 45px}
+.fp-alt-info b{color:var(--text-mid)}
+.alt-tag{position:absolute;transform:translate(8px,-50%);white-space:nowrap;font:700 10px var(--fm);color:#ff9f43;background:rgba(6,12,18,.82);border:1px solid #ff9f43;border-radius:3px;padding:1px 5px;pointer-events:none}
+.plog-table th.mh-man{color:var(--accent5);background:rgba(240,192,64,.08)}
+.plog-table td.mcell{padding:2px 3px;background:rgba(240,192,64,.05)}
+.plog-in{width:44px;box-sizing:border-box;background:transparent;border:1px dashed rgba(240,192,64,.45);color:var(--accent5);font-family:var(--fm);font-size:11px;text-align:center;padding:3px 2px;border-radius:3px;outline:none}
+.plog-in:focus{border-style:solid;border-color:var(--accent5);background:var(--bg-input)}
+.plog-table tr.plog-sec td{text-align:left;background:var(--bg-card);color:#ff9f43;font-size:9px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.plog-table tr.plog-alt td{color:#ffbf80}
+.plog-table tr.plog-alt td:first-child{color:#ff9f43;font-weight:700}
+.nt-tog{flex-direction:row!important;align-items:center;justify-content:flex-start;gap:7px!important;margin-top:13px}
+.nt-tog input{width:15px;height:15px;accent-color:var(--accent)}
+.nt-list{margin-top:8px;max-height:420px;overflow:auto}
+.nt-card{background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:var(--r);padding:7px 8px;margin-bottom:6px}
+.nt-card.rel{border-left-color:var(--accent3)}
+.nt-h{font-family:var(--fm);font-size:10px;color:var(--text-hi);display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.nt-loc{color:var(--accent)} .nt-q{color:var(--text-lo);font-size:9px}
+.nt-tag{font-size:8px;padding:1px 4px;border-radius:3px;letter-spacing:.3px}
+.nt-tag.act{background:rgba(255,106,61,.18);color:#ff9f7a} .nt-tag.fut{background:rgba(240,192,64,.15);color:var(--accent5)} .nt-tag.rel{background:rgba(0,200,240,.15);color:var(--accent)}
+.nt-v{font-family:var(--fm);font-size:9px;color:var(--text-lo);margin-top:3px;line-height:1.45}
+.nt-t{font-family:var(--fm);font-size:9.5px;color:var(--text-mid);margin-top:4px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.nt-empty{font-size:10px;color:var(--text-lo);line-height:1.5;padding:6px 2px}
+#dbLiveBtn.on{background:rgba(255,106,61,.15);border-color:var(--accent3);color:var(--accent3)}
+.db-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 6px var(--accent2);margin-right:5px;animation:blink 1.6s infinite;vertical-align:middle}
+.db-dot.stale{background:var(--accent5);box-shadow:0 0 6px var(--accent5)}
+.db-plane{width:30px;height:30px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.db-live{font-family:var(--fm);font-size:11px;color:var(--accent2);margin-bottom:10px}
+.db-table th.grp{text-align:center;color:var(--text-mid)} .db-table th.grp.act{color:var(--accent2)}
+.db-table td.g{color:var(--accent2)} .db-table td.m{color:var(--accent5)} .db-table td.b{color:#ff9f7a}
+.db-table tr.db-pend td{color:var(--text-lo)}
+.db-fc{font-size:8.5px;color:var(--text-lo)} .db-st{font-size:8.5px;color:var(--text-lo);font-style:italic}
 /* Measure / route planning box */
 .measure-box{
   position:absolute;bottom:18px;right:58px;z-index:500;width:250px;
@@ -1079,6 +1134,25 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
             <button onclick="fpDeleteRoute()" title="Delete the selected route"><i class="fa-solid fa-trash"></i></button>
           </div>
 
+          <div class="fp-sec-h">Share &amp; import</div>
+          <div class="fp-io">
+            <button onclick="fpOpenSkyVector()" title="Open this route on SkyVector's charts"><i class="fa-solid fa-map"></i> SkyVector</button>
+            <button onclick="fpCopyRoute()" title="Copy the route as an ICAO route string"><i class="fa-solid fa-copy"></i> Copy route</button>
+            <button onclick="fpExport('gpx')" title="GPX — GPS units, OsmAnd, SkyVector"><i class="fa-solid fa-download"></i> GPX</button>
+            <button onclick="fpExport('fpl')" title="Garmin .fpl — avionics, ForeFlight, SkyVector"><i class="fa-solid fa-download"></i> FPL</button>
+            <button onclick="fpExport('kml')" title="KML — Google Earth"><i class="fa-solid fa-download"></i> KML</button>
+          </div>
+          <div class="fp-io">
+            <button onclick="fpTogglePaste(fp$('fpPasteBox').hidden)" title="Paste a SkyVector link or a route such as VEDK VEDO 2414N08716E VEDK"><i class="fa-solid fa-paste"></i> Paste route / link</button>
+            <button onclick="fp$('fpFileIn').click()" title="Load a .gpx, .fpl or .kml route (a flown GPX/KML track goes to Planned vs Flown)"><i class="fa-solid fa-folder-open"></i> Load file</button>
+            <input type="file" id="fpFileIn" accept=".gpx,.fpl,.kml,.xml,.txt" hidden onchange="fpImportFile(this)"/>
+          </div>
+          <div class="fp-paste" id="fpPasteBox" hidden>
+            <textarea id="fpPasteTxt" rows="3" placeholder="SkyVector link, or a route: VEDK VEDO 2414N08716E VEDK"></textarea>
+            <div class="fp-btn-row"><button onclick="fpImportText()"><i class="fa-solid fa-check"></i> Import</button><button onclick="fpTogglePaste(false)">Cancel</button></div>
+          </div>
+          <div class="fp-status" id="fpIoStatus" style="display:none"></div>
+
           <div class="fp-sec-h">Aircraft</div>
           <select class="fp-sel" id="fpAircraft" onchange="fpAircraftChanged()" aria-label="Aircraft"></select>
           <div class="fp-grid">
@@ -1119,8 +1193,105 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
             <label>Taxi fuel (L)<input type="number" id="fpTaxi" value="3" min="0" max="50" step="0.5" oninput="fpInput()"/></label>
           </div>
 
+          <div class="fp-sec-h">Alternates</div>
+          <div class="fp-grid">
+            <label>Diversion from
+              <select id="fpAltMode" onchange="fpAltModeChanged()">
+                <option value="dest">Destination</option>
+                <option value="route">Along the route</option>
+              </select></label>
+            <label>Suggest from
+              <select id="fpAltFilter" onchange="fpAltModeChanged()">
+                <option value="icao">ICAO civil airfields</option>
+                <option value="any">All airfields &amp; strips</option>
+              </select></label>
+          </div>
+          <datalist id="fpAltList"></datalist>
+          <div class="fp-alt">
+            <div class="fp-alt-row">
+              <span class="fp-alt-k">ALTN 1</span>
+              <input id="fpAlt1" list="fpAltList" maxlength="10" placeholder="ICAO" onchange="fpAltSet(1)" onkeydown="if(event.key==='Enter') this.blur()" aria-label="Alternate 1"/>
+              <span class="fp-alt-tag auto" id="fpAlt1Tag">auto</span>
+              <button onclick="fpAltReset(1)" title="Back to the nearest airfield"><i class="fa-solid fa-rotate-left"></i></button>
+              <label class="fp-alt-f" title="Diversion fuel to alternate 1, litres">Fuel<input id="fpAlt1Fuel" type="number" min="0" max="500" step="0.5" onchange="fpAltFuelSet(1)" aria-label="Alternate 1 fuel, litres"/>L</label>
+              <button onclick="fpAltFuelReset(1)" title="Back to the computed fuel"><i class="fa-solid fa-calculator"></i></button>
+            </div>
+            <div class="fp-alt-info" id="fpAlt1Info"></div>
+            <div class="fp-alt-row">
+              <span class="fp-alt-k">ALTN 2</span>
+              <input id="fpAlt2" list="fpAltList" maxlength="10" placeholder="ICAO" onchange="fpAltSet(2)" onkeydown="if(event.key==='Enter') this.blur()" aria-label="Alternate 2"/>
+              <span class="fp-alt-tag auto" id="fpAlt2Tag">auto</span>
+              <button onclick="fpAltReset(2)" title="Back to the nearest airfield"><i class="fa-solid fa-rotate-left"></i></button>
+              <label class="fp-alt-f" title="Diversion fuel to alternate 2, litres">Fuel<input id="fpAlt2Fuel" type="number" min="0" max="500" step="0.5" onchange="fpAltFuelSet(2)" aria-label="Alternate 2 fuel, litres"/>L</label>
+              <button onclick="fpAltFuelReset(2)" title="Back to the computed fuel"><i class="fa-solid fa-calculator"></i></button>
+            </div>
+            <div class="fp-alt-info" id="fpAlt2Info"></div>
+          </div>
+          <div class="fp-hint" style="margin-top:6px"><i class="fa-solid fa-circle-info"></i> Filled with the nearest airfields automatically; type an ICAO code to choose your own. Diversion fuel = time to the alternate at cruise in the forecast wind × fuel flow — overwrite it if your SOP differs. Fuel required adds the <b>larger</b> of the two.</div>
+
           <button class="fp-gen" onclick="generatePLOG()"><i class="fa-solid fa-table-list"></i> Generate PLOG</button>
           <div class="fp-hint"><i class="fa-solid fa-circle-info"></i> VFR nav log. Forecast winds are fetched per leg at cruise altitude and each leg's time; the manual wind is the fallback. Variation is computed from WMM2025 at each leg. Aircraft defaults are editable — <b>confirm TAS &amp; fuel against the POH</b>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTAM panel -->
+    <div class="ps">
+      <div class="ps-h closed" onclick="togglePs('psNotam',this)">
+        <i class="fa-solid fa-triangle-exclamation ico"></i>
+        <span>NOTAMs</span>
+        <i class="fa-solid fa-chevron-down chev"></i>
+      </div>
+      <div class="ps-b shut" id="psNotam">
+        <div class="fp-panel">
+          <div class="fp-grid">
+            <label>Show
+              <select id="ntFilter" onchange="notamFilterChanged()">
+                <option value="route" selected>Route, alternates &amp; flight time</option>
+                <option value="all">All current</option>
+              </select></label>
+            <label class="nt-tog"><span>Areas on map</span><input type="checkbox" id="ntMap" onchange="notamMapToggled()"/></label>
+          </div>
+          <div class="fp-status" id="ntStatus">Loading NOTAMs…</div>
+          <div class="nt-list" id="ntList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Planned vs flown panel -->
+    <div class="ps">
+      <div class="ps-h closed" onclick="togglePs('psDebrief',this)">
+        <i class="fa-solid fa-route ico"></i>
+        <span>Planned vs Flown · Debrief</span>
+        <i class="fa-solid fa-chevron-down chev"></i>
+      </div>
+      <div class="ps-b shut" id="psDebrief">
+        <div class="fp-panel">
+          <div class="fp-sec-h" style="margin-top:0;border-top:0;padding-top:0">After the flight</div>
+          <div class="fp-io">
+            <button onclick="fp$('dbFileIn').click()" title="GPX, KML or CSV from a phone logger, GPS, G1000 SD card, ForeFlight, SkyDemon, CloudAhoy…"><i class="fa-solid fa-file-import"></i> Load flown track</button>
+            <input type="file" id="dbFileIn" accept=".gpx,.kml,.csv,.txt,.xml" hidden onchange="dbLoadFile(this)"/>
+          </div>
+          <div class="fp-sec-h">Live tracking</div>
+          <div class="fp-grid">
+            <label class="fp-span2">Source
+              <select id="dbLiveSrc" onchange="dbLiveSrcChanged()">
+                <option value="relay">Phone tracker app → relay</option>
+                <option value="adsb">ADS-B (adsb.lol)</option>
+              </select></label>
+            <label class="fp-span2" id="dbRelayRow"><span>Relay URL</span><input id="dbRelay" placeholder="https://jfi-track.&lt;you&gt;.workers.dev" spellcheck="false"/></label>
+            <label id="dbDevLbl">Aircraft / device ID<input id="dbDevice" placeholder="e.g. VT-ABC" spellcheck="false"/></label>
+            <label>Read key (optional)<input id="dbReadKey" type="password" autocomplete="off"/></label>
+          </div>
+          <button class="fp-lay" id="dbLiveBtn" onclick="dbToggleLive()" style="margin-top:8px"><i class="fa-solid fa-satellite-dish"></i> Start live tracking</button>
+          <div class="fp-status" id="dbLiveStatus" style="display:none"></div>
+          <div class="fp-status" id="dbStatus"></div>
+          <div class="fp-btn-row">
+            <button onclick="dbOpen()"><i class="fa-solid fa-table-columns"></i> Show debrief</button>
+            <button onclick="dbFitTrack()"><i class="fa-solid fa-expand"></i> Zoom to track</button>
+            <button onclick="dbClearTrack()"><i class="fa-solid fa-eraser"></i> Clear</button>
+          </div>
+          <div class="fp-hint"><i class="fa-solid fa-circle-info"></i> Compares the flown track with the route in the VFR Flight Plan panel: time and ground speed per leg, distance off course, waypoint passage and the wind actually met. Track colour: green within 0.5 NM, yellow to 1.5 NM, red beyond.</div>
         </div>
       </div>
     </div>
@@ -1129,7 +1300,7 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
     <div class="ps">
       <div class="ps-h closed" onclick="togglePs('psRwy',this)">
         <i class="fa-solid fa-plane-departure ico"></i>
-        <span>Runway Advisor · RWY 09/27</span>
+        <span>Runway Advisor · RWY 08/26</span>
         <i class="fa-solid fa-chevron-down chev"></i>
       </div>
       <div class="ps-b shut" id="psRwy" style="max-height:400px">
@@ -1269,7 +1440,7 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
     </div>
     <div class="map-chip">
       <i class="fa-solid fa-plane-up"></i>
-      <span><b>VEDK</b> · 24.2297°N 87.2697°E · 470 ft · RWY 09/27</span>
+      <span><b>VEDK</b> · 24.2297°N 87.2697°E · 470 ft · RWY 08/26</span>
     </div>
 
     <!-- Windy interactive forecast overlay -->
@@ -1313,6 +1484,19 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
         <button class="plog-btn" onclick="closePLOG()"><i class="fa-solid fa-xmark"></i> Close</button>
       </div>
       <div class="plog-scroll" id="plogScroll"></div>
+    </div>
+
+    <!-- Planned vs flown overlay -->
+    <div class="plog-overlay" id="dbOverlay">
+      <div class="plog-bar">
+        <i class="fa-solid fa-route" style="color:var(--accent2)"></i>
+        <span class="plog-title">Planned vs Flown · <b id="dbTitle">—</b></span>
+        <span class="plog-sub" id="dbSub"></span>
+        <button class="plog-btn push" onclick="dbCloseOverlay();dbFitTrack()" title="Close and show the track on the map"><i class="fa-solid fa-map"></i> Map</button>
+        <button class="plog-btn pri" onclick="dbOpenPack()"><i class="fa-solid fa-file-lines"></i> Debrief pack</button>
+        <button class="plog-btn" onclick="dbCloseOverlay()"><i class="fa-solid fa-xmark"></i> Close</button>
+      </div>
+      <div class="plog-scroll" id="dbScroll"></div>
     </div>
   </div>
 </div>
@@ -1358,7 +1542,7 @@ RMK NXT FCST 201800Z
         </div>
         <div class="sec-bar">Key Points</div>
         <ul style="font-size:12px;color:var(--text-mid);line-height:1.9;padding-left:20px">
-          <li>Winds remain from 280°–300° at 6–10 kt — good for <b style="color:var(--vfr)">RWY 27</b></li>
+          <li>Winds remain from 280°–300° at 6–10 kt — good for <b style="color:var(--vfr)">RWY 26</b></li>
           <li>Early morning (03–06 UTC) brief mist/BR — visibility drop to 4 km</li>
           <li>Scattered cumulus at 2500 ft, broken altocumulus at 8000 ft from mid-morning</li>
           <li>Flight category likely remains <span class="metar-cat VFR">VFR</span> throughout the period</li>
@@ -1377,7 +1561,7 @@ RMK NXT FCST 201800Z
 'use strict';
 
 /* ───── CONSTANTS ───── */
-const VEDK = { icao:"VEDK", name:"Dumka Airport (Sido Kanhu)", lat:24.2297, lon:87.2697, elev_ft:470, rwy_hdg:[90, 270] };
+const VEDK = { icao:"VEDK", name:"Dumka Airport (Sido Kanhu)", lat:24.2297, lon:87.2697, elev_ft:470, rwy_hdg:[80, 260] };   // RWY 08/26
 const CARTO_KEY = "cb1_5cr1_1_44ddc044d56c1f9dcd3347e5";
 // Field elevations (ft) for ISA-deviation estimates in popups
 const STATION_ELEV = { VEDK:470, VEDO:814, VEDG:285, VERC:2146, VECC:16, VEPT:170 };
@@ -1599,19 +1783,17 @@ function addVEDKMarker(){
       </div>
       <table class="lf-popup-tbl">
         <tr><td>Elevation</td><td><b>${VEDK.elev_ft} ft AMSL</b></td></tr>
-        <tr><td>Runway</td><td><b>09 / 27</b> (Asphalt)</td></tr>
+        <tr><td>Runway</td><td><b>08 / 26</b> (Asphalt)</td></tr>
         <tr><td>Coordinates</td><td>${VEDK.lat.toFixed(4)}° N · ${VEDK.lon.toFixed(4)}° E</td></tr>
         <tr><td>Role</td><td><b style="color:var(--home)">Home Training Base</b></td></tr>
       </table>
       <div class="lf-popup-ft"><i class="fa-solid fa-plane-up" style="color:var(--home)"></i> Jharkhand Flying Institute — Training Operations</div>
     `);
 
-  // Runway direction line (RWY 09/27)
-  const runwayLen = 0.012; // ~1.3 km in lat units
-  L.polyline([
-    [VEDK.lat - Math.cos(0) * 0.0002, VEDK.lon - runwayLen],
-    [VEDK.lat - Math.cos(0) * 0.0002, VEDK.lon + runwayLen]
-  ], { color:'#fff', weight:4, opacity:.85 }).addTo(MAP);
+    // Runway direction line — RWY 08/26, drawn along 080°T (≈ 1.5 km symbolic length)
+    const rwH = 0.75, rwA = VEDK.rwy_hdg[0] * Math.PI / 180;
+    const rwDLat = Math.cos(rwA) * rwH / 111.32, rwDLon = Math.sin(rwA) * rwH / (111.32 * Math.cos(VEDK.lat * Math.PI / 180));
+    L.polyline([[VEDK.lat - rwDLat, VEDK.lon - rwDLon], [VEDK.lat + rwDLat, VEDK.lon + rwDLon]], { color:'#fff', weight:4, opacity:.85 }).addTo(MAP);
 }
 
 function nmToMeters(nm){ return nm * 1852; }
@@ -2228,7 +2410,7 @@ function updateDataFreshness(){
 }
 
 /* ═══════════════════════════════════════
-   RUNWAY ADVISOR — RWY 09/27 with crosswind
+   RUNWAY ADVISOR — RWY 08/26 with crosswind
 ═══════════════════════════════════════ */
 function updateRunwayAdvisor(){
   const panel = document.getElementById('rwyAdvice');
@@ -2247,7 +2429,7 @@ function updateRunwayAdvisor(){
   }
 
   // Head & cross wind components for each runway
-  const hdgs = [{rwy:'09', brg:90}, {rwy:'27', brg:270}];
+  const hdgs = VEDK.rwy_hdg.map(b => ({ rwy: String(Math.round(b / 10)).padStart(2, '0'), brg: b }));   // 08 / 26
   const comps = hdgs.map(h => {
     const angle = ((wdir - h.brg) + 540) % 360 - 180; // signed angle
     const head = wspd * Math.cos(angle * Math.PI/180);
@@ -2780,7 +2962,7 @@ function add3DMarkers(){
     vedkEl.innerHTML = `<div style="width:18px;height:18px;border-radius:50%;background:var(--home);border:2px solid #fff;box-shadow:0 0 12px rgba(245,158,11,.8)"></div>`;
     vedk3DMarker = new maplibregl.Marker({ element:vedkEl })
       .setLngLat([VEDK.lon, VEDK.lat])
-      .setPopup(new maplibregl.Popup({ offset:14 }).setHTML(`<b style="color:#f59e0b">VEDK — Dumka</b><br>470 ft · RWY 09/27`))
+      .setPopup(new maplibregl.Popup({ offset:14 }).setHTML(`<b style="color:#f59e0b">VEDK — Dumka</b><br>470 ft · RWY 08/26`))
       .addTo(MAP3D);
   }
   refresh3DMarkers();
@@ -3220,7 +3402,10 @@ function fpUpdateRouteStat(){
 }
 function fpOnRouteChange(){
   fpUpdateRouteStat(); fpRenderRouteList();
+  fpAltRefresh();
   if(plogIsOpen()) generatePLOG();
+  notamRender();
+  dbOnRouteChange();
 }
 const FP_ROUTES_KEY = 'fpRoutes_v1';
 function fpLoadSaved(){ try { const a = JSON.parse(localStorage.getItem(FP_ROUTES_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
@@ -3236,7 +3421,8 @@ function fpSaveRoute(){
   const name = (prompt('Save route as:', def) || '').trim(); if(!name) return;
   const a = fpLoadSaved().filter(r => r.name !== name);
   a.push({ name, saved: new Date().toISOString(),
-           pts: measurePts.map(p => ({ la:+p.lat.toFixed(6), lo:+p.lng.toFixed(6), n:p.name||null, s:!!p.snap, f:p.full||null, c:!!p.custom })) });
+           pts: measurePts.map(p => ({ la:+p.lat.toFixed(6), lo:+p.lng.toFixed(6), n:p.name||null, s:!!p.snap, f:p.full||null, c:!!p.custom })),
+           alt: { mode:fpAlt.mode, filter:fpAlt.filter, a1:{ ...fpAlt.a1 }, a2:{ ...fpAlt.a2 } } });
   a.sort((x, y) => x.name.localeCompare(y.name));
   if(fpStoreSaved(a)){ fpRenderSaved(name); showToast('Route saved: ' + name); }
 }
@@ -3244,6 +3430,9 @@ function fpLoadRoute(){
   const s = document.getElementById('fpSavedSel'), a = fpLoadSaved(), r = a[+s.value];
   if(s.value === '' || !r){ showToast('Pick a saved route first'); return; }
   measurePts = r.pts.map(q => { const p = L.latLng(q.la, q.lo); if(q.n) p.name = q.n; if(q.s) p.snap = true; if(q.f) p.full = q.f; if(q.c) p.custom = true; return p; });
+  if(r.alt){ fpAlt.mode = r.alt.mode === 'route' ? 'route' : 'dest'; fpAlt.filter = r.alt.filter === 'any' ? 'any' : 'icao';
+    ['a1','a2'].forEach(k => fpAlt[k] = Object.assign(fpAltBlank(), r.alt[k] || {})); fpAltInitUI(); }
+  else ['a1','a2'].forEach(k => fpAlt[k] = fpAltBlank());
   renderMeasure();
   if(MAP && measurePts.length) MAP.fitBounds(L.latLngBounds(measurePts).pad(0.25));
   showToast('Loaded: ' + r.name);
@@ -3311,9 +3500,11 @@ function fpWindAt(key, tMs, altFt){
 }
 function fpLegMid(i){ const a = measurePts[i-1], b = measurePts[i]; return { lat:(a.lat+b.lat)/2, lon:(a.lng+b.lng)/2 }; }
 function fpEnsureWinds(inp){
-  const pts = [], seen = {}, now = Date.now();
-  for(let i = 1; i < measurePts.length; i++){
-    const m = fpLegMid(i), key = wxKey(m.lat, m.lon, inp.d0), c = fpWx.cache[key];
+  const pts = [], seen = {}, now = Date.now(), mids = [];
+  for(let i = 1; i < measurePts.length; i++) mids.push(fpLegMid(i));
+  for(const k of [1, 2]){ const g = fpAltGeom(k); if(g) mids.push({ lat:(g.from.lat + g.to.lat) / 2, lon:(g.from.lng + g.to.lng) / 2 }); }   // alternate diversion legs too
+  for(const m of mids){
+    const key = wxKey(m.lat, m.lon, inp.d0), c = fpWx.cache[key];
     if((c && now - c.at < WX_TTL_MS) || seen[key]) continue;
     const f = fpWx.failed[key]; if(f && now - f < WX_RETRY_MS) continue;
     seen[key] = 1; pts.push({ lat:m.lat, lon:m.lon, key });
@@ -3323,7 +3514,7 @@ function fpEnsureWinds(inp){
   fpFetchWinds(pts, inp.d0, inp.d1)
     .then(() => { fpWx.lastErr = null; fpWx.lastFetch = Date.now(); })
     .catch(e => { fpWx.lastErr = (e && e.name === 'AbortError') ? 'timed out' : ((e && e.message) || 'network error'); pts.forEach(p => fpWx.failed[p.key] = Date.now()); })
-    .finally(() => { fpWx.fetching = false; if(plogIsOpen()) generatePLOG(); else fpSetWindStatus(); });
+    .finally(() => { fpWx.fetching = false; fpAltRefresh(); if(plogIsOpen()) generatePLOG(); else fpSetWindStatus(); });
 }
 function fpRetryWinds(){ fpWx.failed = {}; fpWx.lastErr = null; generatePLOG(); }
 function fpWindSrcChanged(){ fpSetWindStatus(); fpInput(); }
@@ -3367,9 +3558,15 @@ function fpComputePlan(inp){
     else anyBad = true;
     legs.push(leg);
   }
-  const reserveFuel = inp.reserveMin / 60 * inp.ff, fuelReq = cumFuel + reserveFuel;
-  return { legs, totDist, cumMin, cumFuel, reserveFuel, fuelReq, endurMin: inp.ff > 0 ? inp.usable / inp.ff * 60 : 0,
-           fuelOK: inp.usable >= fuelReq && !anyBad, anyBad, nFc, nMan, outOfRange, wmmOut, arrUTC: inp.depUTC + cumMin * 60000 };
+  const arrUTC = inp.depUTC + cumMin * 60000;
+  // Alternates: diversion legs flown at cruise from the destination (or the nearest route point) after the ETA.
+  // Fuel required carries the LARGER of the two diversion fuels — the aircraft can only divert to one of them.
+  const alts = measurePts.length >= 2 ? fpAltLegs(inp, arrUTC, cumFuel) : [];
+  const altFuel = alts.reduce((m, a) => isFinite(a.fuel) ? Math.max(m, a.fuel) : m, 0);
+  const altBad = alts.some(a => !a.flyable && !a.fuelManual);
+  const reserveFuel = inp.reserveMin / 60 * inp.ff, fuelReq = cumFuel + reserveFuel + altFuel;
+  return { legs, alts, altFuel, altBad, totDist, cumMin, cumFuel, reserveFuel, fuelReq, endurMin: inp.ff > 0 ? inp.usable / inp.ff * 60 : 0,
+           fuelOK: inp.usable >= fuelReq && !anyBad && !altBad, anyBad, nFc, nMan, outOfRange, wmmOut, arrUTC };
 }
 
 /* ── Formatting helpers ────────────────────────────────────────────── */
@@ -3382,33 +3579,50 @@ function fmtVar(v){ return Math.abs(v) < 0.05 ? '0.0°' : `${Math.abs(v).toFixed
 function fmtDateLong(ymd){ const [y,m,d] = ymd.split('-').map(Number); return new Date(Date.UTC(y,m-1,d)).toUTCString().slice(0,16); }
 function plogIsOpen(){ const el = document.getElementById('plogOverlay'); return !!(el && el.classList.contains('show')); }
 
-// One table builder for the on-screen PLOG, the print view and the briefing pack
-function fpPlogTable(P, inp){
+// One table builder for the on-screen PLOG ('screen': Dev/CH are input boxes), the print view and the briefing pack
+function fpPlogTable(P, inp, mode){
+  mode = mode || 'print';
   const head = `<thead><tr><th>#</th><th>Leg</th><th>W/V<br>°T/kt</th><th>TC<br>°T</th><th>Var</th><th>MC<br>°M</th><th>WCA</th><th>MH<br>°M</th>
+                <th class="mh-man" title="Compass deviation, from the aircraft's deviation card — fill in by hand">Dev</th><th class="mh-man" title="Compass heading = MH corrected for deviation — fill in by hand">CH<br>°C</th>
                 <th>Dist<br>NM</th><th>GS<br>kt</th><th>ETE</th><th>ETA<br>IST</th><th>Fuel<br>L</th><th>Rem<br>L</th></tr></thead>`;
+  const wv = l => { const fb = inp.src === 'fc' && l.wsrc === 'man' && !fpWx.fetching;
+    return `<td class="wv">${pad3(l.wd)}/${Math.round(l.ws)}${fb ? '<span class="man" title="manual wind — forecast unavailable for this leg">*</span>' : ''}</td>`; };
   const rows = P.legs.map(l => {
-    const fb = inp.src === 'fc' && l.wsrc === 'man' && !fpWx.fetching;
-    const ok = l.flyable;
-    return `<tr class="${ok ? '' : 'plog-bad'}"><td>${l.i}</td><td>${fpEsc(l.from)} → ${fpEsc(l.to)}</td>
-      <td class="wv">${pad3(l.wd)}/${Math.round(l.ws)}${fb ? '<span class="man" title="manual wind — forecast unavailable for this leg">*</span>' : ''}</td>
+    const ok = l.flyable, k = `L${l.i}|${l.from}|${l.to}`;
+    return `<tr class="${ok ? '' : 'plog-bad'}"><td>${l.i}</td><td>${fpEsc(l.from)} → ${fpEsc(l.to)}</td>${wv(l)}
       <td>${pad3(l.tc)}</td><td>${fmtVar(l.variation)}</td><td>${pad3(l.mc)}</td>
-      <td>${l.wca >= 0 ? '+' : ''}${l.wca.toFixed(0)}</td><td><b>${pad3(l.mh)}</b></td><td>${l.d.toFixed(1)}</td>
+      <td>${l.wca >= 0 ? '+' : ''}${l.wca.toFixed(0)}</td><td><b>${pad3(l.mh)}</b></td>${fpManCell(k + '|dev', mode)}${fpManCell(k + '|ch', mode)}<td>${l.d.toFixed(1)}</td>
       <td>${ok ? l.gs.toFixed(0) : '—'}</td><td>${ok ? fmtMin(l.ete) : '—'}</td><td>${ok ? fmtIST(l.eta) : '—'}</td>
       <td>${ok ? l.fuel.toFixed(1) : '—'}</td><td>${ok ? l.rem.toFixed(0) : '—'}</td></tr>`; }).join('');
-  return `<table class="plog-table">${head}<tbody>${rows}</tbody></table>`;
+  let alt = '';
+  if(P.alts && P.alts.length){
+    const fromTxt = fpAlt.mode === 'route' ? 'the nearest point on the route' : `${fpEsc(P.legs.length ? P.legs[P.legs.length - 1].to : '')} (destination)`;
+    alt = `<tr class="plog-sec"><td colspan="16">Alternates — diversion from ${fromTxt} · Rem = usable − trip fuel − diversion fuel</td></tr>` +
+      P.alts.map(a => {
+        const ok = a.flyable, k = `A${a.k}|${a.code}`;
+        return `<tr class="plog-alt ${ok ? '' : 'plog-bad'}"><td>A${a.k}</td><td>${fpEsc(a.from.name)} → ${fpEsc(a.code)}</td>${wv(a)}
+          <td>${pad3(a.tc)}</td><td>${fmtVar(a.variation)}</td><td>${pad3(a.mc)}</td>
+          <td>${a.wca >= 0 ? '+' : ''}${a.wca.toFixed(0)}</td><td><b>${pad3(a.mh)}</b></td>${fpManCell(k + '|dev', mode)}${fpManCell(k + '|ch', mode)}<td>${a.d.toFixed(1)}</td>
+          <td>${ok ? a.gs.toFixed(0) : '—'}</td><td>${ok ? fmtMin(a.ete) : '—'}</td><td>—</td>
+          <td>${isFinite(a.fuel) ? a.fuel.toFixed(1) : '—'}${a.fuelManual ? '<span class="man" title="fuel entered manually">✎</span>' : ''}</td><td>${isFinite(a.fuel) ? a.rem.toFixed(0) : '—'}</td></tr>`; }).join('');
+  }
+  return `<table class="plog-table">${head}<tbody>${rows}${alt}</tbody></table>`;
 }
 function fpPlogCards(P, inp){
   const bad = P.anyBad, card = (l, v, cls) => `<div class="plog-card ${cls||''}"><div class="pc-l">${l}</div><div class="pc-v">${v}</div></div>`;
+  const altTxt = P.alts && P.alts.length ? P.alts.map(a => `A${a.k} ${isFinite(a.fuel) ? a.fuel.toFixed(1) : '—'}`).join(' · ') + ' L' : 'none set';
+  const chk = bad ? 'CHECK LEGS' : (P.altBad ? 'CHECK ALTN' : (P.fuelOK ? 'OK' : 'SHORT'));
   return `<div class="plog-sum">
     ${card('Total distance', P.totDist.toFixed(1) + ' NM')}
     ${card('Total time', bad ? '—' : fmtMin(P.cumMin))}
     ${card('ETA dest (IST)', bad ? '—' : fmtIST(P.arrUTC))}
     ${card('Trip fuel (+taxi)', (bad ? '—' : P.cumFuel.toFixed(1)) + ' L')}
+    ${card('Alternate fuel', altTxt)}
     ${card(`Reserve (${inp.reserveMin}m)`, P.reserveFuel.toFixed(1) + ' L')}
     ${card('Fuel required', (bad ? '—' : P.fuelReq.toFixed(1)) + ' L')}
     ${card('Usable fuel', inp.usable.toFixed(0) + ' L')}
     ${card('Endurance', fmtMin(P.endurMin))}
-    ${card('Fuel check', bad ? 'CHECK LEGS' : (P.fuelOK ? 'OK' : 'SHORT'), P.fuelOK ? 'ok' : 'bad')}
+    ${card('Fuel check', chk, P.fuelOK ? 'ok' : 'bad')}
   </div>`;
 }
 function fpWindNote(P, inp){
@@ -3440,15 +3654,20 @@ function fpSetWindStatus(P, inp){
 }
 
 /* ── Generate / print ──────────────────────────────────────────────── */
-function fpInput(){ if(plogIsOpen()) generatePLOG(); }
+function fpInput(){ fpAltRefresh(); if(plogIsOpen()) generatePLOG(); notamRender(); if(dbTrack.pts.length) dbOnRouteChange(); }
 function generatePLOG(){
   if(measurePts.length < 2){ showToast('Lay a route first (2+ points)'); return; }
+  dbCloseOverlay();
   const inp = fpReadInputs();
   if(inp.src === 'fc') fpEnsureWinds(inp);
   const P = fpComputePlan(inp), ac = fpCurrent();
-  const warn = P.anyBad ? `<div class="plog-warn"><i class="fa-solid fa-triangle-exclamation"></i> One or more legs are not flyable with this wind — the crosswind component meets or exceeds TAS, or the headwind cancels ground speed. Raise TAS, change altitude, or re-route.</div>` : '';
+  const warn = (P.anyBad ? `<div class="plog-warn"><i class="fa-solid fa-triangle-exclamation"></i> One or more legs are not flyable with this wind — the crosswind component meets or exceeds TAS, or the headwind cancels ground speed. Raise TAS, change altitude, or re-route.</div>` : '')
+             + (P.altBad ? `<div class="plog-warn"><i class="fa-solid fa-triangle-exclamation"></i> An alternate diversion is not flyable with this wind — enter its fuel by hand or choose another alternate.</div>` : '');
+  const nt = notamPlogNote();
+  const act = document.activeElement, ak = act && act.classList && act.classList.contains('plog-in') ? act.dataset.k : null;   // keep the cursor in a Dev/CH box across refreshes
   document.getElementById('plogScroll').innerHTML =
-    fpPlogTable(P, inp) + `<div class="plog-note">${fpWindNote(P, inp)}</div>` + fpPlogCards(P, inp) + warn;
+    fpPlogTable(P, inp, 'screen') + `<div class="plog-note">${fpWindNote(P, inp)} ${fpFuelNote(P, inp)}</div>` + (nt ? `<div class="plog-note">${nt}</div>` : '') + fpPlogCards(P, inp) + warn;
+  if(ak){ const el = Array.from(document.querySelectorAll('#plogScroll .plog-in')).find(e => e.dataset.k === ak); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
   document.getElementById('plogAcName').textContent = ac.name;
   document.getElementById('plogSub').textContent =
     `TAS ${inp.tas} kt · Alt ${inp.alt} ft · Dep ${inp.date} ${inp.dep} IST · Winds ${inp.src === 'fc' ? 'forecast per leg' : 'manual ' + pad3(inp.wdir) + '/' + inp.wspd} · Var ${inp.varMode === 'auto' ? 'WMM2025' : fmtVar(inp.varMan)}`;
@@ -3467,6 +3686,15 @@ const FP_PRINT_CSS = `
   th,td{border:1px solid #888;padding:4px 5px;text-align:center} th{background:#eee;font-size:10px}
   .plog-table td:nth-child(2){text-align:left;white-space:nowrap}
   tr.plog-bad td{background:#ffe3e3} .man{color:#c0392b;font-weight:700}
+  td.mcell{min-width:34px;background:#fffdf2} th.mh-man{background:#f6efd2}
+  tr.plog-sec td{background:#f3f3f3;text-align:left!important;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+  tr.plog-alt td{color:#8a3c00}
+  .db-table td.g{color:#137a3a;font-weight:700} .db-table td.m{color:#a87900;font-weight:700} .db-table td.b{color:#c0392b;font-weight:700}
+  .db-table th.grp{background:#e2e8ee} .db-table th.grp.act{background:#e0f0e6} .db-fc{font-size:9px;color:#666} .db-st{font-size:9px;color:#666;font-style:italic}
+  tr.db-pend td{color:#888}
+  table.nt-pk td{vertical-align:top;font-size:10.5px} table.nt-pk td.raw{white-space:pre-wrap}
+  .grid .alts{display:inline-block;vertical-align:top;line-height:1.5;max-width:calc(100% - 156px)}
+  .lines div{border-bottom:1px solid #999;height:22px}
   .plog-note{font-size:10.5px;color:#444;margin-top:6px;line-height:1.5}
   .plog-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .plog-card{border:1px solid #999;padding:5px 9px;min-width:100px} .pc-l{font-size:9.5px;color:#555;text-transform:uppercase}
@@ -3492,7 +3720,7 @@ function printPLOG(){
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>VFR PLOG — ${fpEsc(ac.name)}</title><style>${FP_PRINT_CSS}</style></head><body>
     <h1>VFR PLOG — ${fpEsc(ac.name)}</h1>
     <div class="sub">TAS ${inp.tas} kt · Cruise ${inp.alt} ft · Dep ${fmtDateLong(inp.date)} ${inp.dep} IST (${fmtUTC(inp.depUTC)})</div>
-    ${fpPlogTable(P, inp)}<div class="plog-note">${fpWindNote(P, inp)}</div>${fpPlogCards(P, inp)}
+    ${fpPlogTable(P, inp)}<div class="plog-note">${fpWindNote(P, inp)} ${fpFuelNote(P, inp)} ${notamPlogNote()}</div>${fpPlogCards(P, inp)}
     <div class="foot">Advisory planning aid — verify against official briefing, NOTAMs, the POH and current met before flight.</div></body></html>`);
   w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch(e){} }, 350);
 }
@@ -3562,6 +3790,12 @@ const FP_PACK_CSS = `
   .leg{position:absolute;left:0;top:0;white-space:nowrap;font:700 11px Arial,sans-serif;color:#7a0d3a;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
   .wp b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#fff;border:2.5px solid #c2185b;font:700 10.5px/15px Arial,sans-serif;color:#111;text-align:center;white-space:nowrap}
   .wp span{position:absolute;left:13px;top:-21px;white-space:nowrap;font:700 12.5px Arial,sans-serif;color:#111;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 5px #fff}
+  .altn b{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid #e8710a;box-sizing:border-box}
+  .altn span{position:absolute;left:9px;top:4px;white-space:nowrap;font:700 11px Arial,sans-serif;color:#8a3c00;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
+  .altn small{display:block;font-weight:600;font-size:9.5px}
+  .ntm span{position:absolute;left:-30px;top:-6px;width:60px;text-align:center;font:700 9px Arial,sans-serif;color:#b71c1c;text-shadow:0 0 2px #fff,0 0 3px #fff}
+  .pass-tt{font:600 9.5px Arial,sans-serif;padding:1px 4px;background:rgba(255,255,255,.9);border:1px solid #777;box-shadow:none}
+  .pass-tt:before{display:none}
   .north{background:rgba(255,255,255,.88);padding:4px 7px 2px;border-radius:4px;text-align:center;font:700 11px Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)} .north b{display:block}
   .nmscale{background:rgba(255,255,255,.88);padding:5px 8px 3px;border-radius:4px;font:700 10.5px Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .nmscale .sb{height:6px;border:1.5px solid #222;border-top:0;background:linear-gradient(90deg,#222 50%,#fff 50%);margin-bottom:2px}
@@ -3638,6 +3872,21 @@ function fpPackMapInit(D){
     L.marker(mid, { interactive:false, keyboard:false, icon: L.divIcon({ className:'', iconSize:[0,0],
       html:`<div class="leg" style="transform:translate(-50%,-50%) rotate(${tdeg.toFixed(1)}deg) translateY(-13px)">${esc(l.lbl)}</div>` }) }).addTo(map);
   });
+  // alternates (orange dashed diversion + tag), NOTAM areas (red dashed circles), flown track (coloured by XTE)
+  const extra = [];
+  (D.notams || []).forEach(n => { const c = L.circle([n.lat, n.lon], { radius: Math.max(n.r, 0.3) * 1852, color:'#d32f2f', weight:1.5, dashArray:'5,4', fillColor:'#d32f2f', fillOpacity:.06, interactive:false }).addTo(map);
+    L.marker([n.lat, n.lon], { interactive:false, keyboard:false, icon: L.divIcon({ className:'ntm', iconSize:[0,0], html:`<span>${esc(n.id)}</span>` }) }).addTo(map); });
+  (D.alts || []).forEach(a => {
+    L.polyline([a.from, a.to], { color:'#fff', weight:6, opacity:.85, interactive:false }).addTo(map);
+    L.polyline([a.from, a.to], { color:'#e8710a', weight:2.6, dashArray:'7,6', interactive:false }).addTo(map);
+    L.marker(a.to, { interactive:false, keyboard:false, icon: L.divIcon({ className:'altn', iconSize:[0,0], html:`<b></b><span>${esc(a.lbl)}<small>${esc(a.leg)}</small></span>` }) }).addTo(map);
+    extra.push(a.to);
+  });
+  (D.flown || []).forEach(sg => { L.polyline(sg.ll, { color:'#fff', weight:6, opacity:.75, interactive:false }).addTo(map);
+    L.polyline(sg.ll, { color:sg.c, weight:3.4, interactive:false }).addTo(map); sg.ll.forEach(p => extra.push(p)); });
+  (D.passes || []).forEach(p => L.circleMarker([p.lat, p.lng], { radius:4.5, color:'#111', weight:1.5, fillColor: p.ok ? '#2ecc71' : '#f1c40f', fillOpacity:1, interactive:false })
+    .bindTooltip(esc(p.lbl), { permanent:true, direction:'bottom', className:'pass-tt', offset:[0, 6] }).addTo(map));
+
   // waypoints — points at the same spot (a round trip) share one marker, e.g. "1/4 VEDK"
   const spots = [];
   D.pts.forEach((p, i) => { const s = spots.find(q => Math.abs(q.lat - p.lat) < 1e-6 && Math.abs(q.lng - p.lng) < 1e-6);
@@ -3662,7 +3911,7 @@ function fpPackMapInit(D){
   };
   map.on('moveend', readout);
   map.on('zoomend', () => { if(!programmatic) scSel.value = 'custom'; readout(); });
-  const bounds = L.latLngBounds(ll);
+  const bounds = L.latLngBounds(ll.concat(extra));
   // generous right/top margins: waypoint names sit to the upper-right of each point, the north arrow top-right
   const fit = () => { programmatic = true; map.fitBounds(bounds, { paddingTopLeft:[45,60], paddingBottomRight:[115,50], animate:false }); programmatic = false; scSel.value = 'fit'; readout(); };
   scSel.addEventListener('change', () => {
@@ -3675,29 +3924,24 @@ function fpPackMapInit(D){
   fit();
 }
 
-function fpBriefingHtml(BP){
-  const { inp, P, ac, pts } = BP, now = Date.now();
-  const nowIST = new Date(now + IST_MS).toISOString().slice(0,16).replace('T', ' ');
-  const stations = (typeof metarStations !== 'undefined' ? metarStations : []).map(f => f.properties || {})
-    .sort((a, b) => (a._dist_nm || 0) - (b._dist_nm || 0)).slice(0, 6);
-  const isDemo = typeof dataSource !== 'undefined' && dataSource === 'DEMO';
-  const metarRows = stations.map(s => `<tr><td><b>${fpEsc(s.icao)}</b></td><td>${s._dist_nm != null ? s._dist_nm.toFixed(0) + ' NM / ' + pad3(s._brg) + '°' : ''}</td><td>${fpEsc(s.flight_category || '')}</td><td class="raw">${fpEsc(s.raw_metar || '—')}</td></tr>`).join('');
-  const routeTxt = pts.map(p => p.name).join(' – ');
-  const blank = '<span style="display:inline-block;min-width:170px;border-bottom:1px solid #333">&nbsp;</span>';
-  // Data for the live map in the pack (basemaps = the dashboard's own; Esri Topo prints best)
-  const routeNames = new Set(pts.map(p => p.name));
+/* ── Printable packs: shared data + page builder (briefing pack and debrief pack) ── */
+function fpPackData(pts, legs, alts, extra){
+  const names = new Set(pts.map(p => p.name).concat((alts || []).map(a => a.code)));
   const BM_ORDER = ['esri-topo','carto-voyager','carto-light','esri-imagery','s2cloudless','esri-relief','carto-dark','esri-dark'];
   const bmKeys = BM_ORDER.filter(k => BASEMAPS[k]).concat(Object.keys(BASEMAPS).filter(k => !BM_ORDER.includes(k)));
-  const D = {
+  return Object.assign({
     pts: pts.map(p => ({ lat:p.lat, lng:p.lng, name:p.name })),
-    legs: P.legs.map(l => ({ lbl: `${pad3(l.mh)}°M · ${l.d.toFixed(0)} NM` })),
+    legs: legs.map(l => ({ lbl: `${pad3(l.mh)}°M · ${l.d.toFixed(0)} NM` })),
+    alts: (alts || []).map(a => ({ from:[a.from.lat, a.from.lng], to:[a.to.lat, a.to.lng], lbl:`ALTN ${a.k} ${a.code}`, leg:`${pad3(a.mh)}°M · ${a.d.toFixed(0)} NM` })),
     basemaps: bmKeys.map(k => ({ key:k, label: BASEMAPS[k].label + (/dark/.test(k) ? ' (prints dark)' : ''), url: BASEMAPS[k].url, attr: BASEMAPS[k].attr, max: BASEMAPS[k].max || 19 })),
     defaultBase: BASEMAPS['esri-topo'] ? 'esri-topo' : bmKeys[0],
-    airfields: REF_AIRFIELDS.filter(a => !routeNames.has(a.c)).map(a => ({ la:a.la, lo:a.lo, c:a.c, icao:/^VE[A-Z0-9]{2}$/.test(a.c) })),
-    navaids: REF_NAVAIDS.filter(n => !routeNames.has(n.c)).map(n => ({ la:n.la, lo:n.lo, c:n.c, f:n.f }))
-  };
+    airfields: REF_AIRFIELDS.filter(a => !names.has(a.c)).map(a => ({ la:a.la, lo:a.lo, c:a.c, icao:/^VE[A-Z0-9]{2}$/.test(a.c) })),
+    navaids: REF_NAVAIDS.filter(n => !names.has(n.c)).map(n => ({ la:n.la, lo:n.lo, c:n.c, f:n.f }))
+  }, extra || {});
+}
+function fpPackDoc(o){
   const LF = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min';
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Briefing Pack — ${fpEsc(routeTxt)}</title>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${fpEsc(o.title)}</title>
   <style>${FP_PRINT_CSS}${FP_PACK_CSS}</style><style id="pageRule">@page{size:A4 portrait;margin:10mm}</style></head><body>
   <div class="tools">
     <button class="pri" onclick="window.print()">Print / Save as PDF</button>
@@ -3711,43 +3955,25 @@ function fpBriefingHtml(BP){
     <span class="hint">Drag the map to pan · scroll or ± to zoom · pick a chart scale or fit the route · for a true scale print on A4 at 100% (turn off "Fit to page").</span>
   </div>
   <div class="sheet">
-  <h1>Jharkhand Flying Institute — VFR Briefing Pack</h1>
-  <div class="sub">VEDK Dumka · generated ${nowIST} IST (${fmtUTC(now)}) · ${fpEsc(ac.name)}</div>
-  ${isDemo ? '<div class="demo">DEMO DATA — the METARs below are built-in sample data, not real observations. Do not use for flight.</div>' : ''}
-  <h2>Flight</h2>
-  <div class="grid">
-    <div><b>Aircraft</b>${fpEsc(ac.name)} · TAS ${inp.tas} kt · ${inp.ff} L/h</div><div><b>Registration</b>${blank}</div>
-    <div><b>Departure</b>${fmtDateLong(inp.date)} ${inp.dep} IST (${fmtUTC(inp.depUTC)})</div><div><b>PIC</b>${blank}</div>
-    <div><b>Route</b>${fpEsc(routeTxt)}</div><div><b>Student</b>${blank}</div>
-    <div><b>Cruise / distance</b>${inp.alt} ft · ${P.totDist.toFixed(1)} NM · ${P.anyBad ? '—' : fmtMin(P.cumMin)}</div><div><b>Exercise</b>${blank}</div>
-    <div><b>ETA destination</b>${P.anyBad ? '—' : fmtIST(P.arrUTC) + ' IST (' + fmtUTC(P.arrUTC) + ')'}</div><div><b>Authorising instructor</b>${blank}</div>
-  </div>
+  <h1>${fpEsc(o.h1)}</h1>
+  <div class="sub">${o.sub}</div>
+  ${o.demo ? '<div class="demo">DEMO DATA — the METARs below are built-in sample data, not real observations. Do not use for flight.</div>' : ''}
+  ${o.top}
   <div id="routeHome"></div>
   <div id="routeSec">
-  <h2>Route</h2>
+  <h2>${fpEsc(o.mapTitle || 'Route')}</h2>
   <div id="packMap"></div>
-  <div id="packMapFallback">${fpRouteSvg(pts, P.legs)}</div>
-  <div class="map-cap">Course line magenta (great-circle legs) · headings magnetic · yellow = airfields, purple = navaids (OurAirports reference — verify against the AAI eAIP). Not a substitute for a current aeronautical chart.</div>
+  <div id="packMapFallback">${o.fallback}</div>
+  <div class="map-cap">${o.mapCap}</div>
   </div>
-  <h2>Weather</h2>
-  <table><thead><tr><th>Station</th><th>From VEDK</th><th>Cat</th><th>METAR</th></tr></thead><tbody>${metarRows || '<tr><td colspan="4">No METARs loaded</td></tr>'}</tbody></table>
-  <div class="plog-note">${fpWindNote(P, inp)} TAF: not shown here — obtain from IMD / aviationweather.gov.</div>
-  <h2>Navigation log</h2>
-  ${fpPlogTable(P, inp)}
-  ${fpPlogCards(P, inp)}
-  <div class="grid" style="margin-top:8px"><div><b>Fuel on board (dipped)</b>${blank} L</div><div><b>Fuel check by</b>${blank}</div></div>
-  <h2>Pre-flight checks</h2>
-  <div class="chk">☐ NOTAMs checked (AAI AIM — aim-india.aai.aero.in)<br>☐ TAF / forecast reviewed<br>☐ Weight &amp; balance within limits<br>☐ Fuel dipped and ≥ required<br>☐ Aircraft documents &amp; tech log<br>☐ ATC / flight plan as required<br>☐ Sunset / last light checked<br>☐ Diversion & alternate briefed</div>
-  <div class="sign"><div>PIC signature &amp; time</div><div>Authorising instructor signature &amp; time</div></div>
-  <div class="foot">Advisory planning aid — not an official briefing. Verify against the AAI eAIP, NOTAMs, the POH and current meteorological information before flight.
-    Winds: Open-Meteo.com (CC BY 4.0) where shown. Magnetic variation: World Magnetic Model 2025 (NOAA NCEI / BGS). Airfield &amp; navaid reference: OurAirports (public domain).</div>
+  ${o.bottom}
   <div id="routeEnd"></div>
   </div>
   <script>
   // Load Leaflet without blocking the page: text & tables show at once; if the map library fails
   // or is slow (> 10 s), the init falls back to the route schematic instead of a blank page.
   (function(){
-    var D = ${JSON.stringify(D).replace(/</g, '\\u003c')}, init = ${fpPackMapInit.toString()}, done = false;
+    var D = ${JSON.stringify(o.D).replace(/</g, '\\u003c')}, init = ${fpPackMapInit.toString()}, done = false;
     var go = function(){ if(done) return; done = true; init(D); };
     var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '${LF}.css'; document.head.appendChild(css);
     var js = document.createElement('script'); js.src = '${LF}.js'; js.onload = go; js.onerror = go;
@@ -3757,20 +3983,989 @@ function fpBriefingHtml(BP){
   <\/script>
   </body></html>`;
 }
-function openBriefingPack(){
-  if(!lastPLOG){ showToast('Generate a PLOG first'); return; }
+function fpOpenBlob(html, blockedMsg){
   // A self-contained blob page loads its map library & tiles like any normal page
   // (a document.write'd about:blank window is an unreliable host for external scripts).
-  const url = URL.createObjectURL(new Blob([fpBriefingHtml(lastPLOG)], { type:'text/html' }));
+  const url = URL.createObjectURL(new Blob([html], { type:'text/html' }));
   const w = window.open(url, '_blank');
-  if(!w){ URL.revokeObjectURL(url); showToast('Allow pop-ups to open the briefing pack'); return; }
+  if(!w){ URL.revokeObjectURL(url); showToast(blockedMsg); return null; }
   setTimeout(() => URL.revokeObjectURL(url), 30 * 60 * 1000);
+  return w;
+}
+function fpBriefingHtml(BP){
+  const { inp, P, ac, pts } = BP, now = Date.now();
+  const nowIST = new Date(now + IST_MS).toISOString().slice(0,16).replace('T', ' ');
+  const stations = (typeof metarStations !== 'undefined' ? metarStations : []).map(f => f.properties || {})
+    .sort((a, b) => (a._dist_nm || 0) - (b._dist_nm || 0)).slice(0, 6);
+  const isDemo = typeof dataSource !== 'undefined' && dataSource === 'DEMO';
+  const metarRows = stations.map(s => `<tr><td><b>${fpEsc(s.icao)}</b></td><td>${s._dist_nm != null ? s._dist_nm.toFixed(0) + ' NM / ' + pad3(s._brg) + '°' : ''}</td><td>${fpEsc(s.flight_category || '')}</td><td class="raw">${fpEsc(s.raw_metar || '—')}</td></tr>`).join('');
+  const routeTxt = pts.map(p => p.name).join(' – ');
+  const blank = '<span style="display:inline-block;min-width:170px;border-bottom:1px solid #333">&nbsp;</span>';
+  const alts = P.alts || [];
+  const altTxt = alts.length ? alts.map(a => `A${a.k} ${fpEsc(a.code)} · ${a.d.toFixed(0)} NM · ${pad3(a.mh)}°M · ${isFinite(a.fuel) ? a.fuel.toFixed(1) + ' L' : '—'}`).join('<br>') : 'none set';
+  const ns = notamSets(), rel = ns ? ns.rel : [];
+  const ntHtml = !fpNotam.data
+    ? `<div class="plog-note">NOTAM feed not loaded${fpNotam.err ? ' (' + fpEsc(fpNotam.err) + ')' : ''} — obtain NOTAMs from AAI AIM before flight.</div>`
+    : (rel.length ? `<table class="nt-pk"><thead><tr><th>NOTAM</th><th>Location</th><th>Valid (UTC)</th><th>Text</th></tr></thead><tbody>${rel.map(n =>
+        `<tr><td><b>${fpEsc(n.id)}</b></td><td>${fpEsc(n.loc)}</td><td>${fpEsc(notamValidity(n))}${n.sched ? '<br>' + fpEsc(n.sched) : ''}${notamLimits(n) ? '<br>' + fpEsc(notamLimits(n)) : ''}</td><td class="raw">${fpEsc(n.text || n.raw || '')}</td></tr>`).join('')}</tbody></table>`
+        : '<div class="plog-note">No NOTAMs in the feed affect the route, alternates or flight window.</div>')
+      + `<div class="plog-note">Feed: ${fpEsc(fpNotam.data.source || 'ICAO API Data Service')} · fetched ${fmtNotamT(fpNotam.data.generated)} · covers ${fpEsc((fpNotam.data.locations || []).join(' '))}. Small strips without a NOTAM office may not appear — confirm on AAI AIM.</div>`;
+  const top = `<h2>Flight</h2>
+  <div class="grid">
+    <div><b>Aircraft</b>${fpEsc(ac.name)} · TAS ${inp.tas} kt · ${inp.ff} L/h</div><div><b>Registration</b>${blank}</div>
+    <div><b>Departure</b>${fmtDateLong(inp.date)} ${inp.dep} IST (${fmtUTC(inp.depUTC)})</div><div><b>PIC</b>${blank}</div>
+    <div><b>Route</b>${fpEsc(routeTxt)}</div><div><b>Student</b>${blank}</div>
+    <div><b>Cruise / distance</b>${inp.alt} ft · ${P.totDist.toFixed(1)} NM · ${P.anyBad ? '—' : fmtMin(P.cumMin)}</div><div><b>Exercise</b>${blank}</div>
+    <div><b>ETA destination</b>${P.anyBad ? '—' : fmtIST(P.arrUTC) + ' IST (' + fmtUTC(P.arrUTC) + ')'}</div><div><b>Authorising instructor</b>${blank}</div>
+    <div><b>Alternates</b><span class="alts">${altTxt}</span></div><div><b>Diversion briefed</b>${blank}</div>
+  </div>`;
+  const bottom = `<h2>Weather</h2>
+  <table><thead><tr><th>Station</th><th>From VEDK</th><th>Cat</th><th>METAR</th></tr></thead><tbody>${metarRows || '<tr><td colspan="4">No METARs loaded</td></tr>'}</tbody></table>
+  <div class="plog-note">${fpWindNote(P, inp)} TAF: not shown here — obtain from IMD / aviationweather.gov.</div>
+  <h2>NOTAMs</h2>
+  ${ntHtml}
+  <h2>Navigation log</h2>
+  ${fpPlogTable(P, inp)}
+  <div class="plog-note">${fpFuelNote(P, inp)} Dev / CH columns are for hand entry from the aircraft's compass deviation card.</div>
+  ${fpPlogCards(P, inp)}
+  <div class="grid" style="margin-top:8px"><div><b>Fuel on board (dipped)</b>${blank} L</div><div><b>Fuel check by</b>${blank}</div></div>
+  <h2>Pre-flight checks</h2>
+  <div class="chk">☐ NOTAMs checked (AAI AIM — aim-india.aai.aero.in)<br>☐ TAF / forecast reviewed<br>☐ Weight &amp; balance within limits<br>☐ Fuel dipped and ≥ required<br>☐ Aircraft documents &amp; tech log<br>☐ ATC / flight plan as required<br>☐ Sunset / last light checked<br>☐ Diversion &amp; alternates briefed</div>
+  <div class="sign"><div>PIC signature &amp; time</div><div>Authorising instructor signature &amp; time</div></div>
+  <div class="foot">Advisory planning aid — not an official briefing. Verify against the AAI eAIP, NOTAMs, the POH and current meteorological information before flight.
+    Winds: Open-Meteo.com (CC BY 4.0) where shown. Magnetic variation: World Magnetic Model 2025 (NOAA NCEI / BGS). Airfield &amp; navaid reference: OurAirports (public domain). NOTAMs: ICAO API Data Service.</div>`;
+  const D = fpPackData(pts, P.legs, alts, { notams: rel.filter(n => n.lat != null && n.r != null && n.r <= 100).map(n => ({ lat:n.lat, lon:n.lon, r:n.r, id:n.id })) });
+  return fpPackDoc({ title:`Briefing Pack — ${routeTxt}`, h1:'Jharkhand Flying Institute — VFR Briefing Pack',
+    sub:`VEDK Dumka · generated ${nowIST} IST (${fmtUTC(now)}) · ${fpEsc(ac.name)}`, demo:isDemo, top, bottom, D, mapTitle:'Route',
+    fallback: fpRouteSvg(pts, P.legs),
+    mapCap:'Course line magenta (great-circle legs) · headings magnetic · orange dashed = diversion to alternates · red circles = NOTAM areas on the route · yellow = airfields, purple = navaids (OurAirports reference — verify against the AAI eAIP). Not a substitute for a current aeronautical chart.' });
+}
+function openBriefingPack(){
+  if(!lastPLOG){ showToast('Generate a PLOG first'); return; }
+  fpOpenBlob(fpBriefingHtml(lastPLOG), 'Allow pop-ups to open the briefing pack');
+}
+
+/* ═══════════════════════════════════════
+   VFR FLIGHT PLAN — Phase 3
+   ──────────────────────────────────────
+   · Export / import routes (SkyVector link, route string, GPX, Garmin FPL, KML)
+   · Alternates 1 & 2 (auto nearest, editable) with diversion fuel (auto, editable)
+   · Dev / CH manual columns in the nav log
+   · NOTAMs (data/notams.json, written by the update-notam GitHub Action)
+   · Planned vs flown: flown-track import (GPX/KML/CSV), analysis, debrief pack,
+     and near-real-time tracking (phone tracker → relay, or ADS-B)
+═══════════════════════════════════════ */
+const fp$ = id => document.getElementById(id);
+
+/* ── local flat-earth projection in NM (accurate to well under 1 % over a few hundred NM) ── */
+function fpLocalProj(lat0, lon0){
+  const k = Math.cos(lat0 * Math.PI / 180);
+  return { f:(lat, lon) => ({ x:(lon - lon0) * k * 60, y:(lat - lat0) * 60 }),
+           inv:(x, y) => ({ lat: lat0 + y / 60, lng: lon0 + x / (k * 60) }) };
+}
+// p relative to segment a→b (all in projected NM): s = along fraction, xte = cross-track (+ve RIGHT of course), d = distance to segment
+function fpSegInfo(p, a, b){
+  const dx = b.x - a.x, dy = b.y - a.y, L2 = dx*dx + dy*dy, ex = p.x - a.x, ey = p.y - a.y;
+  if(L2 < 1e-9) return { s:0, xte:0, d:Math.hypot(ex, ey), len:0, ux:0, uy:0 };
+  const L = Math.sqrt(L2), s = (ex*dx + ey*dy) / L2, xte = (dy*ex - dx*ey) / L;
+  const d = s < 0 ? Math.hypot(ex, ey) : s > 1 ? Math.hypot(p.x - b.x, p.y - b.y) : Math.abs(xte);
+  return { s, xte, d, len:L, ux:dx / L, uy:dy / L };
+}
+function fpNearestOnRoute(lat, lon){
+  if(measurePts.length < 2) return null;
+  const pr = fpLocalProj(lat, lon), o = { x:0, y:0 }; let best = null;
+  for(let i = 1; i < measurePts.length; i++){
+    const a = pr.f(measurePts[i-1].lat, measurePts[i-1].lng), b = pr.f(measurePts[i].lat, measurePts[i].lng);
+    const si = fpSegInfo(o, a, b), s = Math.max(0, Math.min(1, si.s));
+    if(!best || si.d < best.d){ const q = pr.inv(a.x + (b.x - a.x) * s, a.y + (b.y - a.y) * s); best = { d:si.d, seg:i, s, lat:q.lat, lng:q.lng }; }
+  }
+  return best;
+}
+
+/* ══════════ ALTERNATES ══════════ */
+const FP_ALT_KEY = 'fpAlt_v1';
+const fpAltBlank = () => ({ code:'', manual:false, fuel:null, fuelManual:false });
+let fpAlt = { mode:'dest', filter:'icao', a1:fpAltBlank(), a2:fpAltBlank() };
+try { const s = JSON.parse(localStorage.getItem(FP_ALT_KEY) || 'null'); if(s){ fpAlt.mode = s.mode === 'route' ? 'route' : 'dest'; fpAlt.filter = s.filter === 'any' ? 'any' : 'icao'; } } catch(e){}
+let fpAltLayer = null;
+
+const fpIsIcao = c => /^VE[A-Z]{2}$/.test(c || '');
+const fpIsMil  = a => /air force|air base/i.test(a.n || '');
+function fpAltCandidates(){
+  const n = measurePts.length; if(n < 2) return [];
+  const dest = measurePts[n-1];
+  const pool = REF_AIRFIELDS.filter(a => fpAlt.filter === 'any' || (fpIsIcao(a.c) && !fpIsMil(a)));
+  return pool.map(a => {
+      const dd = distNM(dest.lat, dest.lng, a.la, a.lo);
+      let rank = dd;
+      if(fpAlt.mode === 'route'){ const q = fpNearestOnRoute(a.la, a.lo); rank = q ? q.d : dd; }
+      const onRoute = measurePts.some(p => distNM(p.lat, p.lng, a.la, a.lo) < 1);
+      return { a, dd, rank, onRoute };
+    })
+    .filter(c => c.dd > 1 && !(fpAlt.mode === 'route' && c.onRoute))
+    .sort((x, y) => x.rank - y.rank);
+}
+function fpAltAuto(){
+  const cand = fpAltCandidates(), used = new Set();
+  ['a1','a2'].forEach(k => { const s = fpAlt[k]; if(s.manual && s.code) used.add(s.code); });
+  ['a1','a2'].forEach(k => {
+    const s = fpAlt[k]; if(s.manual) return;
+    const pick = cand.find(c => !used.has(c.a.c));
+    s.code = pick ? pick.a.c : ''; if(pick) used.add(pick.a.c);
+  });
+}
+// Geometry of the diversion to alternate k: from the destination, or (route mode) from the nearest point on the route
+function fpAltGeom(k){
+  const s = fpAlt['a' + k]; if(!s || !s.code || measurePts.length < 2) return null;
+  const a = REF_AIRFIELDS.find(x => x.c === s.code); if(!a) return null;
+  const n = measurePts.length, dest = measurePts[n-1];
+  let from = { lat:dest.lat, lng:dest.lng, name:wpName(n-1), kind:'dest' };
+  if(fpAlt.mode === 'route'){ const q = fpNearestOnRoute(a.la, a.lo); if(q) from = { lat:q.lat, lng:q.lng, name:`Leg ${q.seg}`, kind:'route', seg:q.seg }; }
+  return { k, a, from, to:{ lat:a.la, lng:a.lo, name:a.c } };
+}
+function fpAltLegs(inp, arrUTC, cumFuel){
+  const out = [];
+  for(const k of [1, 2]){
+    const g = fpAltGeom(k); if(!g) continue;
+    const s = fpAlt['a' + k];
+    const tc = bearingTo(g.from.lat, g.from.lng, g.to.lat, g.to.lng), d = distNM(g.from.lat, g.from.lng, g.to.lat, g.to.lng);
+    const m = { lat:(g.from.lat + g.to.lat) / 2, lon:(g.from.lng + g.to.lng) / 2 }, key = wxKey(m.lat, m.lon, inp.d0);
+    let ete = 60 * d / inp.tas, w = null, wt = null;
+    for(let it = 0; it < 3; it++){
+      w = inp.src === 'fc' ? fpWindAt(key, arrUTC + ete * 30000, inp.alt) : null;
+      wt = windTriangle(tc, inp.tas, w ? w.dir : inp.wdir, w ? w.spd : inp.wspd);
+      if(!wt.flyable) break;
+      ete = 60 * d / wt.gs;
+    }
+    const variation = inp.varMode === 'auto' ? wmmDeclination(m.lat, m.lon, inp.alt * 0.0003048, decYear(arrUTC)) : inp.varMan;
+    const fuelAuto = wt.flyable ? ete / 60 * inp.ff : NaN;
+    const fuel = (s.fuelManual && isFinite(s.fuel)) ? s.fuel : fuelAuto;
+    out.push({ k, code:g.a.c, name:g.a.n, elev:g.a.e, from:g.from, to:g.to, tc, d,
+      wd: w ? w.dir : inp.wdir, ws: w ? w.spd : inp.wspd, wsrc: w ? 'fc' : 'man', variation,
+      mc:(tc - variation + 360) % 360, mh:(wt.th - variation + 360) % 360, wca:wt.wca, gs:wt.gs, flyable:wt.flyable,
+      ete: wt.flyable ? ete : NaN, fuel, fuelAuto, fuelManual: !!(s.fuelManual && isFinite(s.fuel)),
+      rem: Math.max(0, inp.usable - cumFuel - (isFinite(fuel) ? fuel : 0)) });
+  }
+  return out;
+}
+function fpAltSave(){ try { localStorage.setItem(FP_ALT_KEY, JSON.stringify({ mode:fpAlt.mode, filter:fpAlt.filter })); } catch(e){} }
+function fpAltRefresh(){
+  fpAltAuto();
+  let P = null;
+  if(measurePts.length >= 2){ try { P = fpComputePlan(fpReadInputs()); } catch(e){ P = null; } }
+  [1, 2].forEach(k => {
+    const s = fpAlt['a' + k], inEl = fp$('fpAlt' + k), fuEl = fp$('fpAlt' + k + 'Fuel'), info = fp$('fpAlt' + k + 'Info'), tag = fp$('fpAlt' + k + 'Tag');
+    if(!inEl) return;
+    if(document.activeElement !== inEl){ inEl.value = s.code; inEl.classList.remove('bad'); }
+    const L2 = P && P.alts.find(a => a.k === k);
+    if(document.activeElement !== fuEl) fuEl.value = L2 && isFinite(L2.fuel) ? L2.fuel.toFixed(1) : '';
+    fuEl.classList.toggle('manual', !!(L2 && L2.fuelManual));
+    tag.textContent = s.manual ? 'manual' : 'auto'; tag.className = 'fp-alt-tag ' + (s.manual ? 'man' : 'auto');
+    info.innerHTML = L2
+      ? `${fpEsc(L2.name)} · <b>${L2.d.toFixed(1)} NM</b> from ${fpEsc(L2.from.kind === 'dest' ? L2.from.name : 'route (' + L2.from.name.toLowerCase() + ')')} · ${pad3(L2.mh)}°M · ${L2.flyable ? fmtMin(L2.ete) : 'not flyable in this wind'}${L2.fuelManual ? ' · fuel entered manually' : ''}`
+      : (measurePts.length < 2 ? 'Lay a route to choose alternates.' : (s.code ? `${fpEsc(s.code)} is not in the airfield list` : 'No alternate set.'));
+  });
+  fpAltDrawLayer(P);
+  return P;
+}
+function fpAltDrawLayer(P){
+  if(!MAP) return;
+  if(!fpAltLayer) fpAltLayer = L.layerGroup().addTo(MAP);
+  fpAltLayer.clearLayers();
+  (P ? P.alts : []).forEach(a => {
+    L.polyline([[a.from.lat, a.from.lng], [a.to.lat, a.to.lng]], { color:'#ff9f43', weight:2.4, dashArray:'3,7', opacity:.95, interactive:false }).addTo(fpAltLayer);
+    L.marker([a.to.lat, a.to.lng], { interactive:false, keyboard:false, icon: L.divIcon({ className:'', iconSize:[0,0], html:`<div class="alt-tag">ALTN ${a.k} · ${fpEsc(a.code)}</div>` }) }).addTo(fpAltLayer);
+  });
+}
+function fpAltChanged(){ fpAltRefresh(); if(plogIsOpen()) generatePLOG(); if(typeof notamRender === 'function') notamRender(); }
+function fpAltSet(k){
+  const el = fp$('fpAlt' + k), v = el.value.trim().toUpperCase(), s = fpAlt['a' + k];
+  if(v && !REF_AIRFIELDS.some(a => a.c === v)){ el.classList.add('bad'); showToast(`${v} is not in the airfield list — pick one from the suggestions`); return; }
+  el.classList.remove('bad'); s.code = v; s.manual = true; s.fuelManual = false; fpAltChanged();
+}
+function fpAltReset(k){ const s = fpAlt['a' + k]; s.manual = false; s.fuelManual = false; fpAltChanged(); }
+function fpAltFuelSet(k){
+  const v = parseFloat(fp$('fpAlt' + k + 'Fuel').value), s = fpAlt['a' + k];
+  if(isFinite(v) && v >= 0){ s.fuel = v; s.fuelManual = true; } else s.fuelManual = false;
+  fpAltChanged();
+}
+function fpAltFuelReset(k){ fpAlt['a' + k].fuelManual = false; fpAltChanged(); }
+function fpAltModeChanged(){ fpAlt.mode = fp$('fpAltMode').value; fpAlt.filter = fp$('fpAltFilter').value; fpAltSave(); fpAltChanged(); }
+function fpAltInitUI(){
+  const dl = fp$('fpAltList');
+  if(dl) dl.innerHTML = REF_AIRFIELDS.map(a => `<option value="${fpEsc(a.c)}">${fpEsc(a.n)}${a.e != null ? ' · ' + a.e + ' ft' : ''}</option>`).join('');
+  if(fp$('fpAltMode')) fp$('fpAltMode').value = fpAlt.mode;
+  if(fp$('fpAltFilter')) fp$('fpAltFilter').value = fpAlt.filter;
+}
+
+/* ══════════ MANUAL COLUMNS (Dev / CH) ══════════ */
+let fpManual = {};
+function fpManualSet(el){ fpManual[el.dataset.k] = el.value; }
+function fpManCell(key, mode){
+  const v = fpManual[key] || '';
+  return mode === 'screen'
+    ? `<td class="mcell"><input class="plog-in" data-k="${fpEsc(key)}" value="${fpEsc(v)}" maxlength="6" oninput="fpManualSet(this)" aria-label="manual entry"/></td>`
+    : `<td class="mcell">${fpEsc(v)}</td>`;
+}
+function fpFuelNote(P, inp){
+  if(!P.alts || !P.alts.length) return `Fuel required = trip + taxi + reserve (${inp.reserveMin} min). No alternate set.`;
+  const big = P.alts.reduce((m, a) => (isFinite(a.fuel) && (!m || a.fuel > m.fuel)) ? a : m, null);
+  return `Fuel required = trip + taxi + reserve (${inp.reserveMin} min) + the larger alternate diversion fuel${big ? ` (A${big.k} ${big.code}, ${big.fuel.toFixed(1)} L)` : ''}.`;
+}
+
+/* ══════════ EXPORT ══════════ */
+function fpRoutePts(){ return measurePts.map((p, i) => ({ lat:p.lat, lng:p.lng, name:wpName(i), full:p.full || '' })); }
+function fpRefAt(name, lat, lng){ return REF_AIRFIELDS.find(a => a.c === name && distNM(a.la, a.lo, lat, lng) < 0.5) || null; }
+function fpCoordIcao(lat, lng){               // 2414N08716E — ICAO flight-plan style, nearest minute
+  const f = (v, w) => { const a = Math.abs(v); let d = Math.floor(a), m = Math.round((a - d) * 60); if(m === 60){ d++; m = 0; } return String(d).padStart(w, '0') + String(m).padStart(2, '0'); };
+  return f(lat, 2) + (lat >= 0 ? 'N' : 'S') + f(lng, 3) + (lng >= 0 ? 'E' : 'W');
+}
+function fpCoordSV(lat, lng){                 // 24°13.78'N87°16.18'E — the form SkyVector itself writes
+  const f = v => { const a = Math.abs(v); let d = Math.floor(a), m = (a - d) * 60; if(m >= 59.995){ d++; m = 0; } return `${d}°${m.toFixed(2).padStart(5, '0')}'`; };
+  return f(lat) + (lat >= 0 ? 'N' : 'S') + f(lng) + (lng >= 0 ? 'E' : 'W');
+}
+function fpRouteString(){ return fpRoutePts().map(p => fpIsIcao(p.name) && fpRefAt(p.name, p.lat, p.lng) ? p.name : fpCoordIcao(p.lat, p.lng)).join(' '); }
+function fpSkyVectorUrl(){
+  // Major airfields by ICAO code; small strips (likely not in SkyVector's database) and user points as coordinates.
+  const tok = fpRoutePts().map(p => { const r = fpIsIcao(p.name) ? fpRefAt(p.name, p.lat, p.lng) : null; return r && r.t !== 'S' ? p.name : fpCoordSV(p.lat, p.lng); });
+  const inp = fpReadInputs();
+  const spdLvl = 'N' + String(Math.round(inp.tas)).padStart(4, '0') + 'A' + String(Math.max(0, Math.round(inp.alt / 100))).padStart(3, '0');
+  const c = L.latLngBounds(measurePts).getCenter();
+  return `https://skyvector.com/?ll=${c.lat.toFixed(4)},${c.lng.toFixed(4)}&chart=301&fpl=${encodeURIComponent([spdLvl].concat(tok).join(' '))}`;
+}
+function fpNeedRoute(){ if(measurePts.length < 2){ showToast('Lay a route first (2+ points)'); return false; } return true; }
+function fpIoStatus(cls, html){ const el = fp$('fpIoStatus'); if(!el) return; el.style.display = html ? 'block' : 'none'; el.className = 'fp-status ' + (cls || ''); el.innerHTML = html || ''; }
+function fpOpenSkyVector(){
+  if(!fpNeedRoute()) return;
+  const url = fpSkyVectorUrl(), w = window.open(url, '_blank', 'noopener');
+  fpIoStatus(w ? 'ok' : 'warn', w ? 'Opened in SkyVector. Small strips and user points are sent as coordinates.' : `Pop-up blocked — <a href="${fpEsc(url)}" target="_blank" rel="noopener">open the SkyVector link</a>.`);
+}
+async function fpCopyRoute(){
+  if(!fpNeedRoute()) return;
+  const txt = fpRouteString(); let ok = false;
+  try { if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(txt); ok = true; } } catch(e){}
+  if(!ok){ const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;left:-9999px;opacity:0'; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch(e){} ta.remove(); }
+  fpIoStatus(ok ? 'ok' : 'warn', (ok ? 'Route copied: ' : 'Copy this route: ') + `<code>${fpEsc(txt)}</code>`);
+}
+function fpDownload(name, mime, text){
+  const url = URL.createObjectURL(new Blob([text], { type:mime })), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function fpFileBase(){ const p = fpRoutePts(); return `${p[0].name}-${p[p.length-1].name}`.replace(/[^A-Za-z0-9._-]/g, '') + '_route'; }
+function fpGpx(){
+  const p = fpRoutePts(), nm = `${p[0].name} - ${p[p.length-1].name}`, seen = new Set();
+  const wpt = p.filter(q => { const k = q.lat.toFixed(6) + ',' + q.lng.toFixed(6); if(seen.has(k)) return false; seen.add(k); return true; })
+    .map(q => `  <wpt lat="${q.lat.toFixed(6)}" lon="${q.lng.toFixed(6)}"><name>${fpEsc(q.name)}</name>${q.full ? `<desc>${fpEsc(q.full)}</desc>` : ''}<sym>${fpIsIcao(q.name) ? 'Airport' : 'Waypoint'}</sym></wpt>`).join('\n');
+  const rte = p.map(q => `    <rtept lat="${q.lat.toFixed(6)}" lon="${q.lng.toFixed(6)}"><name>${fpEsc(q.name)}</name></rtept>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="JFI Briefing Wall" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>${fpEsc(nm)}</name><time>${new Date().toISOString()}</time></metadata>
+${wpt}
+  <rte><name>${fpEsc(nm)}</name>
+${rte}
+  </rte>
+</gpx>
+`;
+}
+function fpFplIds(p){
+  // Garmin identifiers: A–Z/0–9, max 6 characters, unique per position
+  const byId = {}, out = [];
+  p.forEach(q => {
+    const ref = fpIsIcao(q.name) ? fpRefAt(q.name, q.lat, q.lng) : null;
+    const base = (q.name || 'WP').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'WP';
+    let id = base, n = 2;
+    while(byId[id] && (Math.abs(byId[id].lat - q.lat) > 1e-6 || Math.abs(byId[id].lng - q.lng) > 1e-6)){ const sfx = String(n++); id = base.slice(0, 6 - sfx.length) + sfx; }
+    if(!byId[id]) byId[id] = { lat:q.lat, lng:q.lng };
+    out.push({ id, type: ref ? 'AIRPORT' : 'USER WAYPOINT', cc: ref ? 'VE' : '', q });
+  });
+  return out;
+}
+function fpFpl(){
+  const p = fpRoutePts(), ids = fpFplIds(p), seen = new Set();
+  const cmt = s => String(s || '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 25);
+  const wps = ids.filter(w => { if(seen.has(w.id)) return false; seen.add(w.id); return true; }).map(w =>
+`    <waypoint>
+      <identifier>${w.id}</identifier>
+      <type>${w.type}</type>
+      <country-code>${w.cc}</country-code>
+      <lat>${w.q.lat.toFixed(6)}</lat>
+      <lon>${w.q.lng.toFixed(6)}</lon>
+      <comment>${fpEsc(cmt(w.q.full || w.q.name))}</comment>
+    </waypoint>`).join('\n');
+  const rps = ids.map(w =>
+`    <route-point>
+      <waypoint-identifier>${w.id}</waypoint-identifier>
+      <waypoint-type>${w.type}</waypoint-type>
+      <waypoint-country-code>${w.cc}</waypoint-country-code>
+    </route-point>`).join('\n');
+  return `<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+  <created>${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}</created>
+  <waypoint-table>
+${wps}
+  </waypoint-table>
+  <route>
+    <route-name>${fpEsc(cmt(ids[0].id + ' TO ' + ids[ids.length-1].id))}</route-name>
+    <flight-plan-index>1</flight-plan-index>
+${rps}
+  </route>
+</flight-plan>
+`;
+}
+function fpKml(){
+  const p = fpRoutePts(), nm = `${p[0].name} - ${p[p.length-1].name}`;
+  const coords = p.map(q => `${q.lng.toFixed(6)},${q.lat.toFixed(6)},0`).join(' ');
+  const pm = p.map((q, i) => `    <Placemark><name>${fpEsc(q.name)}</name><description>Waypoint ${i+1}${q.full ? ' · ' + fpEsc(q.full) : ''}</description><Point><coordinates>${q.lng.toFixed(6)},${q.lat.toFixed(6)},0</coordinates></Point></Placemark>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+  <name>${fpEsc(nm)}</name>
+  <Style id="route"><LineStyle><color>ff5b18c2</color><width>3</width></LineStyle></Style>
+  <Placemark><name>${fpEsc(nm)}</name><styleUrl>#route</styleUrl><LineString><tessellate>1</tessellate><coordinates>${coords}</coordinates></LineString></Placemark>
+${pm}
+</Document></kml>
+`;
+}
+function fpExport(kind){
+  if(!fpNeedRoute()) return;
+  const base = fpFileBase();
+  if(kind === 'gpx') fpDownload(base + '.gpx', 'application/gpx+xml', fpGpx());
+  else if(kind === 'fpl') fpDownload(base + '.fpl', 'application/xml', fpFpl());
+  else if(kind === 'kml') fpDownload(base + '.kml', 'application/vnd.google-earth.kml+xml', fpKml());
+  const use = { gpx:'GPS units, OsmAnd, SkyVector and most apps', fpl:'Garmin avionics, ForeFlight and SkyVector', kml:'Google Earth' }[kind];
+  fpIoStatus('ok', `Downloaded <b>${fpEsc(base)}.${kind}</b> — for ${use}.`);
+}
+
+/* ══════════ IMPORT ══════════ */
+function fpParseCoordToken(t){
+  const ok = (lat, lng) => (isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) ? { lat, lng } : null;
+  const sg = (v, h) => (h === 'S' || h === 'W') ? -v : v;
+  let m; t = t.trim().replace(/(\d)([NS])\/(\d)/i, '$1$2$3').toUpperCase();
+  // ICAO: 24N087E · 2414N08716E · 241347N0871610E
+  if((m = t.match(/^(\d{2})(\d{2})?(\d{2})?([NS])(\d{3})(\d{2})?(\d{2})?([EW])$/))){
+    const la = +m[1] + (+(m[2] || 0)) / 60 + (+(m[3] || 0)) / 3600, lo = +m[5] + (+(m[6] || 0)) / 60 + (+(m[7] || 0)) / 3600;
+    if((m[2] && +m[2] >= 60) || (m[6] && +m[6] >= 60)) return null;
+    return ok(sg(la, m[4]), sg(lo, m[8]));
+  }
+  // decimal minutes without symbols: 2414.5N08716.2E
+  if((m = t.match(/^(\d{2})(\d{2}\.\d+)([NS])(\d{3})(\d{2}\.\d+)([EW])$/))) return ok(sg(+m[1] + m[2] / 60, m[3]), sg(+m[4] + m[5] / 60, m[6]));
+  // degrees with symbols (SkyVector): 24°13.78'N87°16.18'E · 24°13'47"N87°16'10"E
+  if((m = t.match(/^(\d{1,2})°(\d{1,2}(?:\.\d+)?)['′]?(?:(\d{1,2}(?:\.\d+)?)["″])?([NS])(\d{1,3})°(\d{1,2}(?:\.\d+)?)['′]?(?:(\d{1,2}(?:\.\d+)?)["″])?([EW])$/)))
+    return ok(sg(+m[1] + m[2] / 60 + (+(m[3] || 0)) / 3600, m[4]), sg(+m[5] + m[6] / 60 + (+(m[7] || 0)) / 3600, m[8]));
+  // decimal degrees with hemisphere: 24.2297N87.2697E
+  if((m = t.match(/^(\d{1,2}(?:\.\d+)?)°?([NS])(\d{1,3}(?:\.\d+)?)°?([EW])$/))) return ok(sg(+m[1], m[2]), sg(+m[3], m[4]));
+  // decimal pair: 24.2297,87.2697 or 24.2297/87.2697
+  if((m = t.match(/^(-?\d{1,2}\.\d+)[,\/](-?\d{1,3}\.\d+)$/))) return ok(+m[1], +m[2]);
+  return null;
+}
+function fpSnapNear(lat, lng, nm){
+  let best = null;
+  REF_AIRFIELDS.forEach(a => { const d = distNM(lat, lng, a.la, a.lo); if(d <= nm && (!best || d < best.d)) best = { d, a }; });
+  return best ? fpRefPoint(best.a, 'af') : null;
+}
+function fpResolveIdent(u, prev){
+  const af = REF_AIRFIELDS.find(a => a.c === u); if(af) return fpRefPoint(af, 'af');
+  const navs = REF_NAVAIDS.filter(n => n.c === u);
+  if(navs.length){ if(prev) navs.sort((a, b) => distNM(prev.lat, prev.lng, a.la, a.lo) - distNM(prev.lat, prev.lng, b.la, b.lo)); return fpRefPoint(navs[0], 'nav'); }
+  return null;
+}
+function fpNamedPoint(lat, lng, name){
+  const nm = String(name || '').trim().toUpperCase();
+  if(nm){ const r = fpResolveIdent(nm, null); if(r && distNM(r.lat, r.lng, lat, lng) < 0.5) return r; }
+  const s = !nm ? fpSnapNear(lat, lng, 0.3) : null; if(s) return s;
+  const p = L.latLng(lat, lng);
+  if(nm){ p.name = nm.replace(/\s+/g, ' ').slice(0, 12); p.custom = true; }
+  return p;
+}
+function fpParseRouteText(text){
+  let s = String(text || '').trim();
+  const um = s.match(/https?:\/\/\S*skyvector\.com\S*/i);
+  if(um){
+    let f = null; try { f = new URL(um[0]).searchParams.get('fpl'); } catch(e){}
+    if(!f) return { pts:[], unknown:[], skipped:[], error:'That SkyVector link has no flight plan in it (no fpl=…).' };
+    s = f;
+  }
+  const toks = s.replace(/[→–—>]/g, ' ').replace(/\s+-\s+/g, ' ').split(/\s+/).filter(Boolean);
+  const pts = [], unknown = [], skipped = [];
+  toks.forEach((t, idx) => {
+    const u = t.toUpperCase().replace(/[,;]$/, '');
+    if(/^(DCT|VFR|IFR)$/.test(u)) return;
+    if(idx === 0 && /^[NKM]\d{3,4}(?:[AFSM]\d{3,4}|VFR)$/.test(u)){ skipped.push(t + ' (speed/level)'); return; }
+    const c = fpParseCoordToken(t);
+    if(c){ pts.push(fpSnapNear(c.lat, c.lng, 0.3) || L.latLng(c.lat, c.lng)); return; }
+    const r = fpResolveIdent(u, pts[pts.length-1]);
+    if(r){ pts.push(r); return; }
+    if(/^[A-Z]{1,2}\d{1,4}[A-Z]?$/.test(u)){ skipped.push(t + ' (airway — VFR planner takes points only)'); return; }
+    unknown.push(t);
+  });
+  return { pts, unknown, skipped };
+}
+function fpXml(s){ const d = new DOMParser().parseFromString(s, 'application/xml'); if(d.getElementsByTagName('parsererror').length) throw new Error('the file is not valid XML'); return d; }
+const fpTags = (el, name) => Array.from(el.getElementsByTagNameNS('*', name));
+const fpTagText = (el, name) => { const t = fpTags(el, name)[0]; return t ? t.textContent.trim() : ''; };
+function fpParseGpxRoute(s){
+  const d = fpXml(s);
+  let nodes = fpTags(d, 'rtept'); if(nodes.length < 2) nodes = fpTags(d, 'wpt');
+  if(nodes.length >= 2) return { pts: nodes.map(n => fpNamedPoint(+n.getAttribute('lat'), +n.getAttribute('lon'), fpTagText(n, 'name'))) };
+  if(fpTags(d, 'trkpt').length >= 2) return { track:true };
+  return { pts:[] };
+}
+function fpParseFpl(s){
+  const d = fpXml(s), tbl = {};
+  fpTags(d, 'waypoint').forEach(w => { tbl[fpTagText(w, 'identifier')] = { lat:+fpTagText(w, 'lat'), lon:+fpTagText(w, 'lon') }; });
+  return { pts: fpTags(d, 'route-point').map(r => { const id = fpTagText(r, 'waypoint-identifier'), w = tbl[id]; return w ? fpNamedPoint(w.lat, w.lon, id) : null; }).filter(Boolean) };
+}
+function fpParseKmlRoute(s){
+  const d = fpXml(s);
+  if(fpTags(d, 'Track').some(t => fpTags(t, 'when').length >= 2)) return { track:true };
+  const pms = fpTags(d, 'Placemark').map(p => ({ name:fpTagText(p, 'name'), pt:fpTags(p, 'Point')[0], ls:fpTags(p, 'LineString')[0] }));
+  const pts = pms.filter(p => p.pt).map(p => { const c = fpTagText(p.pt, 'coordinates').split(','); return fpNamedPoint(+c[1], +c[0], p.name); });
+  if(pts.length >= 2) return { pts };
+  const ls = pms.find(p => p.ls);
+  if(ls) return { pts: fpTagText(ls.ls, 'coordinates').split(/\s+/).filter(Boolean).map(c => { const v = c.split(','); return fpSnapNear(+v[1], +v[0], 0.3) || L.latLng(+v[1], +v[0]); }) };
+  return { pts:[] };
+}
+function fpApplyImported(pts, label, extra){
+  if(!pts || pts.length < 2){ fpIoStatus('err', `Nothing to import from ${fpEsc(label)} — need at least 2 points${pts && pts.length === 1 ? ' (found 1)' : ''}.${extra ? ' ' + extra : ''}`); return false; }
+  measurePts = pts; renderMeasure();
+  if(MAP) MAP.fitBounds(L.latLngBounds(measurePts).pad(0.25));
+  fpIoStatus(extra ? 'warn' : 'ok', `Imported <b>${pts.length} waypoints</b> from ${fpEsc(label)}: ${fpEsc(pts.map((_, i) => wpName(i)).join(' – '))}.${extra ? ' ' + extra : ''}`);
+  return true;
+}
+function fpImportFromText(txt, label){
+  const s = String(txt || '').trim();
+  try {
+    if(/<flight-plan[\s>]/i.test(s)) return fpApplyImported(fpParseFpl(s).pts, label);
+    if(/<gpx[\s>]/i.test(s) || /<kml[\s>]/i.test(s)){
+      const r = /<gpx[\s>]/i.test(s) ? fpParseGpxRoute(s) : fpParseKmlRoute(s);
+      if(r.track){ const ok = dbLoadTrackText(s, label); if(ok) fpIoStatus('ok', `${fpEsc(label)} is a <b>flown track</b>, not a route — loaded into <b>Planned vs Flown</b>.`); return ok; }
+      return fpApplyImported(r.pts, label);
+    }
+    const r = fpParseRouteText(s);
+    if(r.error){ fpIoStatus('err', fpEsc(r.error)); return false; }
+    const notes = [];
+    if(r.unknown.length) notes.push(`Not recognised and left out: <b>${fpEsc(r.unknown.join(', '))}</b> — add them by clicking the map or type coordinates (e.g. 2414N08716E).`);
+    if(r.skipped.length) notes.push(`Skipped: ${fpEsc(r.skipped.join(', '))}.`);
+    return fpApplyImported(r.pts, label, notes.join(' '));
+  } catch(e){ fpIoStatus('err', `Could not read ${fpEsc(label)}: ${fpEsc(e.message || e)}`); return false; }
+}
+function fpTogglePaste(on){ const b = fp$('fpPasteBox'); if(!b) return; b.hidden = !on; if(on) fp$('fpPasteTxt').focus(); }
+function fpImportText(){
+  const t = fp$('fpPasteTxt').value;
+  if(!t.trim()){ showToast('Paste a route or a SkyVector link first'); return; }
+  if(fpImportFromText(t, 'the pasted route')){ fpTogglePaste(false); fp$('fpPasteTxt').value = ''; }
+}
+function fpImportFile(inp){
+  const f = inp.files && inp.files[0]; inp.value = ''; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => fpImportFromText(String(rd.result), f.name);
+  rd.onerror = () => fpIoStatus('err', `Could not read ${fpEsc(f.name)}.`);
+  rd.readAsText(f);
+}
+
+/* ══════════ NOTAMs (data/notams.json from the update-notam GitHub Action) ══════════ */
+let fpNotam = { data:null, err:null, layer:null, showMap:false, filter:'route' };
+async function notamLoad(){
+  try {
+    const r = await fetch(`data/notams.json?t=${Date.now()}`, { cache:'no-store' });
+    if(!r.ok) throw new Error(r.status === 404 ? 'no data/notams.json yet — run the update-notam workflow once' : 'HTTP ' + r.status);
+    const j = await r.json();
+    if(!j || !Array.isArray(j.notams)) throw new Error('unexpected file format');
+    fpNotam.data = j; fpNotam.err = null;
+  } catch(e){
+    fpNotam.err = location.protocol === 'file:' ? 'this page is open as a file — the NOTAM feed loads on the published site' : (e.message || 'not available');
+  }
+  notamRender();
+}
+function notamTime(n){ return { s: n.start ? Date.parse(n.start) : -Infinity, e: n.perm ? Infinity : (n.end ? Date.parse(n.end) : Infinity) }; }
+function notamCtx(){
+  const codes = new Set(), segs = [];
+  measurePts.forEach((p, i) => { const nm = wpName(i); if(fpIsIcao(nm)) codes.add(nm); });
+  let t0 = Date.now(), t1 = t0 + 24 * 3600e3, alts = [];
+  if(measurePts.length >= 2){ try { const inp = fpReadInputs(), P = fpComputePlan(inp); t0 = Math.min(Date.now(), inp.depUTC - 3600e3); t1 = P.arrUTC + 2 * 3600e3; alts = P.alts; } catch(e){} }
+  alts.forEach(a => codes.add(a.code));
+  for(let i = 1; i < measurePts.length; i++) segs.push([measurePts[i-1], measurePts[i]]);
+  alts.forEach(a => segs.push([a.from, a.to]));
+  return { codes, segs, t0, t1, hasRoute: measurePts.length >= 2 };
+}
+function notamRouteDist(n, segs){
+  if(n.lat == null || n.lon == null) return Infinity;
+  const pr = fpLocalProj(n.lat, n.lon), o = { x:0, y:0 }; let best = Infinity;
+  segs.forEach(([a, b]) => { best = Math.min(best, fpSegInfo(o, pr.f(a.lat, a.lng), pr.f(b.lat, b.lng)).d); });
+  return best;
+}
+function notamRelevant(n, ctx){
+  const t = notamTime(n); if(t.s > ctx.t1 || t.e < ctx.t0) return false;
+  if(ctx.codes.has(n.loc)) return true;
+  if(n.lat != null && n.r != null && n.r < 999) return notamRouteDist(n, ctx.segs) <= n.r + 5;
+  return false;
+}
+function notamSets(){
+  const d = fpNotam.data; if(!d) return null;
+  const ctx = notamCtx(), now = Date.now();
+  const all = d.notams.filter(n => notamTime(n).e >= now).map(n => ({ ...n, rel: ctx.hasRoute && notamRelevant(n, ctx) }));
+  all.sort((a, b) => (b.rel - a.rel) || String(a.loc).localeCompare(String(b.loc)) || (notamTime(a).s - notamTime(b).s));
+  return { ctx, all, rel: all.filter(n => n.rel) };
+}
+function fmtNotamT(iso){ if(!iso) return ''; const d = new Date(iso); if(isNaN(d)) return iso; return `${String(d.getUTCDate()).padStart(2, '0')} ${d.toUTCString().slice(8, 11)} ${String(d.getUTCHours()).padStart(2, '0')}${String(d.getUTCMinutes()).padStart(2, '0')}Z`; }
+function notamValidity(n){ return `${fmtNotamT(n.start)} → ${n.perm ? 'PERM' : (n.end ? fmtNotamT(n.end) + (n.est ? ' EST' : '') : '—')}`; }
+function notamLimits(n){ if(n.lower == null && n.upper == null) return ''; const f = v => v == null ? '?' : (v === 0 ? 'GND' : (v >= 99900 ? 'UNL' : (v % 100 === 0 && v >= 1000 ? 'FL' + String(v / 100).padStart(3, '0') : v + ' ft'))); return `${f(n.lower)} – ${f(n.upper)}`; }
+function notamCard(n, now){
+  const t = notamTime(n), act = t.s <= now && now <= t.e;
+  return `<div class="nt-card${n.rel ? ' rel' : ''}">
+    <div class="nt-h"><b>${fpEsc(n.id || '')}</b> <span class="nt-loc">${fpEsc(n.loc || '')}</span>${n.qcode ? ` <span class="nt-q">${fpEsc(n.qcode)}</span>` : ''}
+      <span class="nt-tag ${act ? 'act' : 'fut'}">${act ? 'ACTIVE' : 'UPCOMING'}</span>${n.rel ? '<span class="nt-tag rel">ON ROUTE</span>' : ''}</div>
+    <div class="nt-v">${fpEsc(notamValidity(n))}${n.sched ? ' · ' + fpEsc(n.sched) : ''}${notamLimits(n) ? ' · ' + fpEsc(notamLimits(n)) : ''}${n.r != null && n.r < 999 ? ` · radius ${n.r} NM` : ''}</div>
+    <div class="nt-t">${fpEsc(n.text || n.raw || '')}</div></div>`;
+}
+function notamRender(){
+  const st = fp$('ntStatus'), list = fp$('ntList'); if(!st || !list) return;
+  const sets = notamSets(), now = Date.now();
+  if(!sets){
+    st.className = 'fp-status ' + (fpNotam.err ? 'err' : ''); list.innerHTML = '';
+    st.innerHTML = fpNotam.err ? `NOTAMs not loaded: ${fpEsc(fpNotam.err)}. Check NOTAMs on <a href="https://aim-india.aai.aero.in/" target="_blank" rel="noopener">AAI AIM</a> before flight.` : 'Loading NOTAMs…';
+    notamDrawMap(null); return;
+  }
+  const d = fpNotam.data, age = d.generated ? Math.round((now - Date.parse(d.generated)) / 60000) : null;
+  const ageTxt = age == null ? '' : (age < 90 ? `${age} min ago` : `${(age / 60).toFixed(1)} h ago`);
+  const stale = age != null && age > 26 * 60;   // the feed is refreshed once a day (05:17 IST) to stay inside the free ICAO allowance
+  // The fetcher records an ICAO refusal ("Invalid API Call", "Reach call limit") in the file and pauses the daily run
+  const refused = d.halted ? `<b>ICAO refused the last update</b> (${fpEsc(String(d.error || 'unknown reason').slice(0, 140))}, ${fmtNotamT(d.error_at)}). Daily updates are paused to save the free calls — fix, then press "Run workflow" in GitHub → Actions. Check NOTAMs on <a href="https://aim-india.aai.aero.in/" target="_blank" rel="noopener">AAI AIM</a>.<br>` : '';
+  st.className = 'fp-status ' + (d.halted ? 'err' : (stale ? 'warn' : 'ok'));
+  st.innerHTML = refused + (d.generated ? `${d.notams.length} NOTAMs for ${fpEsc((d.locations || []).join(' '))} · fetched ${fmtNotamT(d.generated)} (${ageTxt})${stale && !d.halted ? ' — <b>old: run "Update NOTAMs" in GitHub → Actions</b>' : ''}.` : 'No NOTAMs have been fetched yet.') +
+    (!d.generated ? '' : sets.ctx.hasRoute ? ` <b>${sets.rel.length}</b> affect the route, alternates or flight window.` : ' Lay a route to see the ones that affect it.');
+  const shown = fpNotam.filter === 'route' && sets.ctx.hasRoute ? sets.rel : sets.all;
+  list.innerHTML = shown.length ? shown.slice(0, 120).map(n => notamCard(n, now)).join('')
+    : `<div class="nt-empty">${fpNotam.filter === 'route' && sets.ctx.hasRoute ? 'No NOTAMs in the feed affect this route in the flight window.' : 'No current NOTAMs in the feed.'} The feed covers ${fpEsc((d.locations || []).join(', '))} — small strips without a NOTAM office may not appear; check AAI AIM.</div>`;
+  notamDrawMap(sets);
+}
+function notamFilterChanged(){ fpNotam.filter = fp$('ntFilter').value; notamRender(); }
+function notamMapToggled(){ fpNotam.showMap = fp$('ntMap').checked; notamRender(); }
+function notamDrawMap(sets){
+  if(!MAP) return;
+  if(!fpNotam.layer) fpNotam.layer = L.layerGroup().addTo(MAP);
+  fpNotam.layer.clearLayers();
+  if(!fpNotam.showMap || !sets) return;
+  const src = fpNotam.filter === 'route' && sets.ctx.hasRoute ? sets.rel : sets.all;
+  src.filter(n => n.lat != null && n.r != null && n.r < 999).forEach(n => {
+    L.circle([n.lat, n.lon], { radius: Math.max(n.r, 0.3) * 1852, color: n.rel ? '#ff5252' : '#ff9f43', weight:1.4, dashArray:'5,5', fillOpacity:.07, interactive:true })
+      .bindTooltip(`<b>${fpEsc(n.id)}</b> ${fpEsc(n.loc)} · ${fpEsc(notamValidity(n))}<br>${fpEsc((n.text || '').slice(0, 160))}`, { sticky:true }).addTo(fpNotam.layer);
+  });
+}
+function notamPlogNote(){
+  if(!fpNotam.data) return `NOTAMs: ${fpNotam.err ? 'feed not loaded' : 'loading'} — check AAI AIM before flight.`;
+  const s = notamSets(); if(!s) return '';
+  if(!fpNotam.data.generated) return `NOTAMs: feed not available${fpNotam.data.halted ? ' (ICAO refused the update)' : ''} — check AAI AIM before flight.`;
+  return `NOTAMs: <b>${s.rel.length}</b> in the feed affect the route, alternates or flight window (feed fetched ${fmtNotamT(fpNotam.data.generated)}${fpNotam.data.halted ? ', <b>last update refused by ICAO</b>' : ''}) — listed in the NOTAMs panel and the briefing pack.`;
+}
+
+/* ══════════ PLANNED vs FLOWN ══════════ */
+let dbTrack = { pts:[], src:null, name:'', at:0 };
+let dbRes = null, dbLayer = null;
+const DB_LIVE_KEY = 'dbLive_v1';
+let dbLive = { on:false, timer:null, src:'relay', relay:'', dev:'', key:'', err:null, lastPoll:0 };
+try { const s = JSON.parse(localStorage.getItem(DB_LIVE_KEY) || 'null'); if(s){ dbLive.src = s.src === 'adsb' ? 'adsb' : 'relay'; dbLive.relay = s.relay || ''; dbLive.dev = s.dev || ''; dbLive.key = s.key || ''; } } catch(e){}
+
+// ── track file parsing ──
+function dbParseTime(v, offMin){
+  if(v == null || v === '') return null;
+  const s = String(v).trim();
+  if(/^-?\d+(\.\d+)?$/.test(s)){ const n = +s; return n > 1e12 ? n : (n > 1e9 ? n * 1000 : null); }
+  if(/[zZ]$|[+-]\d{2}:?\d{2}$/.test(s)){ const t = Date.parse(s.replace(' ', 'T')); return isNaN(t) ? null : t; }
+  const m = s.match(/^(\d{4})[-\/](\d{2})[-\/](\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2})(\.\d+)?)?$/);
+  if(m) return Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0), m[7] ? Math.round(parseFloat(m[7]) * 1000) : 0) - (offMin || 0) * 60000;
+  const t = Date.parse(s); return isNaN(t) ? null : t;
+}
+function dbParseGPX(s){
+  const d = fpXml(s);
+  let nodes = fpTags(d, 'trkpt'); if(nodes.length < 2) nodes = fpTags(d, 'rtept').concat(fpTags(d, 'wpt')).filter(n => fpTagText(n, 'time'));
+  return nodes.map(n => { const e = fpTagText(n, 'ele'); return { t: dbParseTime(fpTagText(n, 'time')), lat:+n.getAttribute('lat'), lon:+n.getAttribute('lon'), alt: e !== '' ? +e * 3.28084 : null }; });
+}
+function dbParseKML(s){
+  const d = fpXml(s), out = [];
+  fpTags(d, 'Track').forEach(tr => {
+    const w = fpTags(tr, 'when').map(e => e.textContent.trim()), c = fpTags(tr, 'coord').map(e => e.textContent.trim().split(/\s+/));
+    for(let i = 0; i < Math.min(w.length, c.length); i++) out.push({ t: dbParseTime(w[i]), lat:+c[i][1], lon:+c[i][0], alt: c[i][2] != null ? +c[i][2] * 3.28084 : null });
+  });
+  if(out.length) return out;
+  const ls = fpTags(d, 'LineString')[0];
+  if(ls) fpTagText(ls, 'coordinates').split(/\s+/).filter(Boolean).forEach(c => { const v = c.split(','); out.push({ t:null, lat:+v[1], lon:+v[0], alt: v[2] != null ? +v[2] * 3.28084 : null }); });
+  return out;
+}
+function dbParseCSV(s){
+  const lines = s.split(/\r?\n/).filter(l => l.trim() && !/^\s*#/.test(l));
+  if(lines.length < 2) return [];
+  const delim = [',', ';', '\t'].map(c => [c, lines[0].split(c).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const norm = h => h.trim().replace(/^"|"$/g, '').toLowerCase();
+  const head = lines[0].split(delim).map(norm), key = h => h.replace(/\s*\(.*?\)\s*/g, '').replace(/[^a-z]/g, '');
+  const find = names => head.findIndex(h => names.includes(key(h)));
+  const iLat = find(['lat', 'latitude']), iLon = find(['lon', 'lng', 'long', 'longitude']);
+  if(iLat < 0 || iLon < 0) throw new Error('no latitude/longitude columns found');
+  const iTime = find(['time', 'timestamp', 'datetime', 'utc', 'utctime', 'gpstime', 'fixtime', 'timeutc', 'date_time']);
+  const iDate = find(['date', 'utcdate']), iLDate = find(['lcldate']), iLTime = find(['lcltime']), iOff = find(['utcofst']);
+  let iAlt = find(['altmsl', 'altb', 'altgps', 'altft', 'altitudeft', 'gpsalt']), altFt = iAlt >= 0;
+  if(iAlt < 0){ iAlt = find(['alt', 'altitude', 'ele', 'elevation', 'altm', 'altitudem']); altFt = iAlt >= 0 && /ft|feet/.test(head[iAlt]); }
+  const cell = (r, i) => i >= 0 && r[i] != null ? r[i].trim().replace(/^"|"$/g, '') : '';
+  return lines.slice(1).map(l => {
+    const r = l.split(delim);
+    let t = null;
+    if(iLDate >= 0 && iLTime >= 0){ const off = cell(r, iOff).match(/([+-])(\d{1,2}):?(\d{2})/); const om = off ? (off[1] === '-' ? -1 : 1) * (+off[2] * 60 + +off[3]) : 0; t = dbParseTime(`${cell(r, iLDate)} ${cell(r, iLTime)}`, om); }
+    else if(iTime >= 0){ const tv = cell(r, iTime); t = iDate >= 0 && !/\d{4}-\d{2}-\d{2}/.test(tv) ? dbParseTime(`${cell(r, iDate)} ${tv}`) : dbParseTime(tv); }
+    const a = cell(r, iAlt);
+    return { t, lat:parseFloat(cell(r, iLat)), lon:parseFloat(cell(r, iLon)), alt: a !== '' && isFinite(+a) ? +a * (altFt ? 1 : 3.28084) : null };
+  });
+}
+function dbParseTrack(text){
+  const s = String(text || '').trim();
+  let pts = /<gpx[\s>]/i.test(s) ? dbParseGPX(s) : /<kml[\s>]/i.test(s) ? dbParseKML(s) : dbParseCSV(s);
+  pts = pts.filter(p => isFinite(p.lat) && isFinite(p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180 && !(p.lat === 0 && p.lon === 0));
+  if(pts.length && pts.every(p => p.t != null)){
+    pts.sort((a, b) => a.t - b.t);
+    pts = pts.filter((p, i) => i === 0 || p.t > pts[i-1].t);
+  } else pts.forEach(p => p.t = null);
+  return pts;
+}
+function dbLoadTrackText(text, label){
+  let pts;
+  try { pts = dbParseTrack(text); } catch(e){ showToast('Could not read the track: ' + (e.message || e)); return false; }
+  if(pts.length < 2){ showToast('No track points found in ' + label); return false; }
+  if(dbLive.on) dbStopLive();
+  dbTrack = { pts, src:'file', name:label, at:Date.now() };
+  dbAfterTrackChange(true);
+  return true;
+}
+function dbLoadFile(inp){
+  const f = inp.files && inp.files[0]; inp.value = ''; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { if(dbLoadTrackText(String(rd.result), f.name)) showToast(`Loaded ${dbTrack.pts.length} track points from ${f.name}`); };
+  rd.readAsText(f);
+}
+
+// ── analysis ──
+function dbAnalyze(){
+  const T = dbTrack.pts, n = T.length;
+  if(!n){ dbRes = null; return null; }
+  const hasT = T.every(p => p.t != null);
+  const spd = new Array(n).fill(null);
+  if(hasT) for(let i = 1; i < n; i++){ const dt = (T[i].t - T[i-1].t) / 3600e3; if(dt > 0) spd[i] = distNM(T[i-1].lat, T[i-1].lon, T[i].lat, T[i].lon) / dt; }
+  const sm = i => { const v = [spd[i-1], spd[i], spd[i+1]].filter(x => x != null).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
+  let to = 0, ld = n - 1, tookOff = !hasT, landed = false;
+  if(hasT){
+    to = -1;
+    for(let i = 1; i < n - 2; i++) if(sm(i) > 40 && sm(i+1) > 40 && sm(i+2) > 40){ to = i - 1; break; }
+    if(to < 0 && n >= 2 && sm(n-1) > 40) to = Math.max(0, n - 2);          // live: just airborne
+    tookOff = to >= 0; if(!tookOff) to = 0;
+    for(let i = n - 1; i > to; i--) if(sm(i) != null && sm(i) > 40){ ld = i; break; }
+    landed = tookOff && ld <= n - 4 && [ld+1, ld+2, ld+3].every(j => sm(j) != null && sm(j) < 35);
+  }
+  const air = []; if(tookOff) for(let i = to; i <= ld; i++) air.push(i);
+  const res = { hasT, tookOff, landed, toIdx:to, ldIdx:ld, n, nAir:air.length, tTO: hasT && tookOff ? T[to].t : null, tLD: hasT && landed ? T[ld].t : null, legOf:[], xOf:[] };
+  let dist = 0, maxAlt = null;
+  for(let k = 1; k < air.length; k++){ const a = T[air[k-1]], b = T[air[k]]; dist += distNM(a.lat, a.lon, b.lat, b.lon); }
+  air.forEach(i => { if(T[i].alt != null) maxAlt = maxAlt == null ? T[i].alt : Math.max(maxAlt, T[i].alt); });
+  res.distFlown = dist; res.maxAlt = maxAlt;
+  if(hasT && tookOff){ const tEnd = landed ? T[ld].t : T[n-1].t; res.flightMin = (tEnd - T[to].t) / 60000; }
+
+  const W = measurePts.map((p, i) => ({ lat:p.lat, lng:p.lng, name:wpName(i) }));
+  res.W = W;
+  // live / last-fix state
+  const li = air.length ? air[air.length - 1] : n - 1;
+  res.cur = { i:li, t:T[li].t, lat:T[li].lat, lon:T[li].lon, alt:T[li].alt, airborne:tookOff && !landed };
+  if(hasT){ let k2 = li; while(k2 > 0 && T[li].t - T[k2-1].t <= 60000) k2--;
+    if(k2 < li){ let dd = 0; for(let q = k2 + 1; q <= li; q++) dd += distNM(T[q-1].lat, T[q-1].lon, T[q].lat, T[q].lon);
+      const dtH = (T[li].t - T[k2].t) / 3600e3; res.cur.gs = dtH > 0 ? dd / dtH : null; res.cur.trk = bearingTo(T[k2].lat, T[k2].lon, T[li].lat, T[li].lon); } }
+  if(W.length < 2){ res.noRoute = true; dbRes = res; return res; }
+
+  let plan = null; try { const inp = fpReadInputs(); plan = { inp, P: fpComputePlan(inp) }; } catch(e){}
+  res.plan = plan;
+  const lat0 = W.reduce((s, p) => s + p.lat, 0) / W.length, lon0 = W.reduce((s, p) => s + p.lng, 0) / W.length, pr = fpLocalProj(lat0, lon0);
+  const WP = W.map(p => pr.f(p.lat, p.lng)), nL = W.length - 1, PP = T.map(p => pr.f(p.lat, p.lon));
+  const legOf = new Array(n).fill(-1), sOf = new Array(n).fill(null), xOf = new Array(n).fill(null);
+  // Monotonic leg assignment: advance to the next leg when the current one is complete,
+  // or when past halfway and the direction of motion matches the next leg better (works for out-and-back legs too).
+  let j = 0;
+  air.forEach((i, k) => {
+    const p = PP[i], q = k >= 2 ? PP[air[k-2]] : (k >= 1 ? PP[air[k-1]] : null);
+    const mv = q ? { x:p.x - q.x, y:p.y - q.y } : null, mvL = mv ? Math.hypot(mv.x, mv.y) : 0;
+    let a = fpSegInfo(p, WP[j], WP[j+1]);
+    while(j < nL - 1){
+      const b = fpSegInfo(p, WP[j+1], WP[j+2]);
+      const dirBetter = mvL > 0.05 && ((mv.x * b.ux + mv.y * b.uy) > (mv.x * a.ux + mv.y * a.uy) + 0.05 * mvL);
+      if(a.s >= 1.02 || (a.s > 0.5 && b.s >= -0.02 && b.s <= 1 && dirBetter && Math.abs(b.xte) < Math.abs(a.xte) + 1.5)){ j++; a = b; } else break;
+    }
+    legOf[i] = j; sOf[i] = a.s; xOf[i] = a.xte;
+  });
+  res.legOf = legOf; res.xOf = xOf;
+  const maxLeg = air.length ? Math.max(...air.map(i => legOf[i])) : -1;
+  const pass = new Array(W.length).fill(null);
+  if(air.length){ const i0 = air[0]; pass[0] = { i:i0, t: hasT ? T[i0].t : null, miss: distNM(T[i0].lat, T[i0].lon, W[0].lat, W[0].lng) }; }
+  for(let k = 1; k < W.length; k++){
+    let best = null;
+    air.forEach(i => { const L0 = legOf[i], s = sOf[i];
+      if((L0 === k - 1 && s >= 0.3) || (L0 === k && s <= 0.5)){ const d = distNM(T[i].lat, T[i].lon, W[k].lat, W[k].lng); if(!best || d < best.miss) best = { i, t: hasT ? T[i].t : null, miss:d }; } });
+    if(k < nL){ if(maxLeg >= k && best) pass[k] = best; }
+    else if(best && (landed || !dbLive.on || best.miss <= 1.0)) pass[k] = best;
+  }
+  res.pass = pass;
+  // per-leg comparison; planned ETA re-based on the actual take-off time
+  let cumPlan = 0; res.legs = [];
+  for(let jj = 0; jj < nL; jj++){
+    const pl = plan && plan.P.legs[jj];
+    if(pl && pl.flyable) cumPlan += pl.ete;
+    const ptsJ = air.filter(i => legOf[i] === jj);
+    let mx = 0, sum = 0, altS = 0, altN = 0;
+    ptsJ.forEach(i => { const x = xOf[i]; if(Math.abs(x) > Math.abs(mx)) mx = x; sum += Math.abs(x); if(T[i].alt != null){ altS += T[i].alt; altN++; } });
+    const A = pass[jj], B = pass[jj+1];
+    const L1 = { j:jj, from:W[jj].name, to:W[jj+1].name, pl, n:ptsJ.length, maxX: ptsJ.length ? mx : null, meanX: ptsJ.length ? sum / ptsJ.length : null,
+                 alt: altN ? altS / altN : null, miss: B ? B.miss : null, status: B ? 'done' : (ptsJ.length ? 'flying' : 'not flown'),
+                 etaRb: (res.tTO != null && pl && pl.flyable) ? res.tTO + cumPlan * 60000 : null };
+    if(A && B && hasT && B.t > A.t){
+      L1.ate = (B.t - A.t) / 60000; L1.ata = B.t;
+      L1.gs = (pl ? pl.d : distNM(W[jj].lat, W[jj].lng, W[jj+1].lat, W[jj+1].lng)) / (L1.ate / 60);
+      L1.tmg = bearingTo(T[A.i].lat, T[A.i].lon, T[B.i].lat, T[B.i].lon);
+      if(pl && pl.flyable && L1.ate > 2){
+        const r = Math.PI / 180, th = (pl.mh + pl.variation + 360) % 360, tas = plan.inp.tas;
+        const Wx = L1.gs * Math.sin(L1.tmg * r) - tas * Math.sin(th * r), Wy = L1.gs * Math.cos(L1.tmg * r) - tas * Math.cos(th * r);
+        L1.iwSpd = Math.hypot(Wx, Wy); L1.iwDir = (Math.atan2(-Wx, -Wy) / r + 360) % 360;
+      }
+    }
+    res.legs.push(L1);
+  }
+  const done = res.legs.filter(l => l.ate != null);
+  res.ateSum = done.reduce((s, l) => s + l.ate, 0);
+  res.eteSum = done.reduce((s, l) => s + (l.pl && l.pl.flyable ? l.pl.ete : 0), 0);
+  let within = 0, tot = 0, maxAbs = 0, maxSigned = null;
+  air.forEach(i => { if(xOf[i] == null) return; tot++; if(Math.abs(xOf[i]) <= 1) within++; if(Math.abs(xOf[i]) >= maxAbs){ maxAbs = Math.abs(xOf[i]); maxSigned = xOf[i]; } });
+  res.within1 = tot ? within / tot : null; res.maxX = maxSigned;
+  res.wpReached = pass.slice(1).filter(Boolean).length; res.wpGood = pass.slice(1).filter(p => p && p.miss <= 1).length; res.wpTotal = nL;
+  if(plan && res.flightMin != null) res.fuelEst = plan.inp.taxi + res.flightMin / 60 * plan.inp.ff;
+  if(tookOff && !landed && legOf[li] >= 0){
+    const nx = W[legOf[li] + 1]; res.cur.leg = legOf[li]; res.cur.xte = xOf[li]; res.cur.next = nx.name;
+    res.cur.distNext = distNM(T[li].lat, T[li].lon, nx.lat, nx.lng);
+    if(res.cur.gs > 20){ res.cur.etaNext = T[li].t + res.cur.distNext / res.cur.gs * 3600e3;
+      let rem = res.cur.distNext; for(let q = legOf[li] + 1; q < nL; q++) rem += distNM(W[q].lat, W[q].lng, W[q+1].lat, W[q+1].lng);
+      res.cur.etaDest = T[li].t + rem / res.cur.gs * 3600e3; }
+  }
+  dbRes = res; return res;
+}
+
+// ── drawing ──
+const DB_COL = { good:'#2ecc71', mid:'#f1c40f', bad:'#e74c3c', off:'#9aa4ae' };
+function dbColour(i){ const r = dbRes; if(!r || r.noRoute || !r.xOf || r.xOf[i] == null || r.legOf[i] < 0) return DB_COL.off; const x = Math.abs(r.xOf[i]); return x <= 0.5 ? DB_COL.good : x <= 1.5 ? DB_COL.mid : DB_COL.bad; }
+function dbSegments(){
+  const T = dbTrack.pts, out = []; let cur = null, seg = [];
+  for(let i = 0; i < T.length; i++){ const c = dbColour(i);
+    if(c !== cur){ if(seg.length > 1) out.push({ c:cur, ll:seg }); seg = seg.length ? [seg[seg.length - 1]] : []; cur = c; }
+    seg.push([+T[i].lat.toFixed(5), +T[i].lon.toFixed(5)]); }
+  if(seg.length > 1) out.push({ c:cur, ll:seg });
+  return out;
+}
+function dbPassList(){
+  const r = dbRes; if(!r || !r.pass) return [];
+  return r.pass.map((p, k) => p ? { lat:dbTrack.pts[p.i].lat, lng:dbTrack.pts[p.i].lon, ok:p.miss <= 1,
+    lbl:`${r.W[k].name}${p.t != null ? ' ' + fmtIST(p.t) : ''} · ${p.miss.toFixed(1)} NM` } : null).filter(Boolean);
+}
+function dbDraw(){
+  if(!MAP) return;
+  if(!dbLayer) dbLayer = L.layerGroup().addTo(MAP);
+  dbLayer.clearLayers();
+  if(!dbTrack.pts.length) return;
+  dbSegments().forEach(s => L.polyline(s.ll, { color:s.c, weight:3.4, opacity:.95, interactive:false }).addTo(dbLayer));
+  dbPassList().forEach(p => L.circleMarker([p.lat, p.lng], { radius:5, color:'#fff', weight:2, fillColor: p.ok ? DB_COL.good : DB_COL.mid, fillOpacity:1 })
+    .bindTooltip(`Passed ${fpEsc(p.lbl)}`, { direction:'top' }).addTo(dbLayer));
+  const r = dbRes;
+  if(r && r.cur && (dbLive.on || !r.landed)){
+    const rot = r.cur.trk != null ? r.cur.trk : 0;
+    L.marker([r.cur.lat, r.cur.lon], { zIndexOffset:2000, keyboard:false, icon: L.divIcon({ className:'', iconSize:[30,30], iconAnchor:[15,15],
+      html:`<div class="db-plane" style="transform:rotate(${rot.toFixed(0)}deg)"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2 L13.4 9 L21 13 L21 14.6 L13.4 12.6 L13 18.4 L15.6 20.4 L15.6 21.6 L12 20.6 L8.4 21.6 L8.4 20.4 L11 18.4 L10.6 12.6 L3 14.6 L3 13 L10.6 9 Z" fill="#00c8f0" stroke="#04121c" stroke-width=".9"/></svg></div>` }) })
+      .bindTooltip(dbLiveLine() || 'Last position', { direction:'top', offset:[0,-12] }).addTo(dbLayer);
+  }
+}
+function dbFitTrack(){ if(MAP && dbTrack.pts.length) MAP.fitBounds(L.latLngBounds(dbTrack.pts.map(p => [p.lat, p.lon])).pad(0.15)); }
+function dbClearTrack(){ if(dbLive.on) dbStopLive(); dbTrack = { pts:[], src:null, name:'', at:0 }; dbRes = null; dbDraw(); dbStatus(); dbCloseOverlay(); }
+
+// ── panel status, live line ──
+const fmtX = x => x == null ? '—' : `${Math.abs(x).toFixed(1)} ${Math.abs(x) < 0.05 ? '' : (x > 0 ? 'R' : 'L')}`.trim();
+function dbLiveLine(){
+  const r = dbRes; if(!r || !r.cur) return '';
+  const c = r.cur, age = c.t ? Math.round((Date.now() - c.t) / 1000) : null, parts = [];
+  if(age != null) parts.push(age < 120 ? `fix ${age} s ago` : `fix ${Math.round(age / 60)} min ago`);
+  if(c.gs != null) parts.push(`GS ${c.gs.toFixed(0)} kt`);
+  if(c.alt != null) parts.push(`${Math.round(c.alt).toLocaleString('en-US')} ft`);
+  if(c.leg != null){ parts.push(`leg ${c.leg + 1}`); parts.push(`XTE ${fmtX(c.xte)} NM`); if(c.etaNext) parts.push(`ETA ${fpEsc(c.next)} ${fmtIST(c.etaNext)}`); }
+  if(!c.airborne) parts.push(r.landed ? 'landed' : 'on ground');
+  return parts.join(' · ');
+}
+function dbStatus(){
+  const el = fp$('dbStatus'); if(!el) return;
+  const r = dbRes;
+  if(!dbTrack.pts.length){ el.className = 'fp-status'; el.innerHTML = 'No flown track yet. Load a GPX / KML / CSV file after the flight, or start live tracking.'; return; }
+  const parts = [`<b>${fpEsc(dbTrack.name)}</b> · ${dbTrack.pts.length} points`];
+  if(r){ if(r.tTO) parts.push(`take-off ${fmtIST(r.tTO)}`); if(r.tLD) parts.push(`landed ${fmtIST(r.tLD)}`);
+    if(r.flightMin != null) parts.push(fmtMin(r.flightMin)); if(!r.hasT) parts.push('<span class="man">no timestamps — times can\'t be compared</span>');
+    if(r.noRoute) parts.push('<b>lay or import the planned route to compare</b>'); else if(r.wpTotal) parts.push(`${r.wpReached}/${r.wpTotal} waypoints reached`); }
+  el.className = 'fp-status ok'; el.innerHTML = parts.join(' · ');
+}
+function dbLiveUI(){
+  const btn = fp$('dbLiveBtn'), st = fp$('dbLiveStatus'), src = fp$('dbLiveSrc');
+  if(src && document.activeElement !== src) src.value = dbLive.src;
+  const relRow = fp$('dbRelayRow'), devLbl = fp$('dbDevLbl');
+  if(devLbl) devLbl.firstChild.textContent = dbLive.src === 'adsb' ? 'ICAO hex (24-bit address)' : 'Aircraft / device ID';
+  if(fp$('dbDevice')) fp$('dbDevice').placeholder = dbLive.src === 'adsb' ? 'e.g. 800ABC' : 'e.g. VT-ABC';
+  if(relRow) relRow.querySelector('span').textContent = dbLive.src === 'adsb' ? 'Relay URL (optional fallback)' : 'Relay URL';
+  if(btn){ btn.classList.toggle('on', dbLive.on); btn.innerHTML = dbLive.on ? '<i class="fa-solid fa-stop"></i> Stop live tracking' : '<i class="fa-solid fa-satellite-dish"></i> Start live tracking'; }
+  if(!st) return;
+  if(!dbLive.on){ st.style.display = 'none'; return; }
+  st.style.display = 'block';
+  const r = dbRes, age = r && r.cur && r.cur.t ? (Date.now() - r.cur.t) / 1000 : null;
+  if(dbLive.err && !dbTrack.pts.length){ st.className = 'fp-status err'; st.innerHTML = `LIVE · ${fpEsc(dbLive.dev)} — no data: ${fpEsc(dbLive.err)}`; return; }
+  if(!dbTrack.pts.length){ st.className = 'fp-status'; st.innerHTML = `LIVE · ${fpEsc(dbLive.dev)} — waiting for the first position…`; return; }
+  const stale = age != null && age > 90;
+  st.className = 'fp-status ' + (stale ? 'warn' : 'ok');
+  st.innerHTML = `<span class="db-dot${stale ? ' stale' : ''}"></span>LIVE · <b>${fpEsc(dbLive.dev)}</b> · ${dbLiveLine()}` +
+    (stale ? '<br>No new position for a while — probably out of mobile coverage; the tracker app keeps buffering and catches up.' : '') + (dbLive.err ? `<br>Last poll failed: ${fpEsc(dbLive.err)}` : '');
+}
+function dbSaveLive(){ try { localStorage.setItem(DB_LIVE_KEY, JSON.stringify({ src:dbLive.src, relay:dbLive.relay, dev:dbLive.dev, key:dbLive.key })); } catch(e){} }
+function dbLiveSrcChanged(){ dbLive.src = fp$('dbLiveSrc').value; dbSaveLive(); dbLiveUI(); }
+function dbToggleLive(){
+  if(dbLive.on){ dbStopLive(); return; }
+  dbLive.src = fp$('dbLiveSrc').value; dbLive.relay = (fp$('dbRelay').value || '').trim().replace(/\/+$/, '');
+  dbLive.dev = (fp$('dbDevice').value || '').trim(); dbLive.key = (fp$('dbReadKey').value || '').trim(); dbSaveLive();
+  if(dbLive.src === 'relay' && !/^https?:\/\//i.test(dbLive.relay)){ showToast('Enter your relay URL first (see the setup notes)'); return; }
+  if(!dbLive.dev){ showToast(dbLive.src === 'adsb' ? 'Enter the aircraft ICAO hex, e.g. 800ABC' : 'Enter the aircraft / device ID set in the tracker app'); return; }
+  if(dbLive.src === 'adsb' && !/^[0-9a-f]{6}$/i.test(dbLive.dev)){ showToast('An ICAO hex is 6 characters, e.g. 800ABC'); return; }
+  const tag = dbLive.src + ':' + dbLive.dev.toUpperCase();
+  if(dbTrack.src !== tag) dbTrack = { pts:[], src:tag, name:`LIVE ${dbLive.dev.toUpperCase()}`, at:Date.now() };
+  dbLive.on = true; dbLive.err = null;
+  dbPoll(); dbLive.timer = setInterval(dbPoll, dbLive.src === 'adsb' ? 5000 : 10000);
+  dbLiveUI(); dbStatus();
+}
+function dbStopLive(){ dbLive.on = false; clearInterval(dbLive.timer); dbLive.timer = null; dbLiveUI(); dbDraw(); }
+async function dbFetchJSON(url){
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+  try { const r = await fetch(url, { cache:'no-store', signal:c.signal }); if(!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  catch(e){ throw new Error(e.name === 'AbortError' ? 'timed out' : (e.message || 'network error')); }
+  finally { clearTimeout(t); }
+}
+async function dbPoll(){
+  if(!dbLive.on) return;
+  try {
+    let pts = [];
+    if(dbLive.src === 'relay'){
+      // Re-read a 15-min overlap: tracker apps upload buffered fixes late (after a coverage gap), possibly after newer ones
+      const since = dbTrack.pts.length ? dbTrack.pts[dbTrack.pts.length - 1].t - 15 * 60000 : Date.now() - 6 * 3600e3;
+      const j = await dbFetchJSON(`${dbLive.relay}/track?id=${encodeURIComponent(dbLive.dev)}&since=${since}` + (dbLive.key ? `&key=${encodeURIComponent(dbLive.key)}` : ''));
+      pts = (j.points || []).map(p => ({ t:+p.t, lat:+p.lat, lon:+p.lon, alt: p.alt_ft != null ? +p.alt_ft : null }));
+    } else {
+      const hex = dbLive.dev.toLowerCase(), urls = [`https://api.adsb.lol/v2/hex/${hex}`];
+      if(/^https?:\/\//i.test(dbLive.relay)) urls.push(`${dbLive.relay}/adsb?hex=${hex}`);
+      let j = null, lastErr = null;
+      for(const u of urls){ try { j = await dbFetchJSON(u); break; } catch(e){ lastErr = e; } }
+      if(!j) throw lastErr || new Error('ADS-B source unreachable');
+      const now = j.now ? +j.now : Date.now();
+      (j.ac || j.aircraft || []).forEach(a => { if(a.lat == null || a.lon == null) return;
+        const alt = typeof a.alt_baro === 'number' ? a.alt_baro : (a.alt_geom != null ? +a.alt_geom : null);
+        pts.push({ t: Math.round(now - (a.seen_pos != null ? a.seen_pos * 1000 : 0)), lat:+a.lat, lon:+a.lon, alt }); });
+    }
+    const have = new Set(dbTrack.pts.map(p => p.t)), add = pts.filter(p => isFinite(p.lat) && isFinite(p.lon) && isFinite(p.t) && !have.has(p.t));
+    if(add.length){ add.forEach(p => dbTrack.pts.push(p)); dbTrack.pts.sort((a, b) => a.t - b.t); }
+    dbLive.err = null; dbLive.lastPoll = Date.now();
+  } catch(e){ dbLive.err = e.message || 'network error'; }
+  dbAfterTrackChange(false);
+}
+function dbAfterTrackChange(fit){
+  dbAnalyze(); dbDraw(); dbStatus(); dbLiveUI();
+  if(dbIsOpen()) dbRender();
+  if(fit) dbFitTrack();
+}
+function dbOnRouteChange(){ if(dbTrack.pts.length){ dbAnalyze(); dbDraw(); dbStatus(); if(dbIsOpen()) dbRender(); } }
+
+// ── debrief overlay ──
+function dbIsOpen(){ const el = fp$('dbOverlay'); return !!(el && el.classList.contains('show')); }
+function dbCloseOverlay(){ const el = fp$('dbOverlay'); if(el) el.classList.remove('show'); }
+function dbOpen(){
+  if(!dbTrack.pts.length){ showToast('Load a flown track or start live tracking first'); return; }
+  closePLOG(); dbAnalyze(); dbRender(); fp$('dbOverlay').classList.add('show');
+}
+const fmtSignedMin = m => m == null ? '—' : `${m >= 0.5 ? '+' : (m <= -0.5 ? '−' : '±')}${fmtMin(Math.abs(m))}`;
+function dbTable(r){
+  const head = `<thead><tr><th rowspan="2">#</th><th rowspan="2">Leg</th><th colspan="4" class="grp">Planned</th><th colspan="4" class="grp act">Flown</th>
+    <th rowspan="2">Δ time</th><th rowspan="2">Max XTE<br>NM</th><th rowspan="2">Mean XTE<br>NM</th><th rowspan="2">Miss at<br>WP NM</th><th rowspan="2">Implied W/V<br>°T/kt</th></tr>
+    <tr><th>TC</th><th>GS</th><th>ETE</th><th>ETA*</th><th>TMG</th><th>GS</th><th>ATE</th><th>ATA</th></tr></thead>`;
+  const cls = x => x == null ? '' : (Math.abs(x) <= 0.5 ? 'g' : Math.abs(x) <= 1.5 ? 'm' : 'b');
+  const rows = r.legs.map(l => { const pl = l.pl, ok = pl && pl.flyable, dt = l.ate != null && ok ? l.ate - pl.ete : null;
+    return `<tr class="${l.status === 'done' ? '' : 'db-pend'}"><td>${l.j + 1}</td><td>${fpEsc(l.from)} → ${fpEsc(l.to)}${l.status !== 'done' ? ` <span class="db-st">${l.status}</span>` : ''}</td>
+      <td>${pl ? pad3(pl.tc) : '—'}</td><td>${ok ? pl.gs.toFixed(0) : '—'}</td><td>${ok ? fmtMin(pl.ete) : '—'}</td><td>${l.etaRb ? fmtIST(l.etaRb) : '—'}</td>
+      <td>${l.tmg != null ? pad3(l.tmg) : '—'}</td><td>${l.gs != null ? l.gs.toFixed(0) : '—'}</td><td>${l.ate != null ? fmtMin(l.ate) : '—'}</td><td>${l.ata ? fmtIST(l.ata) : '—'}</td>
+      <td class="${dt == null ? '' : (Math.abs(dt) <= 2 ? 'g' : Math.abs(dt) <= 5 ? 'm' : 'b')}">${fmtSignedMin(dt)}</td>
+      <td class="${cls(l.maxX)}">${fmtX(l.maxX)}</td><td class="${cls(l.meanX)}">${l.meanX != null ? l.meanX.toFixed(2) : '—'}</td>
+      <td class="${l.miss == null ? '' : (l.miss <= 1 ? 'g' : l.miss <= 2 ? 'm' : 'b')}">${l.miss != null ? l.miss.toFixed(1) : '—'}</td>
+      <td>${l.iwDir != null ? `${pad3(l.iwDir)}/${Math.round(l.iwSpd)}` : '—'}${pl && l.iwDir != null ? `<div class="db-fc">plan ${pad3(pl.wd)}/${Math.round(pl.ws)}</div>` : ''}</td></tr>`; }).join('');
+  return `<table class="plog-table db-table">${head}<tbody>${rows}</tbody></table>`;
+}
+function dbCards(r){
+  const card = (l, v, cls) => `<div class="plog-card ${cls || ''}"><div class="pc-l">${l}</div><div class="pc-v">${v}</div></div>`;
+  const pl = r.plan && r.plan.P;
+  const dT = r.ateSum && r.eteSum ? r.ateSum - r.eteSum : null;
+  return `<div class="plog-sum">
+    ${card('Take-off (IST)', r.tTO ? fmtIST(r.tTO) : '—')}
+    ${card('Landing (IST)', r.tLD ? fmtIST(r.tLD) : (r.tookOff ? 'airborne' : '—'))}
+    ${card('Flight time', r.flightMin != null ? fmtMin(r.flightMin) : '—')}
+    ${card('Legs: actual vs plan', dT != null ? fmtSignedMin(dT) : '—', dT == null ? '' : (Math.abs(dT) <= 3 ? 'ok' : 'bad'))}
+    ${card('Max off track', r.maxX != null ? fmtX(r.maxX) + ' NM' : '—', r.maxX == null ? '' : (Math.abs(r.maxX) <= 1 ? 'ok' : 'bad'))}
+    ${card('Time within 1 NM', r.within1 != null ? Math.round(r.within1 * 100) + ' %' : '—', r.within1 == null ? '' : (r.within1 >= 0.9 ? 'ok' : 'bad'))}
+    ${card('WPs within 1 NM', r.wpTotal ? `${r.wpGood} / ${r.wpTotal}` : '—', r.wpTotal ? (r.wpGood === r.wpTotal ? 'ok' : 'bad') : '')}
+    ${card('Distance flown', r.distFlown.toFixed(1) + ' NM' + (pl ? ` <small>plan ${pl.totDist.toFixed(1)}</small>` : ''))}
+    ${card('Fuel used (est.)', r.fuelEst != null ? r.fuelEst.toFixed(1) + ' L' + (pl && !pl.anyBad ? ` <small>plan ${pl.cumFuel.toFixed(1)}</small>` : '') : '—')}
+    ${card('Max altitude', r.maxAlt != null ? Math.round(r.maxAlt).toLocaleString('en-US') + ' ft' : '—')}
+  </div>`;
+}
+const DB_NOTE = `Track colour: <span style="color:${DB_COL.good}">■</span> within 0.5 NM of course · <span style="color:${DB_COL.mid}">■</span> 0.5–1.5 NM · <span style="color:${DB_COL.bad}">■</span> over 1.5 NM.
+  * Planned ETA re-based on the actual take-off time. TMG = track made good between waypoint passages. Implied W/V assumes the planned magnetic heading and TAS were flown — compare it with the planned (forecast) wind. Fuel used is estimated from flight time × fuel flow + taxi.`;
+function dbRender(){
+  const box = fp$('dbScroll'); if(!box) return;
+  const r = dbRes;
+  fp$('dbTitle').textContent = dbTrack.name || 'Flown track';
+  if(!r){ box.innerHTML = '<div class="nt-empty">No track.</div>'; return; }
+  const live = dbLive.on ? `<div class="db-live">${dbLiveLine()}</div>` : '';
+  if(r.noRoute){ box.innerHTML = live + `<div class="plog-warn">No planned route to compare with — lay or import the route in the VFR Flight Plan panel. Track summary below.</div>` + dbCards(r); return; }
+  fp$('dbSub').textContent = `${r.W.map(w => w.name).join(' – ')} · ${r.plan ? fpCurrent().name + ' · TAS ' + r.plan.inp.tas + ' kt' : ''}`;
+  box.innerHTML = live + dbCards(r) + dbTable(r) + `<div class="plog-note">${DB_NOTE}</div>` + (!r.hasT ? '<div class="plog-warn">This track has no timestamps, so only the geometry (off-track, waypoint miss distances) can be compared.</div>' : '');
+}
+
+// ── debrief pack (printable, with the live map) ──
+function dbOpenPack(){
+  if(!dbRes || dbRes.noRoute){ showToast('Load a track and lay the planned route first'); return; }
+  const r = dbRes, inp = r.plan ? r.plan.inp : fpReadInputs(), P = r.plan ? r.plan.P : fpComputePlan(inp), ac = fpCurrent();
+  const pts = r.W.map(w => ({ lat:w.lat, lng:w.lng, name:w.name })), now = Date.now();
+  const blank = '<span style="display:inline-block;min-width:170px;border-bottom:1px solid #333">&nbsp;</span>';
+  const top = `<h2>Flight</h2><div class="grid">
+    <div><b>Aircraft</b>${fpEsc(ac.name)} · TAS ${inp.tas} kt</div><div><b>Registration</b>${blank}</div>
+    <div><b>Route</b>${fpEsc(pts.map(p => p.name).join(' – '))}</div><div><b>PIC</b>${blank}</div>
+    <div><b>Track source</b>${fpEsc(dbTrack.name)}</div><div><b>Student</b>${blank}</div>
+    <div><b>Take-off / landing</b>${r.tTO ? fmtIST(r.tTO) : '—'} / ${r.tLD ? fmtIST(r.tLD) : '—'} IST</div><div><b>Exercise</b>${blank}</div>
+    <div><b>Flight time</b>${r.flightMin != null ? fmtMin(r.flightMin) : '—'} (plan ${P.anyBad ? '—' : fmtMin(P.cumMin)})</div><div><b>Instructor</b>${blank}</div></div>`;
+  const bottom = `<h2>Planned vs flown</h2>${dbCards(r)}${dbTable(r)}<div class="plog-note">${DB_NOTE}</div>
+    <h2>Instructor remarks</h2><div class="lines"><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="sign"><div>Student signature &amp; date</div><div>Instructor signature &amp; date</div></div>
+    <div class="foot">Advisory debrief aid. Flown track from ${fpEsc(dbTrack.name)}; positions are as recorded by the source device and may contain GPS error.</div>`;
+  const D = fpPackData(pts, P.legs, P.alts, { flown: dbSegments(), passes: dbPassList() });
+  const html = fpPackDoc({ title:`Debrief — ${pts.map(p => p.name).join(' – ')}`, h1:'Jharkhand Flying Institute — Flight Debrief',
+    sub:`Planned vs flown · generated ${new Date(now + IST_MS).toISOString().slice(0, 16).replace('T', ' ')} IST · ${fpEsc(ac.name)}`,
+    top, bottom, D, mapTitle:'Route — planned (magenta) and flown (coloured by distance off course)', fallback:fpRouteSvg(pts, P.legs),
+    mapCap:'Magenta = planned course · coloured line = flown track (green ≤ 0.5 NM, yellow ≤ 1.5 NM, red > 1.5 NM off course) · dots = waypoint passages.' });
+  fpOpenBlob(html, 'Allow pop-ups to open the debrief pack');
 }
 
 (function initFlightPlan(){
   const dEl = document.getElementById('fpDate');
   if(dEl && !dEl.value) dEl.value = new Date(Date.now() + IST_MS).toISOString().slice(0,10);
   fpRenderAircraftSelect(); fpRenderSaved(); fpUpdateRouteStat(); fpRenderRouteList(); fpSetWindStatus();
+  fpAltInitUI(); fpAltRefresh();
+  if(fp$('dbRelay')){ fp$('dbRelay').value = dbLive.relay; fp$('dbDevice').value = dbLive.dev; fp$('dbReadKey').value = dbLive.key; }
+  dbLiveUI(); dbStatus();
+  notamLoad(); setInterval(notamLoad, 30 * 60 * 1000);
+  setInterval(() => { if(dbLive.on) dbLiveUI(); }, 5000);   // keeps the "fix N s ago" readout honest between polls
 })();
 
 /* ═══════════════════════════════════════
