@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-19T03:35:36.959067+00:00",
+  "generated_at_utc": "2026-12-19T03:40:47.429335+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": -456,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-19T03:35:36.959038+00:00"
+        "updated_utc": "2026-12-19T03:40:47.429315+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 86,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-19T03:35:36.959007+00:00"
+        "updated_utc": "2026-12-19T03:40:47.429264+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 280,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-19T03:35:36.959051+00:00"
+        "updated_utc": "2026-12-19T03:40:47.429326+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 190300Z 00000KT 0250 R25/0500 R07/0600 FG VV/// 10/10 Q1022 BECMG 350 FG",
-        "obs_time": "2026-12-19T03:00:00.000Z",
+        "raw_metar": "METAR VEPT 190330Z 12002KT 0300 R25/0750 R07/0900 FG VV/// 11/10 Q1023 NOSIG",
+        "obs_time": "2026-12-19T03:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 10,
+        "temp_c": 11,
         "dewpoint_c": 10,
-        "qnh_hpa": 1022.0,
-        "wind_dir": 0,
-        "wind_speed_kt": 0,
+        "qnh_hpa": 1023.0,
+        "wind_dir": 120,
+        "wind_speed_kt": 2,
         "wind_gust_kt": null,
-        "visibility_sm": 0.16,
+        "visibility_sm": 0.19,
         "ceiling_ft": null,
-        "density_altitude_ft": -859,
+        "density_altitude_ft": -776,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-19T03:35:36.959060+00:00"
+        "updated_utc": "2026-12-19T03:40:47.429301+00:00"
       }
     }
   ]
