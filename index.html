@@ -507,6 +507,10 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
 .tp-btns{display:flex;gap:5px}
 .tp-btn{flex:1;padding:6px 4px;background:rgba(0,0,0,.2);border:1px solid rgba(201,122,255,.3);border-radius:4px;color:var(--text-mid);cursor:pointer;font-family:var(--fn);font-size:10px;font-weight:600;transition:all .18s;display:flex;align-items:center;justify-content:center;gap:4px}
 .tp-btn:hover,.tp-btn.active{border-color:var(--accent4);color:var(--accent4);background:rgba(201,122,255,.12)}
+.tp-sel{flex:1;min-width:0;background:var(--bg-input);border:1px solid var(--border);color:var(--text-hi);font-family:var(--fm);font-size:10px;padding:4px 5px;border-radius:var(--r);outline:none}
+.tp-sel:focus{border-color:var(--accent)}
+.tp-note{font-family:var(--fm);font-size:8.5px;line-height:1.5;color:var(--text-lo);margin:2px 0 8px;padding:5px 7px;border:1px solid var(--border);border-radius:var(--r);background:var(--bg-card)}
+.tp-note b{color:var(--accent5)} .tp-note.err{border-color:rgba(255,106,61,.5);color:#ff9f7a}
 /* MapLibre control recolor */
 .maplibregl-ctrl-group{background:var(--bg-panel)!important;border:1px solid var(--border)!important;box-shadow:var(--shadow-sm)!important}
 .maplibregl-ctrl-group button{background:var(--bg-panel)!important;border-bottom:1px solid var(--border)!important}
@@ -590,6 +594,7 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
 .plog-card .pc-v{font-family:var(--fm);font-size:15px;font-weight:700;color:var(--text-hi);margin-top:3px}
 .plog-card.ok .pc-v{color:var(--accent2)}
 .plog-card.bad .pc-v{color:var(--accent3)}
+.plog-card.warn .pc-v{color:var(--accent5)}
 .plog-warn{margin-top:12px;padding:9px 12px;border-radius:var(--r);background:rgba(255,106,61,.1);border:1px solid rgba(255,106,61,.4);color:#ff9f7a;font-size:10.5px;line-height:1.5}
 .plog-warn i{margin-right:5px}
 /* VFR Flight Plan — Phase 2: route list, saved routes, wind status */
@@ -1193,6 +1198,7 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
             <label>Taxi fuel (L)<input type="number" id="fpTaxi" value="3" min="0" max="50" step="0.5" oninput="fpInput()"/></label>
           </div>
 
+          <div class="fp-status" id="fpDayStatus"></div>
           <div class="fp-sec-h">Alternates</div>
           <div class="fp-grid">
             <label>Diversion from
@@ -1428,6 +1434,11 @@ body{background:var(--bg-root);color:var(--text-hi);font-family:var(--fn);font-s
           <div class="tp-info-item"><span class="ti-v" id="tpBearingVal">0°</span><span class="ti-l">Bearing</span></div>
           <div class="tp-info-item"><span class="ti-v" id="tpZoom3d">—</span><span class="ti-l">Zoom</span></div>
         </div>
+        <div class="tp-row"><span class="tp-lbl">DEM</span><select id="tpDem" class="tp-sel" onchange="set3DDem(this.value)" title="Elevation model used for the 3D terrain">
+          <option value="gem-dsm">GEM-15 DSM · 15 m surface</option>
+          <option value="gem-dtm">GEM-15 DTM · 15 m bare earth</option>
+          <option value="aws">Standard · ~30 m</option></select></div>
+        <div class="tp-note" id="tpDemNote"></div>
         <div class="tp-row"><span class="tp-lbl">Exag.</span><input type="range" class="tp-sl" id="tpExag" min="1" max="6" step="0.1" value="2.5" oninput="setTerrainExag(this.value)"/><span class="tp-val" id="tpExagVal">2.5×</span></div>
         <div class="tp-row"><span class="tp-lbl">Pitch</span><input type="range" class="tp-sl" id="tpPitch" min="0" max="80" step="1" value="60" oninput="set3DPitch(this.value)"/><span class="tp-val" id="tpPitchDisp">60°</span></div>
         <div class="tp-row"><span class="tp-lbl">Bearing</span><input type="range" class="tp-sl" id="tpBearing" min="-180" max="180" step="1" value="0" oninput="set3DBearing(this.value)"/><span class="tp-val" id="tpBearingDisp">0°</span></div>
@@ -2875,9 +2886,253 @@ async function doSearch(){
 }
 
 /* ═══════════════════════════════════════
-   3D TERRAIN (MapLibre GL JS + AWS Terrarium DEM)
+   GEM-15 TERRAIN — Google's 15 m DSM / DTM streamed client-side
+   ──────────────────────────────────────
+   · Source: GEM-15 v1.1 (Google Research, CC BY 4.0), Cloud-Optimized GeoTIFFs, one per
+     1° cell, each in its own UTM zone, float32 metres (EGM2008), NaN = no data.
+   · Read with HTTP range requests through Google Cloud Storage's JSON API media endpoint
+     (the plain bucket URL sends no CORS header; the JSON API does).
+   · A Web Worker builds each Web-Mercator terrain tile: every pixel is assigned to the 1° cell
+     that contains it and projected into THAT cell's UTM zone, so tiles that cross a zone
+     boundary (every 6° of longitude) come out seamless. Elevations are then encoded as
+     Terrarium RGB for MapLibre's raster-dem.
+   · Pixels with no GEM-15 data (water, gaps, outside coverage, any failure) are filled from
+     the standard AWS Terrarium DEM, so the map is never left with holes.
+   · India: Google deliberately offsets GEM-15 positions in and near India (amount not
+     published) — the 3D view is a visual aid, not for terrain or obstacle clearance.
 ═══════════════════════════════════════ */
-const DEM_TILES = ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'];
+const GEM15 = {
+  bucketApi: 'https://storage.googleapis.com/storage/v1/b/climate-and-sustainability/o/',
+  version: 'gem-15_v1.1.0',
+  geotiffUrl: 'https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js',
+  awsTiles: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png',
+  minZoom: 8, maxZoom: 13,
+  worker: null, seq: 0, pending: new Map(),
+  stats: { tiles:0, gemTiles:0, filledPx:0, cells:{}, lastErr:null }
+};
+const DEM3D_KEY = 'dem3d_v1';
+let dem3d = (() => { try { const v = localStorage.getItem(DEM3D_KEY); return ['gem-dsm','gem-dtm','aws'].includes(v) ? v : 'gem-dsm'; } catch(e){ return 'gem-dsm'; } })();
+
+// Everything below runs inside the Web Worker (serialised with toString)
+function gem15WorkerMain(CFG){
+  importScripts(CFG.geotiffUrl);
+  const api = path => CFG.bucketApi + encodeURIComponent(path) + '?alt=media';
+  const cells = new Map();                       // "band|lon|lat" → Promise<cell|null>
+  const sgn = n => (n < 0 ? 'm' : 'p') + Math.abs(n);
+  const cellName = (lon, lat) => 'w' + (lon < 0 ? 'm' + (-lon) : lon) + 's' + (lat < 0 ? 'm' + (-lat) : lat);
+
+  function utmForward(lat, lon, zone, south){
+    const a = 6378137, f = 1 / 298.257223563, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2), e4 = e2 * e2, e6 = e4 * e2;
+    const r = Math.PI / 180, phi = lat * r, lam0 = ((zone - 1) * 6 - 180 + 3) * r;
+    const s = Math.sin(phi), c = Math.cos(phi), t = Math.tan(phi);
+    const N = a / Math.sqrt(1 - e2 * s * s), T = t * t, C = ep2 * c * c, A = (lon * r - lam0) * c;
+    const M = a * ((1 - e2 / 4 - 3 * e4 / 64 - 5 * e6 / 256) * phi - (3 * e2 / 8 + 3 * e4 / 32 + 45 * e6 / 1024) * Math.sin(2 * phi)
+               + (15 * e4 / 256 + 45 * e6 / 1024) * Math.sin(4 * phi) - (35 * e6 / 3072) * Math.sin(6 * phi));
+    const A2 = A * A, A3 = A2 * A, A4 = A3 * A, A5 = A4 * A, A6 = A5 * A;
+    const x = 500000 + k0 * N * (A + (1 - T + C) * A3 / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A5 / 120);
+    let y = k0 * (M + N * t * (A2 / 2 + (5 - T + 9 * C + 4 * C * C) * A4 / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A6 / 720));
+    return [x, south ? y + 10000000 : y];
+  }
+  async function getJson(path){ const r = await fetch(api(path)); if(!r.ok) return null; try { return await r.json(); } catch(e){ return null; } }
+  function objectPath(href, itemPath){            // STAC href → object path inside the bucket
+    if(!href) return null;
+    let m = href.match(/^gs:\/\/climate-and-sustainability\/(.+)$/); if(m) return m[1];
+    m = href.match(/^https?:\/\/storage\.googleapis\.com\/climate-and-sustainability\/(.+)$/); if(m) return decodeURIComponent(m[1]);
+    m = href.match(/\/o\/([^?]+)/); if(m) return decodeURIComponent(m[1]);
+    if(/^[a-z]+:/i.test(href)) return null;
+    const parts = itemPath.split('/'); parts.pop();
+    href.split('/').forEach(p => { if(p === '..') parts.pop(); else if(p !== '.' && p) parts.push(p); });
+    return parts.join('/');
+  }
+  async function loadCell(band, lon, lat){
+    const cell = cellName(lon, lat), la10 = Math.floor(lat / 10) * 10, lo10 = Math.floor(lon / 10) * 10;
+    // The 10° group folder is named lat_lon in the published example (p40_p0 for w0s40); try both orders.
+    for(const group of [sgn(la10) + '_' + sgn(lo10), sgn(lo10) + '_' + sgn(la10)]){
+      const itemPath = `${CFG.version}/stac/gem-15/${group}/${cell}/${cell}.json`;
+      const item = await getJson(itemPath);
+      if(!item) continue;
+      const assets = item.assets || {}, key = Object.keys(assets).find(k => k.toLowerCase() === band) || Object.keys(assets).find(k => k.toLowerCase().includes(band));
+      const path = (key && objectPath(assets[key].href, itemPath)) || `${CFG.version}/${group}/${cell}/${band}/zall/mosaic.tif`;
+      const pr = Object.assign({}, item.properties || {}, key ? assets[key] : {});
+      const epsg = +(pr['proj:epsg'] || String(pr['proj:code'] || '').replace(/^EPSG:/i, '') || 0);   // STAC projection v1 (proj:epsg) or v2 (proj:code)
+      const tiff = await GeoTIFF.fromUrl(api(path), { allowFullFile:false, blockSize: 512 * 1024, cacheSize: 160 });
+      const n = await tiff.getImageCount(), img0 = await tiff.getImage(0);
+      const geoEpsg = (img0.getGeoKeys && (img0.getGeoKeys().ProjectedCSTypeGeoKey || 0)) || 0;
+      const code = epsg || geoEpsg;
+      if(!((code >= 32601 && code <= 32660) || (code >= 32701 && code <= 32760))) throw new Error(`${cell}: not a UTM file (EPSG ${code})`);
+      const [ox, oy] = img0.getOrigin(), [rx] = img0.getResolution(), W0 = img0.getWidth();
+      const levels = [];
+      for(let i = 0; i < n; i++){ const im = i ? await tiff.getImage(i) : img0; levels.push({ im, res: rx * W0 / im.getWidth(), w: im.getWidth(), h: im.getHeight() }); }   /* GDAL convention: an overview spans the full extent */
+      levels.sort((a, b) => a.res - b.res);
+      return { cell, zone: code % 100, south: code > 32700, ox, oy, levels, spp: img0.getSamplesPerPixel() };
+    }
+    return null;                                   // no GEM-15 cell here (outside coverage)
+  }
+  function getCell(band, lon, lat){
+    const k = band + '|' + lon + '|' + lat;
+    if(!cells.has(k)) cells.set(k, loadCell(band, lon, lat).catch(e => { cells.delete(k); throw e; }));
+    return cells.get(k);
+  }
+  async function awsTile(z, x, y){
+    const r = await fetch(CFG.awsTiles.replace('{z}', z).replace('{x}', x).replace('{y}', y));
+    if(!r.ok) throw new Error('standard DEM tile HTTP ' + r.status);
+    const bmp = await createImageBitmap(await r.blob()), cv = new OffscreenCanvas(256, 256), cx = cv.getContext('2d');
+    cx.drawImage(bmp, 0, 0, 256, 256);
+    return cx.getImageData(0, 0, 256, 256).data;
+  }
+  async function buildTile(band, z, x, y){
+    const S = 256, n = 2 ** z, elev = new Float32Array(S * S).fill(NaN), cellsUsed = new Set();
+    let err = null;
+    if(z >= CFG.minZoom){
+      // pixel-centre lon/lat (Web Mercator)
+      const lonOf = px => (x + (px + 0.5) / S) / n * 360 - 180;
+      const latOf = py => { const t = Math.PI * (1 - 2 * (y + (py + 0.5) / S) / n); return Math.atan(Math.sinh(t)) * 180 / Math.PI; };
+      const lons = new Float64Array(S), lats = new Float64Array(S);
+      for(let i = 0; i < S; i++){ lons[i] = lonOf(i); lats[i] = latOf(i); }
+      const target = 40075016.686 * Math.cos(lats[S >> 1] * Math.PI / 180) / (S * n);   // m per output pixel
+      const groups = new Map();                    // cell key → [pixel indices]
+      for(let py = 0; py < S; py++) for(let px = 0; px < S; px++){
+        const k = Math.floor(lons[px]) + ',' + Math.floor(lats[py]);
+        let g = groups.get(k); if(!g){ g = []; groups.set(k, g); } g.push(py * S + px);
+      }
+      for(const [k, idx] of groups){
+        const [clon, clat] = k.split(',').map(Number);
+        let C;
+        try { C = await getCell(band, clon, clat); } catch(e){ err = e.message || String(e); continue; }
+        if(!C) continue;
+        // coarsest overview that is still at least as detailed as the screen
+        let L = C.levels[0]; for(const lv of C.levels) if(lv.res <= target * 1.001) L = lv;
+        const E = new Float64Array(idx.length), N = new Float64Array(idx.length);
+        let c0 = Infinity, c1 = -Infinity, r0 = Infinity, r1 = -Infinity;
+        for(let i = 0; i < idx.length; i++){
+          const p = idx[i], u = utmForward(lats[(p / S) | 0], lons[p % S], C.zone, C.south);
+          const col = (u[0] - C.ox) / L.res - 0.5, row = (C.oy - u[1]) / L.res - 0.5;
+          E[i] = col; N[i] = row;
+          if(col < c0) c0 = col; if(col > c1) c1 = col; if(row < r0) r0 = row; if(row > r1) r1 = row;
+        }
+        const wx0 = Math.max(0, Math.floor(c0) - 1), wy0 = Math.max(0, Math.floor(r0) - 1);
+        const wx1 = Math.min(L.w, Math.ceil(c1) + 2), wy1 = Math.min(L.h, Math.ceil(r1) + 2);
+        if(wx1 <= wx0 || wy1 <= wy0) continue;
+        let ras;
+        try { ras = (await L.im.readRasters({ window:[wx0, wy0, wx1, wy1], samples:[0], interleave:false }))[0]; }
+        catch(e){ err = e.message || String(e); continue; }
+        const ww = wx1 - wx0, wh = wy1 - wy0;
+        cellsUsed.add(C.cell);
+        for(let i = 0; i < idx.length; i++){
+          const fc = E[i] - wx0, fr = N[i] - wy0;
+          if(fc < -0.5 || fr < -0.5 || fc > ww - 0.5 || fr > wh - 0.5) continue;
+          const c = Math.max(0, Math.min(ww - 2, Math.floor(fc))), r = Math.max(0, Math.min(wh - 2, Math.floor(fr)));
+          const dx = Math.min(1, Math.max(0, fc - c)), dy = Math.min(1, Math.max(0, fr - r));
+          const q00 = ras[r * ww + c], q10 = ras[r * ww + c + 1], q01 = ras[(r + 1) * ww + c], q11 = ras[(r + 1) * ww + c + 1];
+          let v;
+          if(q00 === q00 && q10 === q10 && q01 === q01 && q11 === q11)        // all valid (NaN !== NaN)
+            v = q00 * (1 - dx) * (1 - dy) + q10 * dx * (1 - dy) + q01 * (1 - dx) * dy + q11 * dx * dy;
+          else {                                                               // next to no-data: average the valid neighbours by their weights
+            let sw = 0, sv = 0; const q = [q00, q10, q01, q11], wt = [(1 - dx) * (1 - dy), dx * (1 - dy), (1 - dx) * dy, dx * dy];
+            for(let k = 0; k < 4; k++) if(q[k] === q[k] && wt[k] > 0){ sw += wt[k]; sv += wt[k] * q[k]; }
+            v = sw >= 0.25 ? sv / sw : NaN;                                    // mostly water → leave it to the fallback DEM
+          }
+          elev[idx[i]] = v;
+        }
+      }
+    }
+    // fill gaps (water, no coverage, low zoom, errors) from the standard DEM
+    let missing = 0; for(let i = 0; i < elev.length; i++) if(elev[i] !== elev[i]) missing++;
+    if(missing){
+      try {
+        const px = await awsTile(Math.min(z, 15), x, y);
+        for(let i = 0; i < elev.length; i++) if(elev[i] !== elev[i]) elev[i] = px[i * 4] * 256 + px[i * 4 + 1] + px[i * 4 + 2] / 256 - 32768;
+      } catch(e){ for(let i = 0; i < elev.length; i++) if(elev[i] !== elev[i]) elev[i] = 0; err = err || (e.message || String(e)); }
+    }
+    // Terrarium: height = R*256 + G + B/256 - 32768
+    const cv = new OffscreenCanvas(S, S), cx = cv.getContext('2d'), im = cx.createImageData(S, S), d = im.data;
+    for(let i = 0; i < elev.length; i++){
+      const v = Math.max(0, Math.min(65535.99, elev[i] + 32768)), w = Math.floor(v);
+      d[i * 4] = w >> 8; d[i * 4 + 1] = w & 255; d[i * 4 + 2] = Math.floor((v - w) * 256); d[i * 4 + 3] = 255;
+    }
+    cx.putImageData(im, 0, 0);
+    const buf = await (await cv.convertToBlob({ type:'image/png' })).arrayBuffer();
+    return { buf, stats: { gem: cellsUsed.size > 0, cells: [...cellsUsed], filledPx: missing, total: S * S, err } };
+  }
+  self.onmessage = async ev => {
+    const { id, band, z, x, y } = ev.data;
+    try { const r = await buildTile(band, z, x, y); self.postMessage({ id, buf: r.buf, stats: r.stats }, [r.buf]); }
+    catch(e){ self.postMessage({ id, error: e.message || String(e) }); }
+  };
+}
+
+function gem15Worker(){
+  if(GEM15.worker) return GEM15.worker;
+  const cfg = { bucketApi: GEM15.bucketApi, version: GEM15.version, geotiffUrl: GEM15.geotiffUrl, awsTiles: GEM15.awsTiles, minZoom: GEM15.minZoom };
+  const src = `(${gem15WorkerMain.toString()})(${JSON.stringify(cfg)});`;
+  GEM15.worker = new Worker(URL.createObjectURL(new Blob([src], { type:'text/javascript' })));
+  GEM15.worker.onmessage = ev => {
+    const p = GEM15.pending.get(ev.data.id); if(!p) return;
+    GEM15.pending.delete(ev.data.id);
+    if(ev.data.error){ GEM15.stats.lastErr = ev.data.error; p.reject(new Error(ev.data.error)); gem15Status(); return; }
+    const s = ev.data.stats; GEM15.stats.tiles++; if(s.gem) GEM15.stats.gemTiles++;
+    s.cells.forEach(c => GEM15.stats.cells[c] = 1); GEM15.stats.filledPx += s.filledPx; if(s.err) GEM15.stats.lastErr = s.err;
+    p.resolve({ data: ev.data.buf }); gem15StatusSoon();
+  };
+  GEM15.worker.onerror = e => { GEM15.stats.lastErr = e.message || 'terrain worker failed'; gem15Status(); };
+  return GEM15.worker;
+}
+// MapLibre custom protocol: gem15://dsm/{z}/{x}/{y} → Terrarium PNG built by the worker
+function gem15RegisterProtocol(){
+  if(GEM15.registered || typeof maplibregl === 'undefined' || !maplibregl.addProtocol) return;
+  maplibregl.addProtocol('gem15', (params) => {
+    const m = String(params.url).match(/^gem15:\/\/(dsm|dtm)\/(\d+)\/(\d+)\/(\d+)/);
+    if(!m) return Promise.reject(new Error('bad gem15 url'));
+    const id = ++GEM15.seq;
+    return new Promise((resolve, reject) => {
+      GEM15.pending.set(id, { resolve, reject });
+      gem15Worker().postMessage({ id, band: m[1], z: +m[2], x: +m[3], y: +m[4] });
+    });
+  });
+  GEM15.registered = true;
+}
+function demSourceSpec(key){
+  if(key === 'aws' || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined')
+    return { type:'raster-dem', tiles:[GEM15.awsTiles], tileSize:256, maxzoom:14, encoding:'terrarium',
+             attribution:'Terrain: Mapzen/AWS Terrain Tiles (SRTM and others)' };
+  gem15RegisterProtocol();
+  return { type:'raster-dem', tiles:[`gem15://${key === 'gem-dtm' ? 'dtm' : 'dsm'}/{z}/{x}/{y}`], tileSize:256, maxzoom:GEM15.maxZoom, encoding:'terrarium',
+           attribution:'Terrain: GEM-15 v1.1 © Google (CC BY 4.0), gaps from Mapzen/AWS Terrain Tiles' };
+}
+function set3DDem(key){
+  dem3d = key; try { localStorage.setItem(DEM3D_KEY, key); } catch(e){}
+  GEM15.stats = { tiles:0, gemTiles:0, filledPx:0, cells:{}, lastErr:null };
+  gem15Status();
+  if(!MAP3D) return;
+  const apply = () => {
+    const ex = parseFloat(document.getElementById('tpExag').value) || 2.5;
+    MAP3D.setTerrain(null);
+    if(MAP3D.getSource('terrain-dem')) MAP3D.removeSource('terrain-dem');
+    MAP3D.addSource('terrain-dem', demSourceSpec(key));
+    MAP3D.setTerrain({ source:'terrain-dem', exaggeration: ex });
+  };
+  // isStyleLoaded() is also false while tiles are still loading, after 'load' has fired: try now, else after the style loads
+  try { apply(); } catch(e){ MAP3D.once('styledata', () => { try { apply(); } catch(err){ MAP3D.once('load', apply); } }); }
+}
+let gem15StatusT = null;
+function gem15StatusSoon(){ if(!gem15StatusT) gem15StatusT = setTimeout(() => { gem15StatusT = null; gem15Status(); }, 400); }
+function gem15Status(){
+  const el = document.getElementById('tpDemNote'), sel = document.getElementById('tpDem'); if(!el) return;
+  if(sel && sel.value !== dem3d) sel.value = dem3d;
+  if(dem3d === 'aws'){ el.className = 'tp-note'; el.innerHTML = 'Standard terrain (~30 m, SRTM era) from Mapzen/AWS Terrain Tiles.'; return; }
+  const s = GEM15.stats, nCells = Object.keys(s.cells).length, pct = s.tiles ? Math.round(100 * s.filledPx / (s.tiles * 65536)) : 0;
+  const what = dem3d === 'gem-dtm' ? 'GEM-15 DTM (bare earth, 15 m)' : 'GEM-15 DSM (surface incl. trees & buildings, 15 m)';
+  let live;
+  if(!s.tiles) live = s.lastErr ? `<b>Not loading:</b> ${fpEsc(s.lastErr)} — standard terrain shown.` : 'Loading… (zoom 8 or closer for 15 m detail)';
+  else if(!s.gemTiles) live = `No GEM-15 data in view${s.lastErr ? ' (' + fpEsc(s.lastErr) + ')' : ''} — standard terrain shown.`;
+  else live = `${nCells} cell${nCells === 1 ? '' : 's'} streamed · ${pct}% of pixels filled from standard terrain (water, gaps, zoomed out)${s.lastErr ? ' · last error: ' + fpEsc(s.lastErr) : ''}.`;
+  el.className = 'tp-note' + (s.lastErr && !s.gemTiles ? ' err' : '');
+  el.innerHTML = `${what}, Google, CC BY 4.0. ${live}<br><b>India:</b> Google offsets GEM-15 positions in and near India on purpose (amount not published), and accuracy is lower under dense forest — visual aid only, not for terrain or obstacle clearance.`;
+}
+
+/* ═══════════════════════════════════════
+   3D TERRAIN (MapLibre GL JS · GEM-15 15 m or AWS Terrarium DEM)
+═══════════════════════════════════════ */
 
 function toggle3D(){ is3D ? disable3D() : enable3D(); }
 
@@ -2891,6 +3146,7 @@ function enable3D(){
   document.getElementById('terrainPanel').classList.add('show');
   document.getElementById('btn3d').classList.add('on');
   document.getElementById('sbMode') && (document.getElementById('sbMode').textContent = '3D Terrain');
+  gem15Status();
 
   if(!MAP3D){
     init3DMap(c.lng, c.lat, z);
@@ -2929,7 +3185,7 @@ function init3DMap(lng, lat, zoom){
       version: 8,
       sources: {
         'basemap': { type:'raster', tiles:[bm.url], tileSize:256, attribution:bm.attr, maxzoom:bm.max },
-        'terrain-dem': { type:'raster-dem', tiles:DEM_TILES, tileSize:256, maxzoom:14, encoding:'terrarium' }
+        'terrain-dem': demSourceSpec(dem3d)
       },
       layers: [{ id:'basemap', type:'raster', source:'basemap' }],
       terrain: { source:'terrain-dem', exaggeration: parseFloat(document.getElementById('tpExag').value) || 2.5 }
@@ -3609,6 +3865,7 @@ function fpPlogTable(P, inp, mode){
   return `<table class="plog-table">${head}<tbody>${rows}${alt}</tbody></table>`;
 }
 function fpPlogCards(P, inp){
+  const D = fpDaylight(inp, P);
   const bad = P.anyBad, card = (l, v, cls) => `<div class="plog-card ${cls||''}"><div class="pc-l">${l}</div><div class="pc-v">${v}</div></div>`;
   const altTxt = P.alts && P.alts.length ? P.alts.map(a => `A${a.k} ${isFinite(a.fuel) ? a.fuel.toFixed(1) : '—'}`).join(' · ') + ' L' : 'none set';
   const chk = bad ? 'CHECK LEGS' : (P.altBad ? 'CHECK ALTN' : (P.fuelOK ? 'OK' : 'SHORT'));
@@ -3623,6 +3880,8 @@ function fpPlogCards(P, inp){
     ${card('Usable fuel', inp.usable.toFixed(0) + ' L')}
     ${card('Endurance', fmtMin(P.endurMin))}
     ${card('Fuel check', chk, P.fuelOK ? 'ok' : 'bad')}
+    ${D ? card('VFR daylight', D.minMargin == null ? '—' : (D.ok ? fmtMargin(D.minMargin) + ' spare' : 'OUTSIDE'), D.level === 'bad' ? 'bad' : (D.level === 'warn' ? 'warn' : 'ok')) : ''}
+    ${D && D.latestDep != null ? card('Latest departure', fmtIST(D.latestDep) + ' IST') : ''}
   </div>`;
 }
 function fpWindNote(P, inp){
@@ -3666,7 +3925,7 @@ function generatePLOG(){
   const nt = notamPlogNote();
   const act = document.activeElement, ak = act && act.classList && act.classList.contains('plog-in') ? act.dataset.k : null;   // keep the cursor in a Dev/CH box across refreshes
   document.getElementById('plogScroll').innerHTML =
-    fpPlogTable(P, inp, 'screen') + `<div class="plog-note">${fpWindNote(P, inp)} ${fpFuelNote(P, inp)}</div>` + (nt ? `<div class="plog-note">${nt}</div>` : '') + fpPlogCards(P, inp) + warn;
+    fpPlogTable(P, inp, 'screen') + `<div class="plog-note">${fpWindNote(P, inp)} ${fpFuelNote(P, inp)}</div>` + `<div class="plog-note">${fpDayNote(fpDaylight(inp, P))}</div>` + (nt ? `<div class="plog-note">${nt}</div>` : '') + fpPlogCards(P, inp) + warn + fpDayWarn(fpDaylight(inp, P));
   if(ak){ const el = Array.from(document.querySelectorAll('#plogScroll .plog-in')).find(e => e.dataset.k === ak); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
   document.getElementById('plogAcName').textContent = ac.name;
   document.getElementById('plogSub').textContent =
@@ -3698,7 +3957,7 @@ const FP_PRINT_CSS = `
   .plog-note{font-size:10.5px;color:#444;margin-top:6px;line-height:1.5}
   .plog-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .plog-card{border:1px solid #999;padding:5px 9px;min-width:100px} .pc-l{font-size:9.5px;color:#555;text-transform:uppercase}
-  .pc-v{font-size:14px;font-weight:700} .plog-card.ok .pc-v{color:#137a3a} .plog-card.bad .pc-v{color:#c0392b}
+  .pc-v{font-size:14px;font-weight:700} .plog-card.ok .pc-v{color:#137a3a} .plog-card.bad .pc-v{color:#c0392b} .plog-card.warn .pc-v{color:#a87900}
   .plog-warn{margin-top:8px;padding:6px 9px;border:1px solid #c0392b;color:#c0392b}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px} .grid div{padding:4px 0;border-bottom:1px dotted #aaa}
   .grid b{display:inline-block;min-width:150px;color:#333}
@@ -3720,7 +3979,7 @@ function printPLOG(){
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>VFR PLOG — ${fpEsc(ac.name)}</title><style>${FP_PRINT_CSS}</style></head><body>
     <h1>VFR PLOG — ${fpEsc(ac.name)}</h1>
     <div class="sub">TAS ${inp.tas} kt · Cruise ${inp.alt} ft · Dep ${fmtDateLong(inp.date)} ${inp.dep} IST (${fmtUTC(inp.depUTC)})</div>
-    ${fpPlogTable(P, inp)}<div class="plog-note">${fpWindNote(P, inp)} ${fpFuelNote(P, inp)} ${notamPlogNote()}</div>${fpPlogCards(P, inp)}
+    ${fpPlogTable(P, inp)}<div class="plog-note">${fpWindNote(P, inp)} ${fpFuelNote(P, inp)} ${notamPlogNote()}</div><div class="plog-note">${fpDayNote(fpDaylight(inp, P))}</div>${fpPlogCards(P, inp)}${fpDayWarn(fpDaylight(inp, P))}
     <div class="foot">Advisory planning aid — verify against official briefing, NOTAMs, the POH and current met before flight.</div></body></html>`);
   w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch(e){} }, 350);
 }
@@ -3993,7 +4252,7 @@ function fpOpenBlob(html, blockedMsg){
   return w;
 }
 function fpBriefingHtml(BP){
-  const { inp, P, ac, pts } = BP, now = Date.now();
+  const { inp, P, ac, pts } = BP, now = Date.now(), DL = fpDaylight(inp, P);
   const nowIST = new Date(now + IST_MS).toISOString().slice(0,16).replace('T', ' ');
   const stations = (typeof metarStations !== 'undefined' ? metarStations : []).map(f => f.properties || {})
     .sort((a, b) => (a._dist_nm || 0) - (b._dist_nm || 0)).slice(0, 6);
@@ -4018,6 +4277,7 @@ function fpBriefingHtml(BP){
     <div><b>Cruise / distance</b>${inp.alt} ft · ${P.totDist.toFixed(1)} NM · ${P.anyBad ? '—' : fmtMin(P.cumMin)}</div><div><b>Exercise</b>${blank}</div>
     <div><b>ETA destination</b>${P.anyBad ? '—' : fmtIST(P.arrUTC) + ' IST (' + fmtUTC(P.arrUTC) + ')'}</div><div><b>Authorising instructor</b>${blank}</div>
     <div><b>Alternates</b><span class="alts">${altTxt}</span></div><div><b>Diversion briefed</b>${blank}</div>
+    <div><b>VFR window (dep)</b>${DL ? fmtIST(DL.depW.from) + '–' + fmtIST(DL.depW.to) + ' IST' : '—'}</div><div><b>Latest departure</b>${DL && DL.latestDep != null ? fmtIST(DL.latestDep) + ' IST' : '—'}</div>
   </div>`;
   const bottom = `<h2>Weather</h2>
   <table><thead><tr><th>Station</th><th>From VEDK</th><th>Cat</th><th>METAR</th></tr></thead><tbody>${metarRows || '<tr><td colspan="4">No METARs loaded</td></tr>'}</tbody></table>
@@ -4027,10 +4287,11 @@ function fpBriefingHtml(BP){
   <h2>Navigation log</h2>
   ${fpPlogTable(P, inp)}
   <div class="plog-note">${fpFuelNote(P, inp)} Dev / CH columns are for hand entry from the aircraft's compass deviation card.</div>
-  ${fpPlogCards(P, inp)}
+  <div class="plog-note">${fpDayNote(DL)}</div>
+  ${fpPlogCards(P, inp)}${fpDayWarn(DL)}
   <div class="grid" style="margin-top:8px"><div><b>Fuel on board (dipped)</b>${blank} L</div><div><b>Fuel check by</b>${blank}</div></div>
   <h2>Pre-flight checks</h2>
-  <div class="chk">☐ NOTAMs checked (AAI AIM — aim-india.aai.aero.in)<br>☐ TAF / forecast reviewed<br>☐ Weight &amp; balance within limits<br>☐ Fuel dipped and ≥ required<br>☐ Aircraft documents &amp; tech log<br>☐ ATC / flight plan as required<br>☐ Sunset / last light checked<br>☐ Diversion &amp; alternates briefed</div>
+  <div class="chk">☐ NOTAMs checked (AAI AIM — aim-india.aai.aero.in)<br>☐ TAF / forecast reviewed<br>☐ Weight &amp; balance within limits<br>☐ Fuel dipped and ≥ required<br>☐ Aircraft documents &amp; tech log<br>☐ ATC / flight plan as required<br>${DL ? (DL.ok ? '☑' : '☒') + ' VFR daylight: ' + (DL.ok ? 'all landings inside the window (' + fmtMargin(DL.minMargin) + ' spare)' : '<b>OUTSIDE the window</b>') : '☐ Sunset / last light checked'}<br>☐ Diversion &amp; alternates briefed</div>
   <div class="sign"><div>PIC signature &amp; time</div><div>Authorising instructor signature &amp; time</div></div>
   <div class="foot">Advisory planning aid — not an official briefing. Verify against the AAI eAIP, NOTAMs, the POH and current meteorological information before flight.
     Winds: Open-Meteo.com (CC BY 4.0) where shown. Magnetic variation: World Magnetic Model 2025 (NOAA NCEI / BGS). Airfield &amp; navaid reference: OurAirports (public domain). NOTAMs: ICAO API Data Service.</div>`;
@@ -4166,6 +4427,7 @@ function fpAltRefresh(){
       : (measurePts.length < 2 ? 'Lay a route to choose alternates.' : (s.code ? `${fpEsc(s.code)} is not in the airfield list` : 'No alternate set.'));
   });
   fpAltDrawLayer(P);
+  fpDayRender(P);
   return P;
 }
 function fpAltDrawLayer(P){
@@ -4955,6 +5217,107 @@ function dbOpenPack(){
     top, bottom, D, mapTitle:'Route — planned (magenta) and flown (coloured by distance off course)', fallback:fpRouteSvg(pts, P.legs),
     mapCap:'Magenta = planned course · coloured line = flown track (green ≤ 0.5 NM, yellow ≤ 1.5 NM, red > 1.5 NM off course) · dots = waypoint passages.' });
   fpOpenBlob(html, 'Allow pop-ups to open the debrief pack');
+}
+
+/* ═══════════════════════════════════════
+   DAYLIGHT — India VFR window
+   AIP India GEN 1.7 / ENR 1.2: VFR flights are operated from 20 min before sunrise to
+   20 min after sunset (ATC may exempt local flights and flying-club training flights).
+   Sunrise/sunset from the NOAA solar algorithm (checked against IMD tables to ±1 min).
+═══════════════════════════════════════ */
+const VFR_DAY_MARGIN_MIN = 20, VFR_DAY_WARN_MIN = 30;
+/* ── Sun times (NOAA solar calculator algorithm) ───────────────────────
+   Returns UTC ms of sunrise / sunset (zenith 90.833°: refraction + solar semi-diameter)
+   for the civil date ymd ('YYYY-MM-DD') at lat/lon. Accuracy ~1 min for |lat| < 60°. */
+function sunEvents(lat, lon, ymd){
+  const r = Math.PI / 180, [y, mo, d] = ymd.split('-').map(Number), day0 = Date.UTC(y, mo - 1, d);
+  const jd0 = day0 / 86400000 + 2440587.5;
+  const solar = minUTC => {
+    const jc = (jd0 + minUTC / 1440 - 2451545) / 36525;
+    const L0 = (280.46646 + jc * (36000.76983 + jc * 0.0003032)) % 360;
+    const M = 357.52911 + jc * (35999.05029 - 0.0001537 * jc);
+    const e = 0.016708634 - jc * (0.000042037 + 0.0000001267 * jc);
+    const C = Math.sin(M * r) * (1.914602 - jc * (0.004817 + 0.000014 * jc)) + Math.sin(2 * M * r) * (0.019993 - 0.000101 * jc) + Math.sin(3 * M * r) * 0.000289;
+    const app = L0 + C - 0.00569 - 0.00478 * Math.sin((125.04 - 1934.136 * jc) * r);
+    const eps0 = 23 + (26 + (21.448 - jc * (46.815 + jc * (0.00059 - jc * 0.001813))) / 60) / 60;
+    const eps = eps0 + 0.00256 * Math.cos((125.04 - 1934.136 * jc) * r);
+    const dec = Math.asin(Math.sin(eps * r) * Math.sin(app * r));
+    const v = Math.tan(eps * r / 2) ** 2;
+    const eqt = 4 / r * (v * Math.sin(2 * L0 * r) - 2 * e * Math.sin(M * r) + 4 * e * v * Math.sin(M * r) * Math.cos(2 * L0 * r)
+                 - 0.5 * v * v * Math.sin(4 * L0 * r) - 1.25 * e * e * Math.sin(2 * M * r));
+    return { dec, eqt };
+  };
+  const event = (sign, zen) => {
+    let t = 720 - 4 * lon;                                   // first guess: solar noon (minutes UTC)
+    for(let i = 0; i < 3; i++){
+      const s = solar(t), c = Math.cos(zen * r) / (Math.cos(lat * r) * Math.cos(s.dec)) - Math.tan(lat * r) * Math.tan(s.dec);
+      if(c < -1 || c > 1) return null;                       // polar day / night
+      t = 720 - 4 * lon - s.eqt + sign * 4 * Math.acos(c) / r;
+    }
+    return day0 + t * 60000;
+  };
+  return { rise: event(-1, 90.833), set: event(1, 90.833), civilDawn: event(-1, 96), civilDusk: event(1, 96) };
+}
+const fpIstYmd = utc => new Date(utc + IST_MS).toISOString().slice(0, 10);
+function vfrWindow(lat, lon, utcRef){
+  const ymd = fpIstYmd(utcRef), e = sunEvents(lat, lon, ymd);
+  if(e.rise == null || e.set == null) return null;
+  return { ymd, rise:e.rise, set:e.set, from:e.rise - VFR_DAY_MARGIN_MIN * 60000, to:e.set + VFR_DAY_MARGIN_MIN * 60000 };
+}
+// Daylight checks for the planned flight. Arrival at each alternate is taken as ETA destination + diversion time
+// (conservative for "along the route" alternates, which could be reached earlier).
+function fpDaylight(inp, P){
+  if(measurePts.length < 2 || !P) return null;
+  const n = measurePts.length, dep = measurePts[0], dst = measurePts[n - 1];
+  const D = { checks:[], depW: vfrWindow(dep.lat, dep.lng, inp.depUTC) };
+  if(!D.depW) return null;
+  const add = (label, place, t, W) => { if(!W) return; D.checks.push({ label, place, t, W, ok: t >= W.from && t <= W.to, early: t < W.from, margin: (W.to - t) / 60000 }); };
+  add('Departure', wpName(0), inp.depUTC, D.depW);
+  if(!P.anyBad){
+    D.arrW = vfrWindow(dst.lat, dst.lng, P.arrUTC);
+    add('Arrival', wpName(n - 1), P.arrUTC, D.arrW);
+    (P.alts || []).forEach(a => { if(a.flyable && isFinite(a.ete)){ const t = P.arrUTC + a.ete * 60000; add(`Diversion to ALTN ${a.k}`, a.code, t, vfrWindow(a.to.lat, a.to.lng, t)); } });
+    // Moving the departure by Δ moves every time by Δ: the latest departure keeps every check inside its window
+    D.latestDep = inp.depUTC + Math.min(...D.checks.map(c => c.W.to - c.t));
+    D.earliestDep = D.depW.from;
+  }
+  D.local = distNM(dep.lat, dep.lng, dst.lat, dst.lng) < 1 && measurePts.every(p => distNM(dep.lat, dep.lng, p.lat, p.lng) <= 10);
+  D.ok = D.checks.every(c => c.ok);
+  const landings = D.checks.filter(c => c.label !== 'Departure');
+  D.minMargin = landings.length ? Math.min(...landings.map(c => c.margin)) : null;
+  D.level = !D.ok ? 'bad' : (D.minMargin != null && D.minMargin < VFR_DAY_WARN_MIN ? 'warn' : 'ok');
+  return D;
+}
+const fmtMargin = m => (m < 0 ? '−' : '') + fmtMin(Math.abs(m));
+function fpDayNote(D){
+  if(!D) return '';
+  const w = (W, name) => `${fpEsc(name)} ${fmtDateLong(W.ymd).slice(5, 11)}: sunrise ${fmtIST(W.rise)}, sunset ${fmtIST(W.set)} → VFR ${fmtIST(W.from)}–${fmtIST(W.to)} IST`;
+  const parts = [`Daylight (AIP India ENR 1.2: VFR from 20 min before sunrise to 20 min after sunset): ${w(D.depW, D.checks[0].place)}`];
+  if(D.arrW && D.arrW.ymd !== D.depW.ymd || (D.arrW && D.checks[1] && D.checks[1].place !== D.checks[0].place)) parts.push(w(D.arrW, D.checks[1].place));
+  D.checks.forEach(c => { if(c.label === 'Departure') return;
+    parts.push(`${c.label} ${fpEsc(c.place)} ${fmtIST(c.t)} IST — ${c.ok ? fmtMargin(c.margin) + ' before VFR end' : '<b>' + (c.early ? 'before VFR start' : fmtMargin(-c.margin) + ' after VFR end') + '</b>'}`); });
+  if(D.latestDep != null) parts.push(`Latest departure ${fmtIST(D.latestDep)} IST (keeps the destination and alternates inside the window, at today's winds)`);
+  return parts.join(' · ') + '.';
+}
+function fpDayWarn(D){
+  if(!D || D.ok) return '';
+  const bad = D.checks.filter(c => !c.ok).map(c => `${c.label} ${c.place} at ${fmtIST(c.t)} IST is ${c.early ? 'before the VFR window opens (' + fmtIST(c.W.from) + ')' : 'after the VFR window closes (' + fmtIST(c.W.to) + ')'}`).join('; ');
+  return `<div class="plog-warn"><i class="fa-solid fa-moon"></i> Outside VFR daylight: ${fpEsc(bad)}.${D.local ? ' A local training flight may be operated only if ATC exempts it.' : ' Re-plan the departure time or the route.'}</div>`;
+}
+function fpDayRender(P){
+  const el = fp$('fpDayStatus'); if(!el) return;
+  let inp; try { inp = fpReadInputs(); } catch(e){ return; }
+  const D = P ? fpDaylight(inp, P) : null;
+  if(!D){
+    const base = measurePts[0] || { lat:VEDK.lat, lng:VEDK.lon }, W = vfrWindow(base.lat, base.lng, inp.depUTC);
+    el.className = 'fp-status'; el.innerHTML = W ? `<i class="fa-solid fa-sun"></i> VFR window at ${fpEsc(measurePts[0] ? wpName(0) : 'VEDK')} on ${fmtDateLong(W.ymd).slice(5, 11)}: <b>${fmtIST(W.from)}–${fmtIST(W.to)} IST</b> (sunrise ${fmtIST(W.rise)}, sunset ${fmtIST(W.set)}).` : '';
+    return;
+  }
+  const lands = D.checks.filter(c => c.label !== 'Departure'), last = lands.length ? lands.reduce((m, c) => c.margin < m.margin ? c : m) : D.checks[0];
+  el.className = 'fp-status ' + (D.level === 'bad' ? 'err' : D.level);
+  el.innerHTML = `<i class="fa-solid fa-${D.ok ? 'sun' : 'moon'}"></i> VFR window ${fpEsc(D.checks[0].place)} <b>${fmtIST(D.depW.from)}–${fmtIST(D.depW.to)} IST</b>` +
+    (D.minMargin != null ? ` · tightest landing (${fpEsc(last.label.replace('Diversion to ', '') + ' ' + last.place)}) ${D.ok ? fmtMargin(D.minMargin) + ' before VFR end' : '<b>outside the window</b>'}` : '') +
+    (D.latestDep != null ? ` · latest departure <b>${fmtIST(D.latestDep)}</b>` : '') + (D.ok ? '' : (D.local ? ' · local flight: needs ATC exemption' : ' · re-plan'));
 }
 
 (function initFlightPlan(){
