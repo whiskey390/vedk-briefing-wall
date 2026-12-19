@@ -1,0 +1,50 @@
+# .github/workflows/update-notam.yml
+# Refreshes data/notams.json once a day at 05:17 IST, and whenever you press "Run workflow".
+# Each run is ONE ICAO API call for all locations. The ICAO key is embedded in fetch_notam.py
+# (a GitHub secret named ICAO_API_KEY, if you ever add one, takes priority).
+# Free allowance: 25 calls, so once a day lasts about 25 days.
+# If ICAO refuses a call ("Invalid API Call" / "Reach call limit"), the daily run pauses itself;
+# pressing "Run workflow" always tries again.
+name: Update NOTAMs
+
+on:
+  schedule:
+    - cron: "47 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  notams:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch NOTAMs
+        env:
+          ICAO_API_KEY: ${{ secrets.ICAO_API_KEY }}
+          # Kolkata FIR + aerodromes around VEDK (keep to 10 or fewer, comma separated, no spaces)
+          NOTAM_LOCATIONS: "VECF,VEDK,VEDO,VEDG,VEDB,VEBK,VERC,VEGY,VEPT,VECC"
+        run: python fetch_notam.py
+
+      - name: Commit if changed
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          [ -f data/notams.json ] || { echo "No NOTAM file yet"; exit 0; }
+          git add data/notams.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "NOTAMs $(date -u +'%Y-%m-%d %H:%MZ')"
+          for i in 1 2 3; do git pull --rebase --quiet && git push && exit 0; sleep 5; done
+          exit 1
