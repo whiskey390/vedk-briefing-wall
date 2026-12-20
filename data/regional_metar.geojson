@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-20T12:50:57.865671+00:00",
+  "generated_at_utc": "2026-12-20T12:55:51.111373+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 201200Z 33004KT 1600 HZ SCT100 16/09 Q1017 BECMG 1500 BR",
-        "obs_time": "2026-12-20T12:00:00.000Z",
+        "raw_metar": "METAR VEDO 201230Z 32004KT 1500 BR SCT100 15/09 Q1017 NOSIG",
+        "obs_time": "2026-12-20T12:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 16,
+        "temp_c": 15,
         "dewpoint_c": 9,
         "qnh_hpa": 1017.0,
-        "wind_dir": 330,
+        "wind_dir": 320,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 0.99,
+        "visibility_sm": 0.93,
         "ceiling_ft": null,
-        "density_altitude_ft": 283,
+        "density_altitude_ft": 163,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-20T12:50:57.865664+00:00"
+        "updated_utc": "2026-12-20T12:55:51.111309+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 127,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-20T12:50:57.865649+00:00"
+        "updated_utc": "2026-12-20T12:55:51.111366+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 669,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-20T12:50:57.865638+00:00"
+        "updated_utc": "2026-12-20T12:55:51.111351+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 201200Z 35004KT 3500 HZ NSC 16/03 Q1019 NOSIG",
-        "obs_time": "2026-12-20T12:00:00.000Z",
+        "raw_metar": "METAR VERC 201230Z 34004KT 3500 HZ NSC 15/04 Q1019 BECMG 3000 HZ",
+        "obs_time": "2026-12-20T12:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 16,
-        "dewpoint_c": 3,
+        "temp_c": 15,
+        "dewpoint_c": 4,
         "qnh_hpa": 1019.0,
-        "wind_dir": 350,
+        "wind_dir": 340,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 2.17,
         "ceiling_ft": null,
-        "density_altitude_ft": 706,
+        "density_altitude_ft": 586,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-20T12:50:57.865657+00:00"
+        "updated_utc": "2026-12-20T12:55:51.111358+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": -194,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-20T12:50:57.865607+00:00"
+        "updated_utc": "2026-12-20T12:55:51.111340+00:00"
       }
     }
   ]
