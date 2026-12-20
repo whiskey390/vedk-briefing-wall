@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-20T18:01:43.816145+00:00",
+  "generated_at_utc": "2026-12-20T18:05:41.700237+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": -187,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-20T18:01:43.816138+00:00"
+        "updated_utc": "2026-12-20T18:05:41.700229+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 114,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-20T18:01:43.816088+00:00"
+        "updated_utc": "2026-12-20T18:05:41.700175+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 201700Z 28004KT 1800 BR FEW100 11/06 Q1021 NOSIG",
-        "obs_time": "2026-12-20T17:00:00.000Z",
+        "raw_metar": "METAR VERC 201800Z 31004KT 1800 BR FEW100 11/05 Q1020 NOSIG",
+        "obs_time": "2026-12-20T18:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 11,
-        "dewpoint_c": 6,
-        "qnh_hpa": 1021.0,
-        "wind_dir": 280,
+        "dewpoint_c": 5,
+        "qnh_hpa": 1020.0,
+        "wind_dir": 310,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 1.12,
         "ceiling_ft": null,
-        "density_altitude_ft": 32,
+        "density_altitude_ft": 69,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-20T18:01:43.816131+00:00"
+        "updated_utc": "2026-12-20T18:05:41.700209+00:00"
       }
     },
     {
@@ -108,7 +108,7 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 201730Z 00000KT 0400 R25/0750 R07/0125 FG VV/// 11/11 Q1018 BECMG 0350 FG",
+        "raw_metar": "METAR VEPT 201730Z 00000KT 0350 R25/0750 R07/0250 FG NSC 11/11 Q1018 NOSIG",
         "obs_time": "2026-12-20T17:30:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 11,
@@ -117,12 +117,12 @@
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 0.25,
+        "visibility_sm": 0.22,
         "ceiling_ft": null,
         "density_altitude_ft": -591,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-20T18:01:43.816120+00:00"
+        "updated_utc": "2026-12-20T18:05:41.700221+00:00"
       }
     }
   ]
