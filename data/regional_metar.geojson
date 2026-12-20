@@ -1,14 +1,43 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-20T17:31:06.290288+00:00",
+  "generated_at_utc": "2026-12-20T17:35:39.200960+00:00",
   "home_base": "VEDK",
   "nearest_three": [
+    "VEDO",
     "VEDG",
-    "VECC",
-    "VERC"
+    "VECC"
   ],
   "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.707,
+          24.446
+        ]
+      },
+      "properties": {
+        "icao": "VEDO",
+        "name": "Deoghar Airport",
+        "raw_metar": "METAR VEDO 201430Z 34003KT 1300 R27/2000 BR NSC 13/08 Q1018 NOSIG",
+        "obs_time": "2026-12-20T14:30:00.000Z",
+        "flight_category": "LIFR",
+        "temp_c": 13,
+        "dewpoint_c": 8,
+        "qnh_hpa": 1018.0,
+        "wind_dir": 340,
+        "wind_speed_kt": 3,
+        "wind_gust_kt": null,
+        "visibility_sm": 0.81,
+        "ceiling_ft": null,
+        "density_altitude_ft": -114,
+        "dist_nm": 33.4,
+        "bearing_deg": 293,
+        "updated_utc": "2026-12-20T17:35:39.200953+00:00"
+      }
+    },
     {
       "type": "Feature",
       "geometry": {
@@ -35,7 +64,7 @@
         "density_altitude_ft": -187,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-20T17:31:06.290281+00:00"
+        "updated_utc": "2026-12-20T17:35:39.200942+00:00"
       }
     },
     {
@@ -64,7 +93,7 @@
         "density_altitude_ft": 234,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-20T17:31:06.290274+00:00"
+        "updated_utc": "2026-12-20T17:35:39.200931+00:00"
       }
     },
     {
@@ -93,7 +122,7 @@
         "density_altitude_ft": 32,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-20T17:31:06.290230+00:00"
+        "updated_utc": "2026-12-20T17:35:39.200917+00:00"
       }
     },
     {
@@ -122,7 +151,7 @@
         "density_altitude_ft": -628,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-20T17:31:06.290264+00:00"
+        "updated_utc": "2026-12-20T17:35:39.200886+00:00"
       }
     }
   ]
