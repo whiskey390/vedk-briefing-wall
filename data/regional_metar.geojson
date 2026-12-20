@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-20T14:01:20.403822+00:00",
+  "generated_at_utc": "2026-12-20T14:05:43.126327+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 201330Z 33003KT 1300 R27/2000 BR FEW100 14/09 Q1018 NOSIG",
-        "obs_time": "2026-12-20T13:30:00.000Z",
+        "raw_metar": "METAR VEDO 201400Z 33003KT 1300 R27/2000 BR NSC 13/08 Q1018 NOSIG",
+        "obs_time": "2026-12-20T14:00:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 14,
-        "dewpoint_c": 9,
+        "temp_c": 13,
+        "dewpoint_c": 8,
         "qnh_hpa": 1018.0,
         "wind_dir": 330,
         "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 0.81,
         "ceiling_ft": null,
-        "density_altitude_ft": 6,
+        "density_altitude_ft": -114,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-20T14:01:20.403779+00:00"
+        "updated_utc": "2026-12-20T14:05:43.126293+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 201330Z 00000KT 1800 BR FEW100 15/12 Q1017 NOSIG",
-        "obs_time": "2026-12-20T13:30:00.000Z",
+        "raw_metar": "METAR VEDG 201400Z 34003KT 1800 BR FEW100 15/12 Q1017 NOSIG",
+        "obs_time": "2026-12-20T14:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 15,
         "dewpoint_c": 12,
         "qnh_hpa": 1017.0,
-        "wind_dir": 0,
-        "wind_speed_kt": 0,
+        "wind_dir": 340,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 1.12,
         "ceiling_ft": null,
         "density_altitude_ft": -30,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-20T14:01:20.403816+00:00"
+        "updated_utc": "2026-12-20T14:05:43.126256+00:00"
       }
     },
     {
@@ -79,8 +79,8 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 201330Z 32004KT 2500 HZ FEW100 19/12 Q1016 NOSIG",
-        "obs_time": "2026-12-20T13:30:00.000Z",
+        "raw_metar": "METAR VECC 201400Z 32004KT 2500 HZ FEW100 19/12 Q1016 NOSIG",
+        "obs_time": "2026-12-20T14:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 19,
         "dewpoint_c": 12,
@@ -93,7 +93,7 @@
         "density_altitude_ft": 392,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-20T14:01:20.403794+00:00"
+        "updated_utc": "2026-12-20T14:05:43.126304+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 201330Z 27003KT 2500 HZ NSC 13/05 Q1020 NOSIG",
-        "obs_time": "2026-12-20T13:30:00.000Z",
+        "raw_metar": "METAR VERC 201400Z 29003KT 2000 HZ FEW100 12/05 Q1020 NOSIG",
+        "obs_time": "2026-12-20T14:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 13,
+        "temp_c": 12,
         "dewpoint_c": 5,
         "qnh_hpa": 1020.0,
-        "wind_dir": 270,
+        "wind_dir": 290,
         "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 1.55,
+        "visibility_sm": 1.24,
         "ceiling_ft": null,
-        "density_altitude_ft": 309,
+        "density_altitude_ft": 189,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-20T14:01:20.403805+00:00"
+        "updated_utc": "2026-12-20T14:05:43.126319+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": -351,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-20T14:01:20.403748+00:00"
+        "updated_utc": "2026-12-20T14:05:43.126311+00:00"
       }
     }
   ]
