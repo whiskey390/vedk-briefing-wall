@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-20T11:35:37.965323+00:00",
+  "generated_at_utc": "2026-12-20T11:41:12.510692+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 560,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-20T11:35:37.965281+00:00"
+        "updated_utc": "2026-12-20T11:41:12.510670+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 644,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-20T11:35:37.965306+00:00"
+        "updated_utc": "2026-12-20T11:41:12.510678+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 669,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-20T11:35:37.965247+00:00"
+        "updated_utc": "2026-12-20T11:41:12.510601+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 946,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-20T11:35:37.965315+00:00"
+        "updated_utc": "2026-12-20T11:41:12.510685+00:00"
       }
     },
     {
@@ -137,21 +137,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 201100Z 26003KT 1600 FU NSC 17/12 Q1016 NOSIG",
-        "obs_time": "2026-12-20T11:00:00.000Z",
+        "raw_metar": "METAR VEPT 201130Z 26003KT 1600 BR NSC 16/12 Q1017 NOSIG",
+        "obs_time": "2026-12-20T11:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 17,
+        "temp_c": 16,
         "dewpoint_c": 12,
-        "qnh_hpa": 1016.0,
+        "qnh_hpa": 1017.0,
         "wind_dir": 260,
         "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 0.99,
         "ceiling_ft": null,
-        "density_altitude_ft": 203,
+        "density_altitude_ft": 46,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-20T11:35:37.965296+00:00"
+        "updated_utc": "2026-12-20T11:41:12.510658+00:00"
       }
     }
   ]
