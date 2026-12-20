@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-20T16:35:36.722286+00:00",
+  "generated_at_utc": "2026-12-20T16:40:49.679237+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": -114,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-20T16:35:36.722278+00:00"
+        "updated_utc": "2026-12-20T16:40:49.679226+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": -187,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-20T16:35:36.722272+00:00"
+        "updated_utc": "2026-12-20T16:40:49.679211+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 234,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-20T16:35:36.722253+00:00"
+        "updated_utc": "2026-12-20T16:40:49.679127+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": -88,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-20T16:35:36.722220+00:00"
+        "updated_utc": "2026-12-20T16:40:49.679195+00:00"
       }
     },
     {
@@ -137,8 +137,8 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 201600Z 00000KT 0700 R25/0900 R07/0900 FG NSC 12/11 Q1019 NOSIG",
-        "obs_time": "2026-12-20T16:00:00.000Z",
+        "raw_metar": "METAR VEPT 201630Z 00000KT 0700 R25/1100 R07/1000 FG NSC 12/11 Q1019 NOSIG",
+        "obs_time": "2026-12-20T16:30:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 12,
         "dewpoint_c": 11,
@@ -151,7 +151,7 @@
         "density_altitude_ft": -508,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-20T16:35:36.722265+00:00"
+        "updated_utc": "2026-12-20T16:40:49.679174+00:00"
       }
     }
   ]
