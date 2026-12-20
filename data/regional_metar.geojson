@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-20T05:31:10.403568+00:00",
+  "generated_at_utc": "2026-12-20T05:35:54.478911+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 375,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-20T05:31:10.403542+00:00"
+        "updated_utc": "2026-12-20T05:35:54.478897+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 200500Z 34007KT 2000 FU FEW100 19/11 Q1018 NOSIG",
-        "obs_time": "2026-12-20T05:00:00.000Z",
+        "raw_metar": "METAR VECC 200530Z 33006KT 2200 FU FEW100 20/11 Q1018 NOSIG",
+        "obs_time": "2026-12-20T05:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 19,
+        "temp_c": 20,
         "dewpoint_c": 11,
         "qnh_hpa": 1018.0,
-        "wind_dir": 340,
-        "wind_speed_kt": 7,
+        "wind_dir": 330,
+        "wind_speed_kt": 6,
         "wind_gust_kt": null,
-        "visibility_sm": 1.24,
+        "visibility_sm": 1.37,
         "ceiling_ft": null,
-        "density_altitude_ft": 317,
+        "density_altitude_ft": 437,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-20T05:31:10.403556+00:00"
+        "updated_utc": "2026-12-20T05:35:54.478886+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 715,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-20T05:31:10.403482+00:00"
+        "updated_utc": "2026-12-20T05:35:54.478904+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 200500Z 31005KT 0700 R25/1000 R07/0900 FG VV/// 12/12 Q1021 BECMG 0800 FG",
-        "obs_time": "2026-12-20T05:00:00.000Z",
+        "raw_metar": "METAR VEPT 200530Z 30005KT 0900 R25/1200 R07/1200 FG FEW100 13/12 Q1020 NOSIG",
+        "obs_time": "2026-12-20T05:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 12,
+        "temp_c": 13,
         "dewpoint_c": 12,
-        "qnh_hpa": 1021.0,
-        "wind_dir": 310,
+        "qnh_hpa": 1020.0,
+        "wind_dir": 300,
         "wind_speed_kt": 5,
         "wind_gust_kt": null,
-        "visibility_sm": 0.43,
+        "visibility_sm": 0.56,
         "ceiling_ft": null,
-        "density_altitude_ft": -582,
+        "density_altitude_ft": -425,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-20T05:31:10.403522+00:00"
+        "updated_utc": "2026-12-20T05:35:54.478855+00:00"
       }
     }
   ]
