@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-21T13:55:42.032152+00:00",
+  "generated_at_utc": "2026-12-21T14:01:26.986605+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 211300Z 34004KT 2000 HZ FEW020 BKN100 15/09 Q1016 BECMG 1500 BR",
-        "obs_time": "2026-12-21T13:00:00.000Z",
+        "raw_metar": "METAR VEDO 211330Z 34005KT 1800 HZ FEW020 BKN100 14/09 Q1017 BECMG 1500 BR",
+        "obs_time": "2026-12-21T13:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 15,
+        "temp_c": 14,
         "dewpoint_c": 9,
-        "qnh_hpa": 1016.0,
+        "qnh_hpa": 1017.0,
         "wind_dir": 340,
-        "wind_speed_kt": 4,
+        "wind_speed_kt": 5,
         "wind_gust_kt": null,
-        "visibility_sm": 1.24,
+        "visibility_sm": 1.12,
         "ceiling_ft": 10000,
-        "density_altitude_ft": 200,
+        "density_altitude_ft": 43,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-21T13:55:42.032145+00:00"
+        "updated_utc": "2026-12-21T14:01:26.986597+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 247,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-21T13:55:42.032113+00:00"
+        "updated_utc": "2026-12-21T14:01:26.986528+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 669,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-21T13:55:42.032081+00:00"
+        "updated_utc": "2026-12-21T14:01:26.986564+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 211300Z 32005KT 2000 HZ FEW020 SCT100 14/06 Q1019 NOSIG",
-        "obs_time": "2026-12-21T13:00:00.000Z",
+        "raw_metar": "METAR VERC 211330Z 30003KT 2000 HZ FEW020 SCT100 14/07 Q1019 NOSIG",
+        "obs_time": "2026-12-21T13:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 14,
-        "dewpoint_c": 6,
+        "dewpoint_c": 7,
         "qnh_hpa": 1019.0,
-        "wind_dir": 320,
-        "wind_speed_kt": 5,
+        "wind_dir": 300,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 1.24,
         "ceiling_ft": null,
         "density_altitude_ft": 466,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-21T13:55:42.032135+00:00"
+        "updated_utc": "2026-12-21T14:01:26.986577+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 83,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-21T13:55:42.032126+00:00"
+        "updated_utc": "2026-12-21T14:01:26.986587+00:00"
       }
     }
   ]
