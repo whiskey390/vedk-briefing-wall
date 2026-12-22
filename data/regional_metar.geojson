@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-22T05:35:39.399296+00:00",
+  "generated_at_utc": "2026-12-22T05:40:51.420731+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 810,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-22T05:35:39.399289+00:00"
+        "updated_utc": "2026-12-22T05:40:51.420723+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 752,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-22T05:35:39.399225+00:00"
+        "updated_utc": "2026-12-22T05:40:51.420700+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1029,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-22T05:35:39.399260+00:00"
+        "updated_utc": "2026-12-22T05:40:51.420714+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 220500Z 27004KT 1000 R25/1500 R07/1600 MIFG SCT020 SCT100 16/12 Q1018 NOSIG",
-        "obs_time": "2026-12-22T05:00:00.000Z",
+        "raw_metar": "METAR VEPT 220530Z 31005KT 1200 R25/1600 R07/1700 FU FEW020 SCT100 17/12 Q1017 BECMG 1500 FU",
+        "obs_time": "2026-12-22T05:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 16,
+        "temp_c": 17,
         "dewpoint_c": 12,
-        "qnh_hpa": 1018.0,
-        "wind_dir": 270,
-        "wind_speed_kt": 4,
+        "qnh_hpa": 1017.0,
+        "wind_dir": 310,
+        "wind_speed_kt": 5,
         "wind_gust_kt": null,
-        "visibility_sm": 0.62,
+        "visibility_sm": 0.75,
         "ceiling_ft": null,
-        "density_altitude_ft": 9,
+        "density_altitude_ft": 166,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-22T05:35:39.399276+00:00"
+        "updated_utc": "2026-12-22T05:40:51.420662+00:00"
       }
     }
   ]
