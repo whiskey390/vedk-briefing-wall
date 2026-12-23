@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-23T04:35:40.969099+00:00",
+  "generated_at_utc": "2026-12-23T04:40:57.247324+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 375,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-23T04:35:40.969073+00:00"
+        "updated_utc": "2026-12-23T04:40:57.247301+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 677,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-23T04:35:40.969041+00:00"
+        "updated_utc": "2026-12-23T04:40:57.247250+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 955,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-23T04:35:40.969093+00:00"
+        "updated_utc": "2026-12-23T04:40:57.247316+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 230400Z 16005KT 0900 R25/1400 R07/1400 FU SCT100 18/13 Q1019 NOSIG",
-        "obs_time": "2026-12-23T04:00:00.000Z",
+        "raw_metar": "METAR VEPT 230430Z 17003KT 1000 R25/1500 R07/1400 FU SCT100 19/14 Q1019 NOSIG",
+        "obs_time": "2026-12-23T04:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 18,
-        "dewpoint_c": 13,
+        "temp_c": 19,
+        "dewpoint_c": 14,
         "qnh_hpa": 1019.0,
-        "wind_dir": 160,
-        "wind_speed_kt": 5,
+        "wind_dir": 170,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 0.56,
+        "visibility_sm": 0.62,
         "ceiling_ft": null,
-        "density_altitude_ft": 212,
+        "density_altitude_ft": 332,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-23T04:35:40.969084+00:00"
+        "updated_utc": "2026-12-23T04:40:57.247286+00:00"
       }
     }
   ]
