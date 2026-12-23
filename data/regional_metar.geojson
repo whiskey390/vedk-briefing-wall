@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-23T06:31:12.367173+00:00",
+  "generated_at_utc": "2026-12-23T06:35:43.861647+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 846,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-23T06:31:12.367136+00:00"
+        "updated_utc": "2026-12-23T06:35:43.861632+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 893,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-23T06:31:12.367085+00:00"
+        "updated_utc": "2026-12-23T06:35:43.861621+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 230600Z 31004KT 2800 HZ FEW020 SCT100 23/11 Q1017 BECMG 3000 HZ",
-        "obs_time": "2026-12-23T06:00:00.000Z",
+        "raw_metar": "METAR VECC 230630Z 33004KT 3000 HZ FEW020 SCT100 24/11 Q1016 NOSIG",
+        "obs_time": "2026-12-23T06:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 23,
+        "temp_c": 24,
         "dewpoint_c": 11,
-        "qnh_hpa": 1017.0,
-        "wind_dir": 310,
+        "qnh_hpa": 1016.0,
+        "wind_dir": 330,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 1.74,
+        "visibility_sm": 1.86,
         "ceiling_ft": null,
-        "density_altitude_ft": 834,
+        "density_altitude_ft": 992,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-23T06:31:12.367117+00:00"
+        "updated_utc": "2026-12-23T06:35:43.861609+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1389,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-23T06:31:12.367166+00:00"
+        "updated_utc": "2026-12-23T06:35:43.861640+00:00"
       }
     },
     {
@@ -137,21 +137,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 230600Z 22004KT 1200 R25/2000 R07/2000 FU SCT100 22/12 Q1018 BECMG 1500 FU",
-        "obs_time": "2026-12-23T06:00:00.000Z",
+        "raw_metar": "METAR VEPT 230630Z 29004KT 1600 FU SCT100 23/12 Q1018 NOSIG",
+        "obs_time": "2026-12-23T06:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 22,
+        "temp_c": 23,
         "dewpoint_c": 12,
         "qnh_hpa": 1018.0,
-        "wind_dir": 220,
+        "wind_dir": 290,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 0.75,
+        "visibility_sm": 0.99,
         "ceiling_ft": null,
-        "density_altitude_ft": 729,
+        "density_altitude_ft": 849,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-23T06:31:12.367154+00:00"
+        "updated_utc": "2026-12-23T06:35:43.861578+00:00"
       }
     }
   ]
