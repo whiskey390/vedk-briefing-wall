@@ -1,10 +1,10 @@
 {
   "station": "VEDO",
   "name": "Deoghar Airport",
-  "raw_taf": "TAF VEDO 220800Z 2209/2218 32010KT 2500 HZ FEW020 BKN100 BECMG 2213/2215 34005KT 1500 BR HZ SCT100",
-  "issue_time": "2026-12-22T08:00:00.000Z",
-  "valid_from": 1797930000,
-  "valid_to": 1797962400,
+  "raw_taf": "TAF VEDO 230500Z 2306/2315 29010KT 3000 BR HZ SCT020 BKN100 BECMG 2313/2315 36005KT 1500 BR HZ FEW020 SCT100",
+  "issue_time": "2026-12-23T05:00:00.000Z",
+  "valid_from": 1798005600,
+  "valid_to": 1798038000,
   "source": "LIVE",
-  "generated_at_utc": "2026-12-23T05:01:45.030142+00:00"
+  "generated_at_utc": "2026-12-23T05:05:45.505773+00:00"
 }
