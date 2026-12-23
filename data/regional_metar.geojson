@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-23T10:55:40.772419+00:00",
+  "generated_at_utc": "2026-12-23T11:01:31.259259+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 1040,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-23T10:55:40.772379+00:00"
+        "updated_utc": "2026-12-23T11:01:31.259251+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1004,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-23T10:55:40.772392+00:00"
+        "updated_utc": "2026-12-23T11:01:31.259238+00:00"
       }
     },
     {
@@ -79,11 +79,11 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 231030Z 00000KT 3200 HZ SCT020 SCT100 24/11 Q1014 NOSIG",
-        "obs_time": "2026-12-23T10:30:00.000Z",
+        "raw_metar": "METAR VECC 231100Z 00000KT 3200 HZ SCT020 SCT100 24/12 Q1014 NOSIG",
+        "obs_time": "2026-12-23T11:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 24,
-        "dewpoint_c": 11,
+        "dewpoint_c": 12,
         "qnh_hpa": 1014.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1066,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-23T10:55:40.772402+00:00"
+        "updated_utc": "2026-12-23T11:01:31.259148+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1583,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-23T10:55:40.772411+00:00"
+        "updated_utc": "2026-12-23T11:01:31.259199+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 961,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-23T10:55:40.772344+00:00"
+        "updated_utc": "2026-12-23T11:01:31.259224+00:00"
       }
     }
   ]
