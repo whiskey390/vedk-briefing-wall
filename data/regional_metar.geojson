@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-24T04:35:48.417837+00:00",
+  "generated_at_utc": "2026-12-24T04:40:53.824764+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 651,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-24T04:35:48.417817+00:00"
+        "updated_utc": "2026-12-24T04:40:53.824738+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 240400Z 36002KT 0600 R16/1200 MIFG NSC 21/14 Q1019 NOSIG",
-        "obs_time": "2026-12-24T04:00:00.000Z",
+        "raw_metar": "METAR VEDG 240430Z 04002KT 0700 R16/1200 MIFG NSC 22/14 Q1019 BECMG 0800 MIFG",
+        "obs_time": "2026-12-24T04:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 21,
+        "temp_c": 22,
         "dewpoint_c": 14,
         "qnh_hpa": 1019.0,
-        "wind_dir": 360,
+        "wind_dir": 40,
         "wind_speed_kt": 2,
         "wind_gust_kt": null,
-        "visibility_sm": 0.37,
+        "visibility_sm": 0.43,
         "ceiling_ft": null,
-        "density_altitude_ft": 615,
+        "density_altitude_ft": 735,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-24T04:35:48.417831+00:00"
+        "updated_utc": "2026-12-24T04:40:53.824756+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 677,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-24T04:35:48.417807+00:00"
+        "updated_utc": "2026-12-24T04:40:53.824725+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1435,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-24T04:35:48.417824+00:00"
+        "updated_utc": "2026-12-24T04:40:53.824748+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 655,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-24T04:35:48.417776+00:00"
+        "updated_utc": "2026-12-24T04:40:53.824694+00:00"
       }
     }
   ]
