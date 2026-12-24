@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-24T07:55:39.422220+00:00",
+  "generated_at_utc": "2026-12-24T08:01:35.228720+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 1483,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-24T07:55:39.422196+00:00"
+        "updated_utc": "2026-12-24T08:01:35.228685+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1447,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-24T07:55:39.422204+00:00"
+        "updated_utc": "2026-12-24T08:01:35.228697+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1112,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-24T07:55:39.422182+00:00"
+        "updated_utc": "2026-12-24T08:01:35.228712+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 240730Z 35006KT 4000 HZ FEW020 SCT100 25/08 Q1020 NOSIG",
-        "obs_time": "2026-12-24T07:30:00.000Z",
+        "raw_metar": "METAR VERC 240800Z 35008KT 4000 HZ FEW020 SCT100 26/08 Q1020 NOSIG",
+        "obs_time": "2026-12-24T08:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 25,
+        "temp_c": 26,
         "dewpoint_c": 8,
         "qnh_hpa": 1020.0,
         "wind_dir": 350,
-        "wind_speed_kt": 6,
+        "wind_speed_kt": 8,
         "wind_gust_kt": null,
         "visibility_sm": 2.49,
         "ceiling_ft": null,
-        "density_altitude_ft": 1749,
+        "density_altitude_ft": 1869,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-24T07:55:39.422214+00:00"
+        "updated_utc": "2026-12-24T08:01:35.228650+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 1126,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-24T07:55:39.422151+00:00"
+        "updated_utc": "2026-12-24T08:01:35.228705+00:00"
       }
     }
   ]
