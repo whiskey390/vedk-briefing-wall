@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-24T15:05:41.711215+00:00",
+  "generated_at_utc": "2026-12-24T15:10:52.792647+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 6,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-24T15:05:41.711207+00:00"
+        "updated_utc": "2026-12-24T15:10:52.792639+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 241430Z 36002KT 1800 BR SCT100 16/14 Q1017 NOSIG",
-        "obs_time": "2026-12-24T14:30:00.000Z",
+        "raw_metar": "METAR VEDG 241500Z 00000KT 1800 BR SCT100 16/13 Q1017 NOSIG",
+        "obs_time": "2026-12-24T15:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 16,
-        "dewpoint_c": 14,
+        "dewpoint_c": 13,
         "qnh_hpa": 1017.0,
-        "wind_dir": 360,
-        "wind_speed_kt": 2,
+        "wind_dir": 0,
+        "wind_speed_kt": 0,
         "wind_gust_kt": null,
         "visibility_sm": 1.12,
         "ceiling_ft": null,
         "density_altitude_ft": 90,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-24T15:05:41.711168+00:00"
+        "updated_utc": "2026-12-24T15:10:52.792632+00:00"
       }
     },
     {
@@ -79,8 +79,8 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 241430Z 03003KT 2200 HZ SCT100 21/14 Q1016 NOSIG",
-        "obs_time": "2026-12-24T14:30:00.000Z",
+        "raw_metar": "METAR VECC 241500Z 03003KT 2200 HZ SCT100 21/14 Q1016 NOSIG",
+        "obs_time": "2026-12-24T15:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 21,
         "dewpoint_c": 14,
@@ -93,7 +93,7 @@
         "density_altitude_ft": 632,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-24T15:05:41.711183+00:00"
+        "updated_utc": "2026-12-24T15:10:52.792615+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 241430Z 30004KT 2500 HZ FEW100 15/10 Q1021 NOSIG",
-        "obs_time": "2026-12-24T14:30:00.000Z",
+        "raw_metar": "METAR VERC 241500Z 00000KT 2000 BR FEW100 13/10 Q1021 NOSIG",
+        "obs_time": "2026-12-24T15:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 15,
+        "temp_c": 13,
         "dewpoint_c": 10,
         "qnh_hpa": 1021.0,
-        "wind_dir": 300,
-        "wind_speed_kt": 4,
+        "wind_dir": 0,
+        "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 1.55,
+        "visibility_sm": 1.24,
         "ceiling_ft": null,
-        "density_altitude_ft": 512,
+        "density_altitude_ft": 272,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-24T15:05:41.711137+00:00"
+        "updated_utc": "2026-12-24T15:10:52.792625+00:00"
       }
     },
     {
@@ -137,10 +137,10 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 241430Z 00000KT 2200 BR NSC 16/14 Q1017 NOSIG",
-        "obs_time": "2026-12-24T14:30:00.000Z",
+        "raw_metar": "METAR VEPT 241500Z 00000KT 2200 BR FEW100 17/14 Q1017 NOSIG",
+        "obs_time": "2026-12-24T15:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 16,
+        "temp_c": 17,
         "dewpoint_c": 14,
         "qnh_hpa": 1017.0,
         "wind_dir": 0,
@@ -148,10 +148,10 @@
         "wind_gust_kt": null,
         "visibility_sm": 1.37,
         "ceiling_ft": null,
-        "density_altitude_ft": 46,
+        "density_altitude_ft": 166,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-24T15:05:41.711195+00:00"
+        "updated_utc": "2026-12-24T15:10:52.792584+00:00"
       }
     }
   ]
