@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-26T05:05:53.777789+00:00",
+  "generated_at_utc": "2026-12-26T05:10:52.112834+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 260430Z 14002KT 1000 R16/1500 FU SCT100 24/13 Q1019 NOSIG",
-        "obs_time": "2026-12-26T04:30:00.000Z",
+        "raw_metar": "METAR VEDG 260500Z 21002KT 1300 R16/2000 FU SCT100 25/13 Q1019 NOSIG",
+        "obs_time": "2026-12-26T05:00:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 24,
+        "temp_c": 25,
         "dewpoint_c": 13,
         "qnh_hpa": 1019.0,
-        "wind_dir": 140,
+        "wind_dir": 210,
         "wind_speed_kt": 2,
         "wind_gust_kt": null,
-        "visibility_sm": 0.62,
+        "visibility_sm": 0.81,
         "ceiling_ft": null,
-        "density_altitude_ft": 975,
+        "density_altitude_ft": 1095,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-26T05:05:53.777767+00:00"
+        "updated_utc": "2026-12-26T05:10:52.112796+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1037,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-26T05:05:53.777717+00:00"
+        "updated_utc": "2026-12-26T05:10:52.112737+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1555,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-26T05:05:53.777748+00:00"
+        "updated_utc": "2026-12-26T05:10:52.112813+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 692,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-26T05:05:53.777759+00:00"
+        "updated_utc": "2026-12-26T05:10:52.112826+00:00"
       }
     }
   ]
