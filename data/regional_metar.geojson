@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-26T03:35:37.956135+00:00",
+  "generated_at_utc": "2026-12-26T03:40:55.837021+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 458,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-26T03:35:37.956071+00:00"
+        "updated_utc": "2026-12-26T03:40:55.837008+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 640,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-26T03:35:37.956118+00:00"
+        "updated_utc": "2026-12-26T03:40:55.836967+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 260300Z 00000KT 1500 HZ SCT100 20/13 Q1022 NOSIG",
-        "obs_time": "2026-12-26T03:00:00.000Z",
-        "flight_category": "LIFR",
-        "temp_c": 20,
-        "dewpoint_c": 13,
-        "qnh_hpa": 1022.0,
-        "wind_dir": 0,
-        "wind_speed_kt": 0,
+        "raw_metar": "METAR VERC 260330Z 04003KT 2000 HZ SCT100 21/11 Q1023 NOSIG",
+        "obs_time": "2026-12-26T03:30:00.000Z",
+        "flight_category": "IFR",
+        "temp_c": 21,
+        "dewpoint_c": 11,
+        "qnh_hpa": 1023.0,
+        "wind_dir": 40,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 0.93,
+        "visibility_sm": 1.24,
         "ceiling_ft": null,
-        "density_altitude_ft": 1075,
+        "density_altitude_ft": 1157,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-26T03:35:37.956127+00:00"
+        "updated_utc": "2026-12-26T03:40:55.836997+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 452,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-26T03:35:37.956106+00:00"
+        "updated_utc": "2026-12-26T03:40:55.837016+00:00"
       }
     }
   ]
