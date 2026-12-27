@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-27T15:55:41.787348+00:00",
+  "generated_at_utc": "2026-12-27T16:01:37.354550+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 448,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-27T15:55:41.787341+00:00"
+        "updated_utc": "2026-12-27T16:01:37.354541+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 173,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-27T15:55:41.787319+00:00"
+        "updated_utc": "2026-12-27T16:01:37.354529+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 271530Z 02004KT 2500 HZ FEW100 22/17 Q1017 NOSIG",
-        "obs_time": "2026-12-27T15:30:00.000Z",
+        "raw_metar": "METAR VECC 271600Z 00000KT 2500 HZ FEW100 22/17 Q1018 NOSIG",
+        "obs_time": "2026-12-27T16:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 22,
         "dewpoint_c": 17,
-        "qnh_hpa": 1017.0,
-        "wind_dir": 20,
-        "wind_speed_kt": 4,
+        "qnh_hpa": 1018.0,
+        "wind_dir": 0,
+        "wind_speed_kt": 0,
         "wind_gust_kt": null,
         "visibility_sm": 1.55,
         "ceiling_ft": null,
-        "density_altitude_ft": 714,
+        "density_altitude_ft": 677,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-27T15:55:41.787268+00:00"
+        "updated_utc": "2026-12-27T16:01:37.354418+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 271530Z 32003KT 1200 R31/2000 BR FEW020 SCT100 18/14 Q1022 NOSIG",
-        "obs_time": "2026-12-27T15:30:00.000Z",
+        "raw_metar": "METAR VERC 271600Z 18002KT 1200 R31/2000 BR FEW020 SCT100 16/14 Q1022 NOSIG",
+        "obs_time": "2026-12-27T16:00:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 18,
+        "temp_c": 16,
         "dewpoint_c": 14,
         "qnh_hpa": 1022.0,
-        "wind_dir": 320,
-        "wind_speed_kt": 3,
+        "wind_dir": 180,
+        "wind_speed_kt": 2,
         "wind_gust_kt": null,
         "visibility_sm": 0.75,
         "ceiling_ft": null,
-        "density_altitude_ft": 835,
+        "density_altitude_ft": 595,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-27T15:55:41.787330+00:00"
+        "updated_utc": "2026-12-27T16:01:37.354498+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 489,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-27T15:55:41.787305+00:00"
+        "updated_utc": "2026-12-27T16:01:37.354517+00:00"
       }
     }
   ]
