@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-27T03:31:12.256657+00:00",
+  "generated_at_utc": "2026-12-27T03:35:39.008696+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 270300Z 00000KT 0800 R16/1300 MIFG FEW100 19/17 Q1020 NOSIG",
-        "obs_time": "2026-12-27T03:00:00.000Z",
+        "raw_metar": "METAR VEDG 270330Z 00000KT 1200 R16/1800 FU FEW100 21/15 Q1020 NOSIG",
+        "obs_time": "2026-12-27T03:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 19,
-        "dewpoint_c": 17,
+        "temp_c": 21,
+        "dewpoint_c": 15,
         "qnh_hpa": 1020.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 0.5,
+        "visibility_sm": 0.75,
         "ceiling_ft": null,
-        "density_altitude_ft": 338,
+        "density_altitude_ft": 578,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-27T03:31:12.256583+00:00"
+        "updated_utc": "2026-12-27T03:35:39.008638+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 270300Z 00000KT 1600 BR FEW100 22/17 Q1019 NOSIG",
-        "obs_time": "2026-12-27T03:00:00.000Z",
-        "flight_category": "LIFR",
-        "temp_c": 22,
+        "raw_metar": "METAR VECC 270330Z 00000KT 1800 FU FEW100 23/17 Q1019 NOSIG",
+        "obs_time": "2026-12-27T03:30:00.000Z",
+        "flight_category": "IFR",
+        "temp_c": 23,
         "dewpoint_c": 17,
         "qnh_hpa": 1019.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 0.99,
+        "visibility_sm": 1.12,
         "ceiling_ft": null,
-        "density_altitude_ft": 640,
+        "density_altitude_ft": 760,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-27T03:31:12.256649+00:00"
+        "updated_utc": "2026-12-27T03:35:39.008607+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 270300Z 16002KT 1500 BR FEW020 SCT100 19/14 Q1023 NOSIG",
-        "obs_time": "2026-12-27T03:00:00.000Z",
-        "flight_category": "LIFR",
-        "temp_c": 19,
-        "dewpoint_c": 14,
+        "raw_metar": "METAR VERC 270330Z 12004KT 1800 HZ FEW020 SCT100 20/13 Q1023 NOSIG",
+        "obs_time": "2026-12-27T03:30:00.000Z",
+        "flight_category": "IFR",
+        "temp_c": 20,
+        "dewpoint_c": 13,
         "qnh_hpa": 1023.0,
-        "wind_dir": 160,
-        "wind_speed_kt": 2,
+        "wind_dir": 120,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
-        "visibility_sm": 0.93,
+        "visibility_sm": 1.12,
         "ceiling_ft": null,
-        "density_altitude_ft": 917,
+        "density_altitude_ft": 1037,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-27T03:31:12.256638+00:00"
+        "updated_utc": "2026-12-27T03:35:39.008650+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 332,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-27T03:31:12.256622+00:00"
+        "updated_utc": "2026-12-27T03:35:39.008660+00:00"
       }
     }
   ]
