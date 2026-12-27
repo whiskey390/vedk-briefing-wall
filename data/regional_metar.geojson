@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-27T08:05:44.271599+00:00",
+  "generated_at_utc": "2026-12-27T08:11:08.903428+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,8 +21,8 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 270730Z 00000KT 1800 HZ FEW020 BKN100 26/14 Q1018 NOSIG",
-        "obs_time": "2026-12-27T07:30:00.000Z",
+        "raw_metar": "METAR VEDO 270800Z 00000KT 2000 HZ FEW020 BKN100 26/14 Q1018 NOSIG",
+        "obs_time": "2026-12-27T08:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 26,
         "dewpoint_c": 14,
@@ -30,12 +30,12 @@
         "wind_dir": 0,
         "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 1.12,
+        "visibility_sm": 1.24,
         "ceiling_ft": 10000,
         "density_altitude_ft": 1446,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-27T08:05:44.271591+00:00"
+        "updated_utc": "2026-12-27T08:11:08.903416+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 1290,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-27T08:05:44.271579+00:00"
+        "updated_utc": "2026-12-27T08:11:08.903422+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1472,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-27T08:05:44.271551+00:00"
+        "updated_utc": "2026-12-27T08:11:08.903397+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1749,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-27T08:05:44.271517+00:00"
+        "updated_utc": "2026-12-27T08:11:08.903370+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 969,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-27T08:05:44.271567+00:00"
+        "updated_utc": "2026-12-27T08:11:08.903408+00:00"
       }
     }
   ]
