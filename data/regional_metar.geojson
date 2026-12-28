@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-28T17:31:31.502305+00:00",
+  "generated_at_utc": "2026-12-28T17:35:59.901647+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 450,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-28T17:31:31.502295+00:00"
+        "updated_utc": "2026-12-28T17:35:59.901642+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 474,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-28T17:31:31.502227+00:00"
+        "updated_utc": "2026-12-28T17:35:59.901602+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 392,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-28T17:31:31.502267+00:00"
+        "updated_utc": "2026-12-28T17:35:59.901632+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 281700Z 23004KT 1200 R25/1300 R07/1400 BR SCT020 BKN100 18/17 Q1017 NOSIG",
-        "obs_time": "2026-12-28T17:00:00.000Z",
+        "raw_metar": "METAR VEPT 281730Z 04003KT 1100 R25/1100 R07/1100 BR SCT100 18/18 Q1017 BECMG 0800 FG",
+        "obs_time": "2026-12-28T17:30:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 18,
-        "dewpoint_c": 17,
+        "dewpoint_c": 18,
         "qnh_hpa": 1017.0,
-        "wind_dir": 230,
-        "wind_speed_kt": 4,
+        "wind_dir": 40,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 0.75,
-        "ceiling_ft": 10000,
+        "visibility_sm": 0.68,
+        "ceiling_ft": null,
         "density_altitude_ft": 286,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-28T17:31:31.502284+00:00"
+        "updated_utc": "2026-12-28T17:35:59.901582+00:00"
       }
     }
   ]
