@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-28T14:31:22.777393+00:00",
+  "generated_at_utc": "2026-12-28T14:35:41.368653+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 281400Z 03003KT 0900 R27/1600 MIFG FEW020 SCT100 18/16 Q1017 BECMG 0800 FG",
-        "obs_time": "2026-12-28T14:00:00.000Z",
+        "raw_metar": "METAR VEDO 281430Z VRB02KT 0800 R27/1200 FG FEW020 SCT100 17/15 Q1018 NOSIG",
+        "obs_time": "2026-12-28T14:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 18,
-        "dewpoint_c": 16,
-        "qnh_hpa": 1017.0,
-        "wind_dir": 30,
-        "wind_speed_kt": 3,
+        "temp_c": 17,
+        "dewpoint_c": 15,
+        "qnh_hpa": 1018.0,
+        "wind_dir": "VRB",
+        "wind_speed_kt": 2,
         "wind_gust_kt": null,
-        "visibility_sm": 0.56,
+        "visibility_sm": 0.5,
         "ceiling_ft": null,
-        "density_altitude_ft": 523,
+        "density_altitude_ft": 366,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-28T14:31:22.777384+00:00"
+        "updated_utc": "2026-12-28T14:35:41.368645+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 281400Z 02002KT 1200 R16/1700 BR FEW020 SCT100 21/19 Q1017 NOSIG",
-        "obs_time": "2026-12-28T14:00:00.000Z",
+        "raw_metar": "METAR VEDG 281430Z 13002KT 1200 R16/1800 BR FEW020 SCT100 20/18 Q1017 NOSIG",
+        "obs_time": "2026-12-28T14:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 21,
-        "dewpoint_c": 19,
+        "temp_c": 20,
+        "dewpoint_c": 18,
         "qnh_hpa": 1017.0,
-        "wind_dir": 20,
+        "wind_dir": 130,
         "wind_speed_kt": 2,
         "wind_gust_kt": null,
         "visibility_sm": 0.75,
         "ceiling_ft": null,
-        "density_altitude_ft": 690,
+        "density_altitude_ft": 570,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-28T14:31:22.777343+00:00"
+        "updated_utc": "2026-12-28T14:35:41.368615+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 714,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-28T14:31:22.777305+00:00"
+        "updated_utc": "2026-12-28T14:35:41.368636+00:00"
       }
     },
     {
@@ -108,11 +108,11 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 281400Z 00000KT 1500 BR FEW020 SCT100 17/13 Q1020 NOSIG",
-        "obs_time": "2026-12-28T14:00:00.000Z",
+        "raw_metar": "METAR VERC 281430Z 00000KT 1500 BR FEW020 SCT100 17/14 Q1020 NOSIG",
+        "obs_time": "2026-12-28T14:30:00.000Z",
         "flight_category": "LIFR",
         "temp_c": 17,
-        "dewpoint_c": 13,
+        "dewpoint_c": 14,
         "qnh_hpa": 1020.0,
         "wind_dir": 0,
         "wind_speed_kt": 0,
@@ -122,7 +122,7 @@
         "density_altitude_ft": 789,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-28T14:31:22.777358+00:00"
+        "updated_utc": "2026-12-28T14:35:41.368627+00:00"
       }
     },
     {
@@ -137,10 +137,10 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 281400Z 00000KT 1600 BR SCT020 BKN100 20/18 Q1017 NOSIG",
-        "obs_time": "2026-12-28T14:00:00.000Z",
+        "raw_metar": "METAR VEPT 281430Z 00000KT 1600 BR SCT020 BKN100 19/18 Q1017 NOSIG",
+        "obs_time": "2026-12-28T14:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 20,
+        "temp_c": 19,
         "dewpoint_c": 18,
         "qnh_hpa": 1017.0,
         "wind_dir": 0,
@@ -148,10 +148,10 @@
         "wind_gust_kt": null,
         "visibility_sm": 0.99,
         "ceiling_ft": 10000,
-        "density_altitude_ft": 526,
+        "density_altitude_ft": 406,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-28T14:31:22.777373+00:00"
+        "updated_utc": "2026-12-28T14:35:41.368584+00:00"
       }
     }
   ]
