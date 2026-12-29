@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-29T13:31:15.555186+00:00",
+  "generated_at_utc": "2026-12-29T13:35:42.314011+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 291300Z 13003KT 1000 R27/1800 MIFG FEW100 20/17 Q1018 NOSIG",
-        "obs_time": "2026-12-29T13:00:00.000Z",
+        "raw_metar": "METAR VEDO 291330Z 00000KT 0900 R27/1700 MIFG FEW100 19/16 Q1018 BECMG 0800 FG",
+        "obs_time": "2026-12-29T13:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 20,
-        "dewpoint_c": 17,
+        "temp_c": 19,
+        "dewpoint_c": 16,
         "qnh_hpa": 1018.0,
-        "wind_dir": 130,
-        "wind_speed_kt": 3,
+        "wind_dir": 0,
+        "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 0.62,
+        "visibility_sm": 0.56,
         "ceiling_ft": null,
-        "density_altitude_ft": 726,
+        "density_altitude_ft": 606,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-29T13:31:15.555177+00:00"
+        "updated_utc": "2026-12-29T13:35:42.313964+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 291300Z 08002KT 1800 BR FEW100 20/19 Q1017 NOSIG",
-        "obs_time": "2026-12-29T13:00:00.000Z",
+        "raw_metar": "METAR VEDG 291330Z 00000KT 1700 BR FEW100 19/18 Q1018 BECMG 1500 BR",
+        "obs_time": "2026-12-29T13:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 20,
-        "dewpoint_c": 19,
-        "qnh_hpa": 1017.0,
-        "wind_dir": 80,
-        "wind_speed_kt": 2,
+        "temp_c": 19,
+        "dewpoint_c": 18,
+        "qnh_hpa": 1018.0,
+        "wind_dir": 0,
+        "wind_speed_kt": 0,
         "wind_gust_kt": null,
-        "visibility_sm": 1.12,
+        "visibility_sm": 1.06,
         "ceiling_ft": null,
-        "density_altitude_ft": 570,
+        "density_altitude_ft": 413,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-29T13:31:15.555141+00:00"
+        "updated_utc": "2026-12-29T13:35:42.314003+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 291300Z 06003KT 2200 HZ SCT100 26/19 Q1017 NOSIG",
-        "obs_time": "2026-12-29T13:00:00.000Z",
+        "raw_metar": "METAR VECC 291330Z 00000KT 2200 HZ SCT100 25/19 Q1017 NOSIG",
+        "obs_time": "2026-12-29T13:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 26,
+        "temp_c": 25,
         "dewpoint_c": 19,
         "qnh_hpa": 1017.0,
-        "wind_dir": 60,
-        "wind_speed_kt": 3,
+        "wind_dir": 0,
+        "wind_speed_kt": 0,
         "wind_gust_kt": null,
         "visibility_sm": 1.37,
         "ceiling_ft": null,
-        "density_altitude_ft": 1194,
+        "density_altitude_ft": 1074,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-29T13:31:15.555107+00:00"
+        "updated_utc": "2026-12-29T13:35:42.313986+00:00"
       }
     },
     {
@@ -108,21 +108,21 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 291300Z 00000KT 1000 R31/2000 BR SCT100 20/16 Q1021 NOSIG",
-        "obs_time": "2026-12-29T13:00:00.000Z",
+        "raw_metar": "METAR VERC 291330Z 32003KT 1000 R31/2000 BR SCT100 19/15 Q1022 NOSIG",
+        "obs_time": "2026-12-29T13:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 20,
-        "dewpoint_c": 16,
-        "qnh_hpa": 1021.0,
-        "wind_dir": 0,
-        "wind_speed_kt": 0,
+        "temp_c": 19,
+        "dewpoint_c": 15,
+        "qnh_hpa": 1022.0,
+        "wind_dir": 320,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 0.62,
         "ceiling_ft": null,
-        "density_altitude_ft": 1112,
+        "density_altitude_ft": 955,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-29T13:31:15.555156+00:00"
+        "updated_utc": "2026-12-29T13:35:42.313933+00:00"
       }
     },
     {
@@ -137,21 +137,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 291300Z 32003KT 2200 HZ FEW100 23/15 Q1018 NOSIG",
-        "obs_time": "2026-12-29T13:00:00.000Z",
+        "raw_metar": "METAR VEPT 291330Z 31003KT 2200 HZ FEW100 22/16 Q1018 NOSIG",
+        "obs_time": "2026-12-29T13:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 23,
-        "dewpoint_c": 15,
+        "temp_c": 22,
+        "dewpoint_c": 16,
         "qnh_hpa": 1018.0,
-        "wind_dir": 320,
+        "wind_dir": 310,
         "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 1.37,
         "ceiling_ft": null,
-        "density_altitude_ft": 849,
+        "density_altitude_ft": 729,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-29T13:31:15.555167+00:00"
+        "updated_utc": "2026-12-29T13:35:42.313977+00:00"
       }
     }
   ]
