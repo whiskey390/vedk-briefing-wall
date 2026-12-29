@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-29T11:55:50.527280+00:00",
+  "generated_at_utc": "2026-12-29T12:01:32.304833+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 291130Z VRB02KT 1200 R27/1800 BR SCT100 22/18 Q1017 NOSIG",
-        "obs_time": "2026-12-29T11:30:00.000Z",
+        "raw_metar": "METAR VEDO 291200Z 17003KT 1100 R27/1800 BR SCT100 21/18 Q1017 NOSIG",
+        "obs_time": "2026-12-29T12:00:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 22,
+        "temp_c": 21,
         "dewpoint_c": 18,
         "qnh_hpa": 1017.0,
-        "wind_dir": "VRB",
-        "wind_speed_kt": 2,
+        "wind_dir": 170,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 0.75,
+        "visibility_sm": 0.68,
         "ceiling_ft": null,
-        "density_altitude_ft": 1003,
+        "density_altitude_ft": 883,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-29T11:55:50.527274+00:00"
+        "updated_utc": "2026-12-29T12:01:32.304788+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 967,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-29T11:55:50.527260+00:00"
+        "updated_utc": "2026-12-29T12:01:32.304802+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 291130Z 36004KT 1800 FU SCT100 26/18 Q1016 NOSIG",
-        "obs_time": "2026-12-29T11:30:00.000Z",
+        "raw_metar": "METAR VECC 291200Z 06003KT 2200 HZ SCT100 26/19 Q1016 NOSIG",
+        "obs_time": "2026-12-29T12:00:00.000Z",
         "flight_category": "IFR",
         "temp_c": 26,
-        "dewpoint_c": 18,
+        "dewpoint_c": 19,
         "qnh_hpa": 1016.0,
-        "wind_dir": 360,
-        "wind_speed_kt": 4,
+        "wind_dir": 60,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 1.12,
+        "visibility_sm": 1.37,
         "ceiling_ft": null,
         "density_altitude_ft": 1232,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-29T11:55:50.527223+00:00"
+        "updated_utc": "2026-12-29T12:01:32.304751+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1389,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-29T11:55:50.527249+00:00"
+        "updated_utc": "2026-12-29T12:01:32.304825+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 1006,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-29T11:55:50.527267+00:00"
+        "updated_utc": "2026-12-29T12:01:32.304814+00:00"
       }
     }
   ]
