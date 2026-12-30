@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-30T13:40:56.388305+00:00",
+  "generated_at_utc": "2026-12-30T13:45:55.328056+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VEDO",
         "name": "Deoghar Airport",
-        "raw_metar": "METAR VEDO 301300Z 31005KT 2000 HZ NSC 20/11 Q1017 NOSIG",
-        "obs_time": "2026-12-30T13:00:00.000Z",
+        "raw_metar": "METAR VEDO 301330Z COR 28004KT 2000 HZ NSC 18/11 Q1018 NOSIG",
+        "obs_time": "2026-12-30T13:30:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 20,
+        "temp_c": 18,
         "dewpoint_c": 11,
-        "qnh_hpa": 1017.0,
-        "wind_dir": 310,
-        "wind_speed_kt": 5,
+        "qnh_hpa": 1018.0,
+        "wind_dir": 280,
+        "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 1.24,
         "ceiling_ft": null,
-        "density_altitude_ft": 763,
+        "density_altitude_ft": 486,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-30T13:40:56.388275+00:00"
+        "updated_utc": "2026-12-30T13:45:55.327985+00:00"
       }
     },
     {
@@ -50,21 +50,21 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 301300Z 34006KT 2800 HZ NSC 21/13 Q1016 BECMG 3000 HZ",
-        "obs_time": "2026-12-30T13:00:00.000Z",
+        "raw_metar": "METAR VEDG 301330Z 34003KT 3000 HZ NSC 21/13 Q1017 NOSIG",
+        "obs_time": "2026-12-30T13:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 21,
         "dewpoint_c": 13,
-        "qnh_hpa": 1016.0,
+        "qnh_hpa": 1017.0,
         "wind_dir": 340,
-        "wind_speed_kt": 6,
+        "wind_speed_kt": 3,
         "wind_gust_kt": null,
-        "visibility_sm": 1.74,
+        "visibility_sm": 1.86,
         "ceiling_ft": null,
-        "density_altitude_ft": 727,
+        "density_altitude_ft": 690,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-30T13:40:56.388297+00:00"
+        "updated_utc": "2026-12-30T13:45:55.328016+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 872,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-30T13:40:56.388260+00:00"
+        "updated_utc": "2026-12-30T13:45:55.328030+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 1029,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-30T13:40:56.388286+00:00"
+        "updated_utc": "2026-12-30T13:45:55.328048+00:00"
       }
     },
     {
@@ -151,7 +151,7 @@
         "density_altitude_ft": 646,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-30T13:40:56.388219+00:00"
+        "updated_utc": "2026-12-30T13:45:55.328040+00:00"
       }
     }
   ]
