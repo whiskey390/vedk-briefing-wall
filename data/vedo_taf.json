@@ -1,10 +1,10 @@
 {
-  "station": "VEDO",
-  "name": "Deoghar Airport",
-  "raw_taf": "TAF VEDO 300800Z 3009/3018 34005KT 3500 HZ NSC BECMG 3012/3014 1000 MIFG BR",
+  "station": "VECC",
+  "name": "Netaji Subhas Chandra Bose (Kolkata)",
+  "raw_taf": "TAF VECC 300800Z 3009/3018 36005KT 2000 HZ FEW100",
   "issue_time": "2026-12-30T08:00:00.000Z",
   "valid_from": 1798621200,
   "valid_to": 1798653600,
   "source": "LIVE",
-  "generated_at_utc": "2026-12-30T08:25:46.098321+00:00"
+  "generated_at_utc": "2026-12-30T08:31:28.841150+00:00"
 }
