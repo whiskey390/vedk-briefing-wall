@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-31T05:10:57.628476+00:00",
+  "generated_at_utc": "2026-12-31T05:16:08.514257+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDG",
@@ -35,7 +35,7 @@
         "density_altitude_ft": 735,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-31T05:10:57.628452+00:00"
+        "updated_utc": "2026-12-31T05:16:08.514238+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": 677,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-31T05:10:57.628466+00:00"
+        "updated_utc": "2026-12-31T05:16:08.514249+00:00"
       }
     },
     {
@@ -93,7 +93,7 @@
         "density_altitude_ft": 1195,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-31T05:10:57.628434+00:00"
+        "updated_utc": "2026-12-31T05:16:08.514223+00:00"
       }
     },
     {
@@ -122,7 +122,7 @@
         "density_altitude_ft": 175,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-31T05:10:57.628396+00:00"
+        "updated_utc": "2026-12-31T05:16:08.514188+00:00"
       }
     }
   ]
