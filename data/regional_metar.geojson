@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2026-12-31T15:25:44.699541+00:00",
+  "generated_at_utc": "2026-12-31T15:35:45.706207+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VEDO",
@@ -35,7 +35,7 @@
         "density_altitude_ft": -197,
         "dist_nm": 33.4,
         "bearing_deg": 293,
-        "updated_utc": "2026-12-31T15:25:44.699534+00:00"
+        "updated_utc": "2026-12-31T15:35:45.706200+00:00"
       }
     },
     {
@@ -50,13 +50,13 @@
       "properties": {
         "icao": "VEDG",
         "name": "Kazi Nazrul Islam (Durgapur)",
-        "raw_metar": "METAR VEDG 311500Z 35004KT 2600 HZ NSC 16/12 Q1017 NOSIG",
-        "obs_time": "2026-12-31T15:00:00.000Z",
+        "raw_metar": "METAR VEDG 311530Z 36004KT 2600 HZ NSC 16/11 Q1017 NOSIG",
+        "obs_time": "2026-12-31T15:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 16,
-        "dewpoint_c": 12,
+        "dewpoint_c": 11,
         "qnh_hpa": 1017.0,
-        "wind_dir": 350,
+        "wind_dir": 360,
         "wind_speed_kt": 4,
         "wind_gust_kt": null,
         "visibility_sm": 1.62,
@@ -64,7 +64,7 @@
         "density_altitude_ft": 90,
         "dist_nm": 36.5,
         "bearing_deg": 182,
-        "updated_utc": "2026-12-31T15:25:44.699469+00:00"
+        "updated_utc": "2026-12-31T15:35:45.706192+00:00"
       }
     },
     {
@@ -79,13 +79,13 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 311500Z 04003KT 2400 BR NSC 20/16 Q1016 NOSIG",
-        "obs_time": "2026-12-31T15:00:00.000Z",
+        "raw_metar": "METAR VECC 311530Z 02003KT 2400 BR NSC 20/16 Q1016 NOSIG",
+        "obs_time": "2026-12-31T15:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 20,
         "dewpoint_c": 16,
         "qnh_hpa": 1016.0,
-        "wind_dir": 40,
+        "wind_dir": 20,
         "wind_speed_kt": 3,
         "wind_gust_kt": null,
         "visibility_sm": 1.49,
@@ -93,7 +93,7 @@
         "density_altitude_ft": 512,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2026-12-31T15:25:44.699517+00:00"
+        "updated_utc": "2026-12-31T15:35:45.706182+00:00"
       }
     },
     {
@@ -108,10 +108,10 @@
       "properties": {
         "icao": "VERC",
         "name": "Birsa Munda (Ranchi)",
-        "raw_metar": "METAR VERC 311500Z 00000KT 1100 R31/2000 HZ NSC 14/11 Q1020 NOSIG",
-        "obs_time": "2026-12-31T15:00:00.000Z",
+        "raw_metar": "METAR VERC 311530Z 00000KT 1100 R31/2000 BR NSC 13/11 Q1020 NOSIG",
+        "obs_time": "2026-12-31T15:30:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 14,
+        "temp_c": 13,
         "dewpoint_c": 11,
         "qnh_hpa": 1020.0,
         "wind_dir": 0,
@@ -119,10 +119,10 @@
         "wind_gust_kt": null,
         "visibility_sm": 0.68,
         "ceiling_ft": null,
-        "density_altitude_ft": 429,
+        "density_altitude_ft": 309,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2026-12-31T15:25:44.699505+00:00"
+        "updated_utc": "2026-12-31T15:35:45.706137+00:00"
       }
     },
     {
@@ -137,13 +137,13 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 311500Z 27005KT 3000 HZ NSC 17/09 Q1017 NOSIG",
-        "obs_time": "2026-12-31T15:00:00.000Z",
+        "raw_metar": "METAR VEPT 311530Z 26005KT 3000 HZ NSC 17/09 Q1017 NOSIG",
+        "obs_time": "2026-12-31T15:30:00.000Z",
         "flight_category": "IFR",
         "temp_c": 17,
         "dewpoint_c": 9,
         "qnh_hpa": 1017.0,
-        "wind_dir": 270,
+        "wind_dir": 260,
         "wind_speed_kt": 5,
         "wind_gust_kt": null,
         "visibility_sm": 1.86,
@@ -151,7 +151,7 @@
         "density_altitude_ft": 166,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2026-12-31T15:25:44.699526+00:00"
+        "updated_utc": "2026-12-31T15:35:45.706169+00:00"
       }
     }
   ]
