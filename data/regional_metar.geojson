@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "source": "LIVE",
-  "generated_at_utc": "2027-01-01T00:01:52.389171+00:00",
+  "generated_at_utc": "2027-01-01T00:05:48.748974+00:00",
   "home_base": "VEDK",
   "nearest_three": [
     "VECC",
@@ -21,21 +21,21 @@
       "properties": {
         "icao": "VECC",
         "name": "Netaji Subhas Chandra Bose (Kolkata)",
-        "raw_metar": "METAR VECC 312330Z 01004KT 1600 BR NSC 16/15 Q1016 NOSIG",
-        "obs_time": "2026-12-31T23:30:00.000Z",
+        "raw_metar": "METAR VECC 010000Z 36006KT 1600 BR NSC 15/13 Q1016 BECMG 1500 BR",
+        "obs_time": "2027-01-01T00:00:00.000Z",
         "flight_category": "LIFR",
-        "temp_c": 16,
-        "dewpoint_c": 15,
+        "temp_c": 15,
+        "dewpoint_c": 13,
         "qnh_hpa": 1016.0,
-        "wind_dir": 10,
-        "wind_speed_kt": 4,
+        "wind_dir": 360,
+        "wind_speed_kt": 6,
         "wind_gust_kt": null,
         "visibility_sm": 0.99,
         "ceiling_ft": null,
-        "density_altitude_ft": 32,
+        "density_altitude_ft": -88,
         "dist_nm": 114.8,
         "bearing_deg": 145,
-        "updated_utc": "2027-01-01T00:01:52.389156+00:00"
+        "updated_utc": "2027-01-01T00:05:48.748923+00:00"
       }
     },
     {
@@ -64,7 +64,7 @@
         "density_altitude_ft": -14,
         "dist_nm": 120.3,
         "bearing_deg": 243,
-        "updated_utc": "2027-01-01T00:01:52.389165+00:00"
+        "updated_utc": "2027-01-01T00:05:48.748967+00:00"
       }
     },
     {
@@ -79,21 +79,21 @@
       "properties": {
         "icao": "VEPT",
         "name": "Jay Prakash Narayan (Patna)",
-        "raw_metar": "METAR VEPT 312330Z 24005KT 2000 BR NSC 11/08 Q1017 NOSIG",
-        "obs_time": "2026-12-31T23:30:00.000Z",
+        "raw_metar": "METAR VEPT 010000Z 26005KT 2000 BR NSC 12/09 Q1017 NOSIG",
+        "obs_time": "2027-01-01T00:00:00.000Z",
         "flight_category": "IFR",
-        "temp_c": 11,
-        "dewpoint_c": 8,
+        "temp_c": 12,
+        "dewpoint_c": 9,
         "qnh_hpa": 1017.0,
-        "wind_dir": 240,
+        "wind_dir": 260,
         "wind_speed_kt": 5,
         "wind_gust_kt": null,
         "visibility_sm": 1.24,
         "ceiling_ft": null,
-        "density_altitude_ft": -554,
+        "density_altitude_ft": -434,
         "dist_nm": 144.2,
         "bearing_deg": 305,
-        "updated_utc": "2027-01-01T00:01:52.389126+00:00"
+        "updated_utc": "2027-01-01T00:05:48.748955+00:00"
       }
     }
   ]
