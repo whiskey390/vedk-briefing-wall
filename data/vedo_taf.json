@@ -1,10 +1,10 @@
 {
-  "station": "VEDO",
-  "name": "Deoghar Airport",
-  "raw_taf": "TAF VEDO 020800Z 0209/0218 34010KT 2500 HZ NSC BECMG 0212/0214 32005KT 1500 BR HZ",
-  "issue_time": "2027-01-02T08:00:00.000Z",
-  "valid_from": 1798880400,
-  "valid_to": 1798912800,
+  "station": "VEPT",
+  "name": "Jay Prakash Narayan (Patna)",
+  "raw_taf": "TAF VEPT 021400Z 0215/0224 00000KT 1500 BR FEW020 SCT100 BECMG 0222/0224 0700 FG",
+  "issue_time": "2027-01-02T14:00:00.000Z",
+  "valid_from": 1798902000,
+  "valid_to": 1798934400,
   "source": "LIVE",
-  "generated_at_utc": "2027-01-02T16:50:46.853472+00:00"
+  "generated_at_utc": "2027-01-02T16:56:09.615381+00:00"
 }
